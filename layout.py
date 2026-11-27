@@ -359,3 +359,10 @@ def magnify_at(cell_w: int, cell_h: int, aspect: float, panscan: float, mag: flo
         return 0.0, 0.0
     vx, vy = ux / w1 - pan[0], uy / h1 - pan[1]          # the picture point, as a fraction from its centre
     return clamp_pan(cell_w, cell_h, aspect, panscan, new_mag, (ux / w2 - vx, uy / h2 - vy))
+
+
+def hover_label_left(x: float, label_w: float, tile_w: float, margin: float = 4) -> int:
+    """Left edge of the seek bar's time-under-the-pointer label: centred on the pointer, but kept inside the
+    tile (margin px from either edge). A label wider than the tile starts at the margin."""
+    left = x - label_w / 2
+    return round(max(margin, min(left, tile_w - margin - label_w)))

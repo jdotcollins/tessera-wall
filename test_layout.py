@@ -178,6 +178,15 @@ def test_magnify():
     assert (px, py) == (0.25, 0.25)
 
 
+def test_hover_label_stays_in_the_tile():
+    """The seek bar's time label is centred on the pointer, except near an edge, where it stops at the edge."""
+    from layout import hover_label_left
+    assert hover_label_left(400, 60, 800) == 370                 # centred
+    assert hover_label_left(10, 60, 800) == 4                    # near the left edge
+    assert hover_label_left(795, 60, 800) == 800 - 4 - 60        # near the right edge
+    assert hover_label_left(50, 120, 100) == 4                   # wider than the tile: from the left margin
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

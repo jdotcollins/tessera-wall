@@ -88,6 +88,15 @@ folder on the development PC still has the old name; nothing depends on it.
   of the tile's bottom edge seek instead of pinning. The name is shortened to fit and dropped on tiles
   too narrow for 8 characters; `{`, `}` and `\` are replaced because mpv's OSD reads them as formatting
   codes. The width estimate assumes Latin letters; wide scripts (CJK) may overrun.
+- Seek-bar hover time (Batch 3, 0.16): `Wall.track_bar_hover`, called each tick, notes where along the
+  focused tile's seek zone the pointer is (`bar_hover`, 0..1; None when the pointer is elsewhere or
+  hidden, while dragging a tile, and in clean mode) and pulls the next `update_bar` forward to at most
+  ~30 redraws a second while it moves (2 px steps). `update_bar` then doubles the line's thickness, draws
+  a light tick at the pointer and a small dark label above the name/time row with the time there,
+  centred on the pointer but kept inside the tile (`layout.hover_label_left`, unit-tested). Live videos
+  without a duration show no hover time. It logs `seek bar hover <time> at x=<x> of <w>` when the time
+  changes and `seek bar hover off` when it goes: `tests/seekhover_test.py` reads those. The label's look
+  is only checked by eye (mpv draws it; capture misses it with the monitor off).
 - Unfocused tiles are darkened with mpv's `brightness` property (`DIM_UNFOCUSED`).
 - The pointer hides after `CURSOR_HIDE_SECONDS` idle by setting the tk cursor to `none`.
 - Audio crossfade: every tile has a `gain` (0 = muted, 1 = full). `Wall.update_audio` moves each gain

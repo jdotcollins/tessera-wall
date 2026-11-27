@@ -22,7 +22,7 @@ from layout import arrange
 from layout import grid
 from layout import grid_rows
 from layout import layout
-from layout import clamp_pan, drawn_size, magnify_at, panscan_for
+from layout import clamp_pan, drawn_size, hover_label_left, magnify_at, panscan_for
 import config as C
 import updates
 from files import expand, read_state, save_wall, write_state
@@ -202,6 +202,9 @@ class Wall:
         self.last_tick = time.monotonic()
         self.bar_tile: Tile | None = None
         self.bar_next = 0.0
+        self.bar_hover: float | None = None   # 0..1 along the focused video's seek zone under the pointer
+        self.bar_hover_drawn = 0.0            # when the bar was last drawn with the hover time
+        self.bar_hover_said = ""              # the last hover time logged (tests read it)
         self.last_pos = self.pos_at_focus_change
         self.last_move = time.monotonic()
         self.cursor_hidden = False
@@ -552,8 +555,7 @@ class Wall:
             t.target = r
             ps = round(panscan_for(r.w, r.h, t.aspect, self.max_crop), 3)
             pans.append(ps)
-            dim = -C.DIM_UNFOCUSED if (self.focus and t is not self.focus and not self.clean) else 0
-            osd = 0 if (self.clean or not C.SHOW_MESSAGES) else 1
+            dim, osd = self.dim_target(t), self.osd_level()
             if t.ipc and osd != t.osd:              # 0 hides show-text and mpv's own messages alike
                 t.ipc.set_async("osd-level", osd)
                 t.osd = osd
@@ -660,10 +662,14 @@ class Wall:
 
     def bar_fraction(self, e) -> float | None:
         """If the event is on the focused tile's seek-bar zone, return 0..1 along it."""
+        return self.bar_fraction_at(e.x_root, e.y_root)
+
+    def bar_fraction_at(self, x_root: int, y_root: int) -> float | None:
+        """bar_fraction for a screen position (the pointer, between events)."""
         t = self.focus
         if not t or not t.target or C.SEEKBAR_HEIGHT <= 0:
             return None
-        x, y = e.x_root - self.root.winfo_rootx(), e.y_root - self.root.winfo_rooty()
+        x, y = x_root - self.root.winfo_rootx(), y_root - self.root.winfo_rooty()
         r = t.target
         if r.contains(x, y) and y >= r.y + r.h - C.SEEKBAR_ZONE:
             return min(1.0, max(0.0, (x - r.x) / max(1, r.w - 1)))
@@ -1447,6 +1453,17 @@ class Wall:
             return ready
         return None
 
+    # The one place each of these rules lives; relayout, update_fades and a new player's setup all ask here.
+    def dim_target(self, t: Tile) -> int:
+        """mpv brightness a video should have: darkened by DIM_UNFOCUSED while another video has the focus,
+        never in clean mode, and 0 when nothing is focused."""
+        return -C.DIM_UNFOCUSED if (self.focus and t is not self.focus and not self.clean) else 0
+
+    def osd_level(self) -> int:
+        """mpv osd-level for every player: 0 (no show-text and none of mpv's own messages) in clean mode
+        or with show_messages off, else 1."""
+        return 0 if (self.clean or not C.SHOW_MESSAGES) else 1
+
     def update_fades(self, now: float):
         """Fade a switched video in from black once its picture arrived (or after 10 s regardless)."""
         for t in self.tiles:
@@ -1456,7 +1473,7 @@ class Wall:
                 if now - t.born > 10:
                     t.fade = now
                 continue
-            target = -C.DIM_UNFOCUSED if (self.focus and t is not self.focus and not self.clean) else 0
+            target = self.dim_target(t)                      # fade in to where relayout would put it
             p = min(1.0, (now - t.fade) / self.FADE_S)
             value = round(-100 + (target + 100) * p)
             if p >= 1:
@@ -1607,8 +1624,23 @@ class Wall:
         else:
             self.quit()
 
+    def track_bar_hover(self, pos, now):
+        """The pointer resting on the focused video's seek zone: remember where along it, and redraw the
+        bar soon (at most ~30 times a second) so the time under the pointer follows it. Not while the
+        pointer is hidden, a tile is being dragged, or in clean mode."""
+        frac = None
+        if not self.cursor_hidden and not self.dragging and not self.clean:
+            frac = self.bar_fraction_at(*pos)
+        old = self.bar_hover
+        width = self.focus.target.w if self.focus and self.focus.target else 1
+        if (old is None) != (frac is None) or (frac is not None and abs(frac - old) * width >= 2):
+            self.bar_hover = frac
+            self.bar_next = min(self.bar_next, self.bar_hover_drawn + 0.033)
+
     def update_bar(self, now):
-        """Draw a progress line + time on the focused tile via mpv's OSD; clear it from the old one."""
+        """Draw a progress line + time on the focused tile via mpv's OSD; clear it from the old one.
+        With the pointer on the seek zone (bar_hover) the line is twice as thick, a light tick marks the
+        pointer's place on it, and a small label above the tick says the time there (Batch 3)."""
         if C.SEEKBAR_HEIGHT <= 0 or self.clean:
             if self.bar_tile and self.bar_tile.ipc:            # just switched off: take the last one down
                 self.bar_tile.ipc.post({"name": "osd-overlay", "id": 1, "format": "none", "data": ""})
@@ -1624,12 +1656,15 @@ class Wall:
         pct, pos, dur = t.ipc.value("percent-pos"), t.ipc.value("time-pos"), t.ipc.value("duration")
         if pct is None:
             return
+        hover = self.bar_hover if self.bar_hover is not None and dur else None
         w, h, bh = t.target.w, t.target.h, C.SEEKBAR_HEIGHT
+        if hover is not None:
+            bh = max(bh * 2, bh + 4)                     # the line thickens under the pointer
         y0, x1 = h - bh, round(w * pct / 100)
 
-        def box(xa, xb, colour, alpha, top=y0):
+        def box(xa, xb, colour, alpha, top=y0, bottom=h):
             return ("{\\an7\\pos(0,0)\\bord0\\shad0\\1c&H%s&\\1a&H%s&\\p1}m %d %d l %d %d %d %d %d %d{\\p0}"
-                    % (colour, alpha, xa, top, xb, top, xb, h, xa, h))
+                    % (colour, alpha, xa, top, xb, top, xb, bottom, xa, bottom))
 
         size = max(16, min(28, h // 28))
         text = "%s / %s%s" % (fmt_time(pos or 0), fmt_time(dur or 0), "   [pinned]" if self.pin is t else "")
@@ -1641,14 +1676,35 @@ class Wall:
             room = int((w - 20) / (size * 0.5)) - len(text) - 3   # ~0.46 of the font size per Latin letter
             if room >= 8:
                 text = (name if len(name) <= room else name[:room - 1] + "…") + "   " + text
-        label = "{\\an1\\pos(10,%d)\\fnSegoe UI\\fs%d\\bord1.5\\shad0\\1c&HE6E6E6&\\3c&H141210&}%s" % (y0 - 6, size, text)
-        # Dark track (2 px taller, so the bar has an edge on bright video) + coloured fill (ASS colours are BGR).
+        # ASS colours are BGR: E8E5E8 is ui.FG, 151114 is ui.BG (#141115).
+        label = "{\\an1\\pos(10,%d)\\fnSegoe UI\\fs%d\\bord1.5\\shad0\\1c&HE8E5E8&\\3c&H151114&}%s" % (y0 - 6, size, text)
+        # Dark track (2 px taller, so the bar has an edge on bright video) + coloured fill.
         # Soft dark band behind the text: five stacked boxes, each ~15 % black, overlapping more towards
         # the bottom, so it darkens gradually instead of ending in a hard edge.
         band = int(size * 2.6)
         scrim = [box(0, w, "000000", "D8", y0 - band + i * band // 5) for i in range(5)]
-        data = "\n".join(scrim + [box(0, w, "000000", "50", y0 - 2), box(0, x1, C.SEEKBAR_COLOUR, "00"), label])
-        t.ipc.post({"name": "osd-overlay", "id": 1, "format": "ass-events", "data": data,
+        parts = scrim + [box(0, w, "000000", "50", y0 - 2), box(0, x1, C.SEEKBAR_COLOUR, "00"), label]
+        if hover is not None:
+            # A light tick through the line at the pointer, and the time there in a small dark label
+            # above it, clear of the file name and time row; centred on the pointer, kept inside the tile.
+            xm = round(hover * (w - 1))
+            htext = fmt_time(hover * dur)
+            fs = max(14, round(size * 0.9))
+            lw, lh = round(len(htext) * fs * 0.6 + 16), fs + 10
+            left = hover_label_left(xm, lw, w)
+            bottom = y0 - 6 - size - 6
+            parts += [box(xm - 1, xm + 1, "E8E5E8", "00", y0 - 4),
+                      box(left, left + lw, "151114", "30", bottom - lh, bottom),
+                      "{\\an5\\pos(%d,%d)\\fnSegoe UI\\fs%d\\bord0\\shad0\\1c&HE8E5E8&}%s"
+                      % (left + lw // 2, bottom - lh // 2, fs, htext)]
+            self.bar_hover_drawn = now
+            if htext != self.bar_hover_said:
+                self.bar_hover_said = htext
+                log.info("seek bar hover %s at x=%d of %d", htext, xm, w)
+        elif self.bar_hover_said:
+            self.bar_hover_said = ""
+            log.info("seek bar hover off")
+        t.ipc.post({"name": "osd-overlay", "id": 1, "format": "ass-events", "data": "\n".join(parts),
                        "res_x": w, "res_y": h})
 
     def hide_after(self) -> float:
@@ -1734,7 +1790,7 @@ class Wall:
                                   "time-pos", "duration", "pause", "eof-reached", "media-title")
                     if t.mag:                # a restarted player starts at normal size
                         self.send_magnify(t)
-                    t.osd = 0 if (self.clean or not C.SHOW_MESSAGES) else 1
+                    t.osd = self.osd_level()
                     t.ipc.set_async("osd-level", t.osd)   # before the hint below, which it may silence
                     self.need_layout = True  # so panscan gets sent
                     if not self.hint_shown:
@@ -1822,6 +1878,7 @@ class Wall:
         pos = self.cursor()
         self.hover(pos)
         self.update_cursor(pos, now)
+        self.track_bar_hover(pos, now)
         self.update_bar(now)
         self.update_topbar(pos, now)
         self.show_update_notice()

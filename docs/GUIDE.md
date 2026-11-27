@@ -145,7 +145,7 @@ of the whole PC slowing to a crawl.
 | `Ctrl`+wheel | Magnify the video under the pointer, up to 8x, around the spot you point at |
 | Drag a magnified video | Look around it |
 | Drag onto another video | Swap their positions |
-| Click / drag the bottom edge | Seek within the focused video |
+| Point at / click / drag the bottom edge | Show the time under the pointer / seek within the focused video |
 | `Tab` / `Shift+Tab` | Focus the next / previous video (moves the pin, if one is set) |
 | `1` … `9` | Focus and pin video 1–9, counting row by row (the same number again releases it) |
 | `+` / `-` | Add one more random video from the same folder (same shape in a template wall) / close one |
