@@ -40,3 +40,7 @@ jobs:
         run: python test_files.py
       - name: Memory guard
         run: python test_resources.py
+      - name: Diagnostics report
+        run: python test_diagnostics.py
+      - name: Player messages
+        run: python test_ipc.py

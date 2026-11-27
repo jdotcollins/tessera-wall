@@ -222,7 +222,7 @@ class Wall:
         # group of each file it opened, so N swaps within the same shape.
         self.template_rows: list[int] | None = None
         self.shape_of: dict[str, float] = {}
-        self.ring = tk.Frame(root, bg="#6CB6FF", highlightthickness=0, bd=0)   # focus outline
+        self.ring = tk.Frame(root, bg=ACCENT, highlightthickness=0, bd=0)      # focus outline
         self.top_since: float | None = None   # when the pointer reached the top edge
         self.dialog_open = False
         self.failed: list[str] = []           # files mpv could not open, not yet reported
@@ -349,8 +349,8 @@ class Wall:
                 "--force-window=yes", "--no-terminal", "--hwdec=auto-safe", "--panscan=0"]
         osd = max(16, self.H // 60)                     # 24 px on a 1440p screen, whatever the tile size
         args += ["--osd-scale-by-window=no", f"--osd-font-size={osd}", "--osd-font=Segoe UI",
-                 "--osd-color=#FFE6E6E6", "--osd-border-style=background-box", "--osd-back-color=#D8101214",
-                 "--osd-outline-color=#D8101214",
+                 "--osd-color=#FFE8E5E8", "--osd-border-style=background-box", "--osd-back-color=#D8141115",
+                 "--osd-outline-color=#D8141115",
                  f"--osd-outline-size={max(4, osd // 3)}", f"--osd-margin-x={osd}",
                  f"--osd-margin-y={self.H // 24}"]      # clear of the top-edge menu bar
         if not C.USE_USER_MPV_CONFIG:
@@ -1173,7 +1173,7 @@ class Wall:
         bar.withdraw()
         bar.overrideredirect(True)
         bar.configure(bg=BG)
-        tk.Frame(bar, bg="#232830", height=1).pack(side="bottom", fill="x")    # a hairline under the bar
+        tk.Frame(bar, bg="#2D252F", height=1).pack(side="bottom", fill="x")    # a hairline under the bar
         row = tk.Frame(bar, bg=BG, padx=f(8), pady=f(4))
         row.pack(fill="x")
         tk.Label(row, text="Tessera Wall", bg=BG, fg=DIM, font=m.strong).pack(side="left", padx=(f(8), f(12)))
@@ -1475,7 +1475,7 @@ class Wall:
         if self.tiles or self.closing:
             return
         if self.status is None:
-            self.status = tk.Label(self.root, bg="black", fg="#9AA4AE", font=("Segoe UI", max(12, self.H // 60)))
+            self.status = tk.Label(self.root, bg="black", fg="#A99FAA", font=("Segoe UI", max(12, self.H // 60)))
             self.status.place(relx=0.5, rely=0.5, anchor="center")
         self.status.config(text=text)
 

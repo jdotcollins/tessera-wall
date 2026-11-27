@@ -4,7 +4,7 @@ Run: python tests/clean_test.py
 Two black 60 s clips, so anything drawn over them shows up as bright screen pixels; each video's dimming
 and message level are read from the wall's log ("on screen: dim=[...] osd=[...]"). (Not over the players'
 own pipes: extra connections made the commands time out and threw the test's timing off.)
-  A. normal: the blue outline around the video under the pointer, the progress line and time at its
+  A. normal: the amber outline around the video under the pointer, the progress line and time at its
      bottom, the other video dimmed (brightness -15), messages on (osd-level 1)
   B. I: outline and progress line gone, nothing dimmed, messages off (osd-level 0) - but the clean-mode
      message itself shows (it is sent at osd level 0); the top-edge menu bar does not open

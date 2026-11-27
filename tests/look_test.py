@@ -3,7 +3,7 @@ TAKES OVER THE MOUSE AND SCREEN for ~12 seconds. Run: python tests/look_test.py
 Saves %TEMP%\\tesserawall-look.png (whole wall, with the launch hint) for a visual check.
 
 Reads real screen pixels: the gutter between two unfocused videos must be black, the gutter around
-the focused one must be the outline blue, and both must follow when focus moves.
+the focused one must be the outline colour, and both must follow when focus moves.
 """
 import ctypes
 import os
@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
 L = "av://lavfi:testsrc2=s=1280x720:r=30"
-BLUE = (0x6C, 0xB6, 0xFF)
+BLUE = (0xFF, 0xB5, 0x47)      # the outline colour, ui.ACCENT (amber since 0.16; the name is historical)
 user32, gdi32 = ctypes.windll.user32, ctypes.windll.gdi32
 user32.GetDC.restype = wintypes.HDC
 user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]

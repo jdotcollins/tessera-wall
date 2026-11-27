@@ -25,6 +25,15 @@ import time
 from multiprocessing.connection import PipeConnection
 
 
+def literal_osd(args: tuple) -> tuple:
+    """show-text's text, made literal. mpv expands ${property} in show-text, so a video or playlist titled
+    "${working-directory}" would put the user's own path on screen; "$>" switches that expansion off for
+    the rest of the string. Nothing in the app relies on the expansion. Other commands are unchanged."""
+    if len(args) > 1 and args[0] == "show-text" and isinstance(args[1], str) and not args[1].startswith("$>"):
+        return ("show-text", "$>" + args[1], *args[2:])
+    return args
+
+
 class MpvIpc:
     """Two ways to talk to mpv:
 
@@ -143,6 +152,7 @@ class MpvIpc:
         """
         if not self.alive:
             return None
+        args = literal_osd(args)
         rid = next(self._ids)
         ev, slot = threading.Event(), []
         self._pending[rid] = (ev, slot)
@@ -169,6 +179,7 @@ class MpvIpc:
         blocking: a frozen player must never freeze the wall."""
         if not self.alive:
             return
+        args = literal_osd(args)
         payload = args[0] if len(args) == 1 and isinstance(args[0], dict) else list(args)
         try:
             self._outbox.put_nowait(json.dumps({"command": payload}).encode() + b"\n")

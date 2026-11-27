@@ -27,6 +27,7 @@ from tkinter import messagebox
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config as C
+import diagnostics
 import probe
 import templates as T
 import updates
@@ -114,8 +115,12 @@ def main():
     incoming: queue.Queue = queue.Queue()
     threading.Thread(target=listen, args=(listener, incoming), daemon=True).start()
 
-    logging.basicConfig(filename=C.LOG_PATH or os.path.join(tempfile.gettempdir(), "tesserawall.log"),
-                        filemode="w", level=logging.INFO, format="%(asctime)s.%(msecs)03d %(message)s",
+    log_file = C.LOG_PATH or os.path.join(tempfile.gettempdir(), "tesserawall.log")
+    try:      # keep the last run's log: after a problem, reopening the app to copy diagnostics must not erase it
+        os.replace(log_file, diagnostics.previous_log(log_file))
+    except OSError:
+        pass
+    logging.basicConfig(filename=log_file, filemode="w", level=logging.INFO, format="%(asctime)s.%(msecs)03d %(message)s",
                         datefmt="%H:%M:%S", force=True)
     # Under pythonw there is no stderr, so an exception in a worker thread would vanish without a trace.
     threading.excepthook = lambda a: log.error("thread %s failed", a.thread.name if a.thread else "?",

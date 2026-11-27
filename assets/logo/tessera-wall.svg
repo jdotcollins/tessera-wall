@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Tessera Wall. The same drawing as MASTER in tools/make_icon.py (which makes the .ico and .png). -->
+  <title>Tessera Wall</title>
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC861"/><stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#3B1541"/>
+  <g>
+    <rect x="11" y="11" width="12" height="12" rx="2.5" fill="#4B2254"/>
+    <rect x="26" y="11" width="12" height="12" rx="2.5" fill="#5E2D67"/>
+    <rect x="41" y="11" width="12" height="12" rx="2.5" fill="#4B2254"/>
+    <rect x="11" y="26" width="12" height="12" rx="2.5" fill="#5E2D67"/>
+    <rect x="41" y="26" width="12" height="12" rx="2.5" fill="#5E2D67"/>
+    <rect x="11" y="41" width="12" height="12" rx="2.5" fill="#4B2254"/>
+    <rect x="26" y="41" width="12" height="12" rx="2.5" fill="#5E2D67"/>
+    <rect x="41" y="41" width="12" height="12" rx="2.5" fill="#4B2254"/>
+  </g>
+  <rect x="19" y="19" width="26" height="26" rx="5" fill="url(#lit)" stroke="#3B1541" stroke-width="3" paint-order="stroke"/>
+  <path d="M29.04 26.5 L29.04 37.5 L38.5 32 Z" fill="#1E1407" stroke="#1E1407" stroke-width="1.76" stroke-linejoin="round"/>
+</svg>

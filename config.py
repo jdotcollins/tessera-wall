@@ -67,10 +67,10 @@ SETTINGS = [
 
     ("focus", "DIM_UNFOCUSED", 15, "Darken unfocused videos by this much (0-100). 0 = off."),
     ("focus", "TILE_GAP", 4, "Black gap between videos, in pixels. 0 = videos touch (and no outline)."),
-    ("focus", "FOCUS_OUTLINE", True, "Thin blue outline around the video you point at (needs a gap of 2 or more)."),
+    ("focus", "FOCUS_OUTLINE", True, "Thin amber outline around the video you point at (needs a gap of 2 or more)."),
     ("focus", "SEEKBAR_HEIGHT", 6, "Progress line on the focused video, in pixels. 0 = off."),
     ("focus", "SEEKBAR_SHOW_NAME", True, "Show the file name next to the time."),
-    ("focus", "SEEKBAR_COLOUR", "FFA34D", "Progress line colour as BGR hex."),
+    ("focus", "SEEKBAR_COLOUR", "47B5FF", "Progress line colour as BGR hex (blue, green, red). Default: the amber accent."),
     ("focus", "TOP_MENU", True, "Show the menu bar when the pointer rests on the top edge of the screen."),
     ("focus", "SHOW_MESSAGES", True,
      "Messages on the videos (volume, mode changes, errors, the update notice). Errors are still logged."),
@@ -259,6 +259,20 @@ def app_dir() -> str:
     return os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
 
 
+def on_path(name: str) -> str | None:
+    """name.exe from a folder on PATH, never from the current folder. shutil.which on Windows searches the
+    current folder first, and an Explorer verb starts the app in the clicked folder, so an mpv.exe or
+    yt-dlp.exe lying among downloaded videos would run (security audit S7)."""
+    for folder in os.environ.get("PATH", "").split(os.pathsep):
+        folder = folder.strip().strip('"')
+        if not folder or folder == ".":
+            continue
+        candidate = os.path.join(folder, name + ".exe")
+        if os.path.isfile(candidate):
+            return candidate
+    return None
+
+
 def find_mpv() -> str | None:
     """Path to mpv.exe: the mpv_path setting, then the copy shipped with tesserawall, then one the user
     installed themselves (PATH and the usual install folders)."""
@@ -272,7 +286,7 @@ def find_mpv() -> str | None:
     candidates = [
         os.path.join(home, "scoop", "apps", "mpv", "current", "mpv.exe"),   # real exe, not the scoop shim
         os.path.join(home, "scoop", "apps", "mpv-git", "current", "mpv.exe"),
-        shutil.which("mpv"),
+        on_path("mpv"),
         os.path.join(env.get("ProgramFiles", r"C:\Program Files"), "mpv", "mpv.exe"),
         os.path.join(env.get("ProgramFiles(x86)", r"C:\Program Files (x86)"), "mpv", "mpv.exe"),
         os.path.join(env.get("LOCALAPPDATA", ""), "Programs", "mpv", "mpv.exe"),

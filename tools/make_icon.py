@@ -1,27 +1,62 @@
-"""Draws the tesserawall icon and writes tesserawall.ico (for the exe, shortcuts and installer) and
+"""Draws the Tessera Wall icon and writes tesserawall.ico (for the exe, shortcuts and installer) and
 tesserawall.png (for the app's own windows). Pure standard library; run from the repository root:
 
     python tools/make_icon.py
 
-The picture is a small wall: one large highlighted video beside two smaller dimmed ones, on a dark
-rounded square. Change the shapes or colours in SHAPES and re-run; commit the two generated files.
+The picture is the app's hover moment: a 3x3 wall of videos with the middle one grown over its
+neighbours and lit, a play mark on it. The wall is in mpv's plum (a nod to the player underneath,
+whose own icon is a purple disc), the playing video in amber, so the two icons stay distinct side by
+side. assets/logo/tessera-wall.svg is the same drawing as SVG, for the README and anything printed.
+
+Large sizes are drawn from MASTER (a 64-unit grid). 16, 24 and 32 pixels have their own drawings on
+whole pixels (SMALL), because the master scaled down puts tile edges between pixels and turns them to
+mush. Change shapes or colours here and re-run; commit the generated files.
 """
 import struct
 import zlib
 
-BG = (0x15, 0x18, 0x1D)
-# (x0, y0, x1, y1, corner radius, colour) in a 0..1 square, drawn in order.
-SHAPES = [
-    (0.04, 0.04, 0.96, 0.96, 0.20, BG),
-    (0.16, 0.17, 0.60, 0.83, 0.06, (0x6C, 0xB6, 0xFF)),   # the focused video
-    (0.66, 0.17, 0.84, 0.47, 0.05, (0x8A, 0x96, 0xA3)),
-    (0.66, 0.53, 0.84, 0.83, 0.05, (0x55, 0x60, 0x6C)),
-]
+PLATE = (0x3B, 0x15, 0x41)                 # mpv's dark plum (its logo uses #420143 and #691F69)
+DIM_A, DIM_B = (0x5E, 0x2D, 0x67), (0x4B, 0x22, 0x54)
+LIT = ("grad", (0xFF, 0xC8, 0x61), (0xFF, 0x8A, 0x3D))   # amber, top left to bottom right
+MARK = (0x1E, 0x14, 0x07)
 ICO_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
-SS = 4  # supersampling per axis, for smooth edges
+SS = 6  # supersampling per axis, for smooth edges
 
 
-def inside(x, y, x0, y0, x1, y1, r):
+def wall(unit, plate, outer, centre, ring, lit, play):
+    """Shapes for one drawing, in a 0..unit square: the plate, eight tiles (outer and centre give each
+    column's / row's span), the ring of plate colour that sets the lit tile off its neighbours, the
+    lit tile, and the play mark (centre x, centre y, height, corner rounding). Returned in 0..1."""
+    def rect(x0, y0, x1, y1, r, fill):
+        return ("rect", x0 / unit, y0 / unit, x1 / unit, y1 / unit, r / unit, fill)
+    shapes = [rect(*plate, PLATE)]
+    spans = [outer[0], centre, outer[1]]
+    for j, (y0, y1) in enumerate(spans):
+        for i, (x0, x1) in enumerate(spans):
+            if (i, j) != (1, 1):
+                shapes.append(rect(x0, y0, x1, y1, outer[2], DIM_A if (i + j) % 2 else DIM_B))
+    shapes.append(rect(*ring, PLATE))
+    shapes.append(rect(*lit, LIT))
+    cx, cy, h, r = play
+    pts = [(cx - h * 0.36, cy - h / 2), (cx - h * 0.36, cy + h / 2), (cx + h * 0.5, cy)]
+    shapes.append(("tri", [(x / unit, y / unit) for x, y in pts], r / unit, MARK))
+    return shapes
+
+
+# The master, on the 64 grid of assets/logo/tessera-wall.svg: tiles 12 wide at 11, 26 and 41.
+MASTER = wall(64, plate=(2, 2, 62, 62, 14), outer=((11, 23), (41, 53), 2.5), centre=(26, 38),
+              ring=(17.5, 17.5, 46.5, 46.5, 6.5), lit=(19, 19, 45, 45, 5), play=(33, 32, 11, 0.88))
+SMALL = {
+    32: wall(32, plate=(0.5, 0.5, 31.5, 31.5, 7), outer=((4, 9), (23, 28), 1.2), centre=(12, 20),
+             ring=(9, 9, 23, 23, 3.5), lit=(10, 10, 22, 22, 2.5), play=(16.5, 16, 6, 0.45)),
+    24: wall(24, plate=(0.5, 0.5, 23.5, 23.5, 5.5), outer=((3, 7), (17, 21), 1), centre=(9, 15),
+             ring=(6, 6, 18, 18, 3), lit=(7, 7, 17, 17, 2), play=(12.4, 12, 5, 0.35)),
+    16: wall(16, plate=(0, 0, 16, 16, 3.5), outer=((2, 5), (11, 14), 0.6), centre=(6, 10),
+             ring=(4, 4, 12, 12, 1.8), lit=(5, 5, 11, 11, 1.2), play=(8.3, 8, 3.4, 0.25)),
+}
+
+
+def in_rect(x, y, x0, y0, x1, y1, r):
     if not (x0 <= x <= x1 and y0 <= y <= y1):
         return False
     cx = min(max(x, x0 + r), x1 - r)
@@ -29,7 +64,32 @@ def inside(x, y, x0, y0, x1, y1, r):
     return (x - cx) ** 2 + (y - cy) ** 2 <= r * r
 
 
-def render(size):
+def in_tri(x, y, pts, r):
+    """Inside the triangle, or within r of its edges (corners rounded the way a stroke rounds them)."""
+    (ax, ay), (bx, by), (cx, cy) = pts
+
+    def side(px, py, qx, qy):
+        return (qx - px) * (y - py) - (qy - py) * (x - px)
+    d1, d2, d3 = side(ax, ay, bx, by), side(bx, by, cx, cy), side(cx, cy, ax, ay)
+    if (d1 >= 0 and d2 >= 0 and d3 >= 0) or (d1 <= 0 and d2 <= 0 and d3 <= 0):
+        return True
+    for (px, py), (qx, qy) in (((ax, ay), (bx, by)), ((bx, by), (cx, cy)), ((cx, cy), (ax, ay))):
+        dx, dy = qx - px, qy - py
+        t = max(0.0, min(1.0, ((x - px) * dx + (y - py) * dy) / (dx * dx + dy * dy)))
+        if (x - px - t * dx) ** 2 + (y - py - t * dy) ** 2 <= r * r:
+            return True
+    return False
+
+
+def colour_at(fill, x, y, box):
+    if fill[0] != "grad":
+        return fill
+    x0, y0, x1, y1 = box
+    t = min(1.0, max(0.0, ((x - x0) + (y - y0)) / ((x1 - x0) + (y1 - y0))))
+    return tuple(round(a + (b - a) * t) for a, b in zip(fill[1], fill[2]))
+
+
+def render(size, shapes):
     """Rows of (r, g, b, a) tuples, top to bottom."""
     rows = []
     n = SS * SS
@@ -42,9 +102,13 @@ def render(size):
                 for sx in range(SS):
                     x = (px + (sx + 0.5) / SS) / size
                     colour = None
-                    for x0, y0, x1, y1, r, c in SHAPES:
-                        if inside(x, y, x0, y0, x1, y1, r):
-                            colour = c
+                    for shape in shapes:
+                        if shape[0] == "rect":
+                            _, x0, y0, x1, y1, r, fill = shape
+                            if in_rect(x, y, x0, y0, x1, y1, r):
+                                colour = colour_at(fill, x, y, (x0, y0, x1, y1))
+                        elif in_tri(x, y, shape[1], shape[2]):
+                            colour = shape[3]
                     if colour:
                         acc[0] += colour[0]; acc[1] += colour[1]; acc[2] += colour[2]; acc[3] += 1
             a = acc[3]
@@ -72,8 +136,13 @@ def dib(rows):
     return header + pixels + mask
 
 
+def drawing_for(size):
+    """The hand-drawn version for 16, 24 and 32; 20 uses the 24 drawing (closest); the rest the master."""
+    return SMALL.get(size) or (SMALL[24] if size == 20 else MASTER)
+
+
 def main():
-    images = {s: render(s) for s in ICO_SIZES}
+    images = {s: render(s, drawing_for(s)) for s in ICO_SIZES}
     blobs = [(s, png(images[s]) if s >= 256 else dib(images[s])) for s in ICO_SIZES]
     offset = 6 + 16 * len(blobs)
     out = struct.pack("<HHH", 0, 1, len(blobs))

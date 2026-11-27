@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Source of the README banners and the social preview. Rendered to PNG with headless Chrome:
+     assets/logo/render.ps1. #light / #dark pick the theme, #social the 1280x640 social-preview layout. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap">
+<style>
+  :root { --bg: #140B17; --fg: #F4EEF6; --sub: #C9B6CF; --tileA: #3B1541; --tileB: #2C1031; --edge: #4B2254; }
+  .light { --bg: #F8F4F9; --fg: #24102A; --sub: #6A5470; --tileA: #E9DDEE; --tileB: #F0E7F3; --edge: #DCCBE2; }
+  html, body { margin: 0; background: var(--bg); }
+  .frame { position: relative; width: 1280px; height: 400px; overflow: hidden; background: var(--bg); }
+  .social .frame { height: 640px; }
+  .copy { position: absolute; left: 88px; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .brand img { width: 128px; height: 128px; }
+  .social .brand { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .social .brand img { width: 136px; height: 136px; }
+  h1 { margin: 0; font: 700 84px/1 "Space Grotesk", "Segoe UI", sans-serif; letter-spacing: -0.02em; color: var(--fg); }
+  .social h1 { font-size: 104px; }
+  p { margin: 0; font: 400 28px/1.35 Inter, "Segoe UI", sans-serif; color: var(--sub); max-width: 26ch; }
+  .social p { font-size: 34px; max-width: 24ch; }
+  canvas { position: absolute; inset: 0; z-index: 1; }
+</style>
+<body>
+<div class="frame">
+  <canvas id="wall"></canvas>
+  <div class="copy">
+    <div class="brand"><img src="tessera-wall.svg" alt=""><h1>Tessera Wall</h1></div>
+    <p>Many videos at once, as one full-screen wall. Point at one to hear it.</p>
+  </div>
+</div>
+<script>
+  const mode = location.hash.slice(1);
+  if (mode.includes("light")) document.body.classList.add("light");
+  if (mode.includes("social")) document.body.classList.add("social");
+  const frame = document.querySelector(".frame"), cv = document.getElementById("wall");
+  const W = frame.clientWidth, H = frame.clientHeight, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  // A wall of tiles to the right of the words, fading in from them; one tile grown and lit, as in the icon.
+  const textRight = document.querySelector(".copy").getBoundingClientRect().right;
+  const cell = Math.min(H / 4.2, 112), gap = cell * 0.14, rows = Math.ceil(H / cell) + 1;
+  const x0 = textRight + cell * 0.35, y0 = H / 2 - cell * (rows / 2) + gap / 2;
+  const cols = Math.ceil((W - x0) / cell) + 1;
+  let n = 11;
+  const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  const lit = { c: Math.min(2, cols - 2), r: Math.floor(rows / 2) - 1 };
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (c === lit.c && r === lit.r) continue;
+    const x = x0 + c * cell, y = y0 + r * cell;
+    const fade = Math.min(1, Math.max(0.15, (c + 0.5) / 2.5));
+    g.globalAlpha = fade * (0.55 + rnd() * 0.45);
+    g.fillStyle = (r + c) % 2 ? css("--tileA") : css("--tileB");
+    rr(x, y, cell - gap, cell - gap, cell * 0.12); g.fill();
+  }
+  g.globalAlpha = 1;
+  const lx = x0 + lit.c * cell - cell * 0.22, ly = y0 + lit.r * cell - cell * 0.22, ls = cell * 1.44 - gap;
+  g.save(); g.shadowColor = "rgba(255,150,60,0.55)"; g.shadowBlur = cell * 0.6;
+  const grad = g.createLinearGradient(lx, ly, lx + ls, ly + ls);
+  grad.addColorStop(0, "#FFC861"); grad.addColorStop(1, "#FF8A3D");
+  g.fillStyle = grad; rr(lx, ly, ls, ls, cell * 0.16); g.fill(); g.restore();
+  const cx = lx + ls / 2 + ls * 0.04, cy = ly + ls / 2, h = ls * 0.38;
+  g.fillStyle = "#1E1407"; g.strokeStyle = "#1E1407"; g.lineJoin = "round"; g.lineWidth = h * 0.16;
+  g.beginPath(); g.moveTo(cx - h * 0.36, cy - h / 2); g.lineTo(cx - h * 0.36, cy + h / 2); g.lineTo(cx + h * 0.5, cy);
+  g.closePath(); g.fill(); g.stroke();
+</script>
+</body>

@@ -110,8 +110,8 @@ def candidates() -> list[str]:
         shipped_v = parse_version(bundled_version())
         return [own, shipped] if shipped_v is None or own_v > shipped_v else [shipped, own]
     found = [p for p in (shipped, own) if p]
-    if not found and shutil.which("yt-dlp"):
-        found = [shutil.which("yt-dlp")]
+    if not found and C.on_path("yt-dlp"):                 # not shutil.which: it looks in the current folder first
+        found = [C.on_path("yt-dlp")]
     return found
 
 

@@ -119,6 +119,24 @@ def test_find_mpv():
     print("   mpv found at:", found)
 
 
+def test_on_path_ignores_the_current_folder():
+    """An mpv.exe in the folder the app was started in (a downloaded folder of videos) is never used;
+    one in a folder on PATH is."""
+    here, elsewhere = tempfile.mkdtemp(prefix="tw-cwd-"), tempfile.mkdtemp(prefix="tw-path-")
+    for d in (here, elsewhere):
+        open(os.path.join(d, "fakeplayer.exe"), "wb").close()
+    old_cwd, old_path = os.getcwd(), os.environ.get("PATH", "")
+    try:
+        os.chdir(here)
+        os.environ["PATH"] = os.pathsep.join([".", "", old_path])
+        assert C.on_path("fakeplayer") is None, "found in the current folder"
+        os.environ["PATH"] = os.pathsep.join([".", f'"{elsewhere}"', old_path])
+        assert C.on_path("fakeplayer") == os.path.join(elsewhere, "fakeplayer.exe")
+    finally:
+        os.chdir(old_cwd)
+        os.environ["PATH"] = old_path
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -78,7 +78,7 @@ def enable_drop(root, incoming: queue.Queue):
 
 
 def dark_title_bar(win) -> bool:
-    """Give a window a dark title bar matching its body (#101214), through the same Windows option
+    """Give a window a dark title bar matching its body (#141115), through the same Windows option
     dark-mode apps use. Windows 11 honours the exact colour; Windows 10 20H1+ uses its own dark grey."""
     try:
         win.update_idletasks()
@@ -86,7 +86,7 @@ def dark_title_bar(win) -> bool:
         dwm = ctypes.windll.dwmapi
         on = ctypes.c_int(1)
         ok = dwm.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(on), ctypes.sizeof(on)) == 0   # immersive dark mode
-        caption, text = ctypes.c_uint(0x00141210), ctypes.c_uint(0x00E6E6E6)                  # COLORREF = 0x00BBGGRR
+        caption, text = ctypes.c_uint(0x00151114), ctypes.c_uint(0x00E8E5E8)                  # COLORREF = 0x00BBGGRR
         dwm.DwmSetWindowAttribute(hwnd, 35, ctypes.byref(caption), 4)
         dwm.DwmSetWindowAttribute(hwnd, 36, ctypes.byref(text), 4)
         return ok
@@ -287,15 +287,19 @@ def rounded(cv, x0, y0, x1, y1, r, fill: str, bg: str, stroke: str | None = None
 # After Windows 11 (Fluent 2): 14 px body text, 12 px captions, 4 px grid, 32 px controls, 4 px corners on
 # controls and 5 px on cards, all scaled by Metrics.f to the screen. Settings, the start window, the template
 # window, the text dialogs, the wall's menu bar, Recent list and controls list are all built from these.
-BG, CARD, EDGE, WELL, CTL = "#101214", "#1A1E23", "#232830", "#121519", "#2C323A"
-FG, DIM, FAINT, ACCENT, ACCENT_HOT, HOT = "#E6E6E6", "#A3ACB6", "#5A626B", "#6CB6FF", "#8FC8FF", "#262C33"
-ON_ACCENT, DANGER, THUMB = "#0B0D0F", "#C42B1C", "#3A4048"
-TRACK = "#6B747E"            # a slider's unfilled track: 3.5:1 on CARD (WCAG 1.4.11 asks 3:1 for controls)
+# The greys lean slightly toward the icon's plum (hue about 290 degrees), each at the same luminance as the
+# neutral grey it replaced, so the contrast ratios noted below did not change.
+BG, CARD, EDGE, WELL, CTL = "#141115", "#211C22", "#2D252F", "#181318", "#352F36"
+# The accent is the amber of the icon's playing tile (tools/make_icon.py); text on it is near-black brown.
+FG, DIM, FAINT, ACCENT, ACCENT_HOT, HOT = "#E8E5E8", "#B1A9B2", "#685E6A", "#FFB547", "#FFC861", "#312933"
+ON_ACCENT, DANGER, THUMB = "#1E1407", "#C42B1C", "#443E45"
+LIT_WELL = "#2A1F10"         # a drop zone with something dragged over it: a dark, warm version of the accent
+TRACK = "#7C6F7D"            # a slider's unfilled track: 3.5:1 on CARD (WCAG 1.4.11 asks 3:1 for controls)
 
 
 def focus_ring(cv, x0, y0, x1, y1, r, fill, behind):
     """Fluent's focus visual on a drawn control: a 2 px light outer line and a 1 px dark inner line, so one
-    of them stands out on any fill (the light one alone is only 1.7:1 on the accent blue). Draw it in
+    of them stands out on any fill (the light one alone is only about 1.3:1 on the amber accent). Draw it in
     place of the control's own background shape; draw the control's content on top."""
     rounded(cv, x0, y0, x1, y1, r, fill, behind, FG, 2)
     rounded(cv, x0 + 2, y0 + 2, x1 - 2, y1 - 2, max(1, r - 2), fill, FG, BG, 1)
@@ -558,7 +562,7 @@ def key_chip(parent, text: str, font, behind: str) -> tk.Canvas:
     pad, h = max(5, -font[1] // 2), int(-font[1] * 1.7)
     w = max(h, fnt.measure(text) + 2 * pad)
     cv = tk.Canvas(parent, width=w, height=h, bg=behind, highlightthickness=0)
-    rounded(cv, 0, 0, w, h, max(3, h // 6), CTL, behind, "#3A414A", 1)
+    rounded(cv, 0, 0, w, h, max(3, h // 6), CTL, behind, "#453F46", 1)
     cv.create_text(w / 2, h / 2, text=text, font=font, fill="white")
     return cv
 
@@ -589,7 +593,7 @@ def ask_text(parent, title: str, prompt: str, ok: str, initial: str = "", topmos
         focused = entry.focus_get() is entry
         rounded(box, 0, 0, box_w, box_h, m.f(4), WELL, BG, CTL, 1)
         box.create_rectangle(m.f(4), box_h - (2 if focused else 1), box_w - m.f(4), box_h,
-                             fill=ACCENT if focused else "#8A939D", width=0, tags="shape")
+                             fill=ACCENT if focused else "#9A8E9B", width=0, tags="shape")
         box.tag_lower("shape")
     box.create_window(m.f(10), box_h // 2, anchor="w", window=entry, width=box_w - 2 * m.f(10))
     entry.bind("<FocusIn>", draw_box)
@@ -845,7 +849,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
         h_ = sb.winfo_height()
         if scroll["on"] and h_ > 1:
             y0, y1 = scroll["first"] * h_, max(scroll["first"] * h_ + f(24), scroll["last"] * h_)
-            rounded(sb, 0, y0, f(6), min(h_, y1), f(3), "#4A525C", bg)
+            rounded(sb, 0, y0, f(6), min(h_, y1), f(3), "#574F59", bg)
     view.config(yscrollcommand=draw_bar)
     sb.bind("<Configure>", lambda e: draw_bar())
     sb.bind("<B1-Motion>", lambda e: view.yview_moveto(max(0.0, e.y / max(1, sb.winfo_height())
@@ -990,7 +994,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
         located[name] = cv
 
     def segments(parent_, name, options):
-        """A segmented choice, control_w wide, options of equal width; the chosen one is blue.
+        """A segmented choice, control_w wide, options of equal width; the chosen one is in the accent colour.
         Left and Right change it when it has the keyboard focus."""
         cv = tk.Canvas(parent_, width=control_w, height=control_h, bg=card, highlightthickness=0, cursor="hand2",
                        takefocus=1)
@@ -1058,9 +1062,9 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
                 k = f(6) if focused else f(7)
                 rounded(cv, w_ - r_ - k, r_ - k, w_ - r_ + k, r_ + k, k, "#0B0D0F", accent)
             else:
-                rounded(cv, 0, 0, w_, h_, r_, card, card, fg if focused else "#8A939D", 2 if focused else 1)
+                rounded(cv, 0, 0, w_, h_, r_, card, card, fg if focused else "#9A8E9B", 2 if focused else 1)
                 k = f(6)
-                rounded(cv, r_ - k, r_ - k, r_ + k, r_ + k, k, "#B5BDC6", card)
+                rounded(cv, r_ - k, r_ - k, r_ + k, r_ + k, k, "#C0BAC2", card)
             word.config(text="On" if var.get() else "Off")
 
         def toggle(e=None):
@@ -1192,7 +1196,7 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
     chosen: list = []
     chosen_plan: list = []                                # a templates.Plan, when a template was chosen
     u = text_unit(root)                                   # layout unit in pixels: 14 at 100 % scaling
-    bg, panel, fg, dim, accent = "#101214", "#1B1F24", "#E6E6E6", "#9AA4AF", "#6CB6FF"
+    bg, panel, fg, dim, accent = "#141115", "#231C24", "#E8E5E8", "#A9A0AA", ACCENT
     w, h = u * 42, u * 31
     mx, my, mw, mh = monitor_under_cursor()
     root.geometry(f"{w}x{h}+{mx + (mw - w) // 2}+{my + (mh - h) // 2}")
@@ -1267,8 +1271,8 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
         lit = zone["state"] == "drag"
         warm = zone["state"] == "hover"
         drop.delete("all")
-        rounded(drop, 0, 0, w_, h_, f(8), "#16202C" if lit else (HOT if warm else CARD), bg,
-                ACCENT if lit else ("#3A424C" if warm else EDGE), 2 if lit else 1)
+        rounded(drop, 0, 0, w_, h_, f(8), LIT_WELL if lit else (HOT if warm else CARD), bg,
+                ACCENT if lit else ("#463F48" if warm else EDGE), 2 if lit else 1)
         top = h_ // 2 - (f(22) if glyph else f(10))
         if glyph:                                          # an upload arrow, from Windows' icon font
             drop.create_text(w_ // 2, top - f(4), text="", font=glyph, fill=ACCENT if lit else DIM)
@@ -1461,6 +1465,43 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
     settings_link = Button(footer, "Settings", show_settings, m, kind="subtle")
     settings_link.pack(side="right")
     buttons["settings"] = settings_link
+    collecting: list = []
+
+    def copy_diagnostics():
+        """A report for a bug report (diagnostics.py), collected off the Tk thread: it runs mpv and
+        yt-dlp's helpers for their versions, about a second."""
+        if collecting:
+            return
+        import threading
+        import diagnostics
+        result: list = []
+        collecting.append(True)
+        status.config(text="Collecting diagnostics…")
+
+        def work():
+            try:
+                result.append(diagnostics.report())
+            except Exception as e:                         # shown, not lost in a dead thread
+                log.exception("diagnostics failed")
+                result.append(e)
+
+        def wait():
+            if not result:
+                jobs.append(root.after(100, wait))
+                return
+            collecting.clear()
+            text = result[0]
+            if isinstance(text, Exception) or not diagnostics.copy_text(text):
+                status.config(text="Could not copy the diagnostics. Attach %TEMP%\\tesserawall.log instead.")
+                return
+            log.info("diagnostics copied: %d lines", text.count("\n") + 1)
+            status.config(text="Diagnostics copied. Paste them into a GitHub issue.")
+        threading.Thread(target=work, name="diagnostics", daemon=True).start()
+        jobs.append(root.after(100, wait))
+
+    diag_link = Button(footer, "Copy diagnostics", copy_diagnostics, m, kind="subtle")
+    diag_link.pack(side="right", padx=(0, f(4)))
+    buttons["diagnostics"] = diag_link
 
     if can_drop:
         try:
@@ -1588,7 +1629,7 @@ def template_window(folders: list, config_path: str | None, parent=None) -> "tem
         win.transient(parent)
     win.title("Tessera Wall – templates")
     u = text_unit(win)
-    bg, panel, fg, dim, accent = "#101214", "#1B1F24", "#E6E6E6", "#9AA4AF", "#6CB6FF"
+    bg, panel, fg, dim, accent = "#141115", "#231C24", "#E8E5E8", "#A9A0AA", ACCENT
     win.configure(bg=bg, padx=u * 2, pady=u * 2)
     win.resizable(False, False)
     font = lambda s=1.0, b=False: ("Segoe UI", -int(u * s), "bold") if b else ("Segoe UI", -int(u * s))

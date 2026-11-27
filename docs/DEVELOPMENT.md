@@ -43,6 +43,11 @@ folder on the development PC still has the old name; nothing depends on it.
 **Players and input**
 - One `mpv.exe` per video, embedded with `--wid` into a tkinter `Frame` inside one full-screen window.
   Each mpv has its own named pipe `\\.\pipe\tesserawall-<pid>-<n>`; all control goes through it.
+  Every `show-text` is sent with mpv's `$>` prefix (`ipc.literal_osd`), so `${...}` in a title, file
+  name or path is shown as written instead of being expanded by mpv. mpv and yt-dlp found on PATH come
+  from `config.on_path`, which never looks in the current folder (an Explorer verb starts the app in the
+  clicked folder). The pipe names stay predictable on purpose: the end-to-end tests address players by
+  them (security audit S3/S4, deferred).
 - mpv runs with `--input-cursor=no --input-vo-keyboard=no`, so its window is transparent to input and
   tkinter receives every click, wheel and key. Keys are forwarded to the focused player over IPC.
 - `Wall.tick()` runs every `TICK_MS` (16 ms while animating or fading): reap dead players, connect
@@ -226,6 +231,14 @@ folder on the development PC still has the old name; nothing depends on it.
   tests). The same path covers `n` / Page Down landing on a broken file.
 - Icon: `tools/make_icon.py` draws it with the standard library only and writes `tesserawall.ico` (exe,
   shortcuts, installer) and `tesserawall.png`; both are committed. `set_icon()` loads them from `app_dir()`.
+  The picture (since 0.16): a 3x3 wall with the middle video grown over its neighbours and lit amber, on
+  mpv's dark plum (a nod to mpv without copying its purple disc and white play mark). 16, 24 and 32 px
+  are separate drawings on whole pixels; larger sizes come from the master, which is also
+  `assets/logo/tessera-wall.svg`. Keep the two in step.
+- Banners: `assets/logo/banner.html` is the source of the README banners (`banner-dark.png`,
+  `banner-light.png`, picked by the reader's GitHub theme) and of `social-preview.png` (1280x640, set by
+  hand in the repository's settings, under Social preview). `assets/logo/render.ps1` renders all three
+  with headless Chrome or Edge.
 - Controls list: `Wall.toggle_help` builds a borderless always-on-top `tk.Toplevel` from the
   `HELP_SECTIONS` table (laid out in two columns by `HELP_COLUMNS`) at the top of `wall.py`; key
   names become key chips. **When a key or gesture changes, update `HELP_SECTIONS` and the README.**
@@ -247,7 +260,7 @@ folder on the development PC still has the old name; nothing depends on it.
   only when the screen is too short for it; it calls every card's `fit()` before sizing the window. **Use these for any new window or control rather than plain tk widgets.**
 - Look and feel (checked by `tests/look_test.py`, `start_test.py`, `settings_test.py` and screenshots):
   - Gutters and focus outline: each tile's frame is placed `TILE_GAP // 2` px inside its layout rect
-    (`Wall.animate`); the layout maths and logged rects are unchanged. `Wall.ring`, a blue frame below
+    (`Wall.animate`); the layout maths and logged rects are unchanged. `Wall.ring`, a frame in the accent colour below
     the tiles, is placed at the focused tile's full rect so it shows through the gutter.
   - On-screen text: every player gets `--osd-*` options (Segoe UI, fixed pixel size from the screen
     height, `background-box` style, outline colour equal to the box colour so there are no black blobs,
@@ -261,7 +274,18 @@ folder on the development PC still has the old name; nothing depends on it.
   - Rounded corners on the borderless controls list: `round_corners()` (Windows 11 only).
   - Hover colours on flat buttons: `hover()`. The start window's drop zone is a Canvas with a dashed
     border that lights up on `<<DropEnter>>` and can be clicked to choose files.
-- Log: `%TEMP%\tesserawall.log`, rewritten each run. Under `pythonw.exe` it is the only diagnostic.
+- Log: `%TEMP%\tesserawall.log`, rewritten each run; at start the old one is moved to
+  `tesserawall.previous.log` first (only by the instance that opens the log, not by launches that hand
+  files to a running wall). Under `pythonw.exe` it is the only diagnostic.
+- Copy diagnostics (start window, beside Settings): `diagnostics.py` builds a plain-text report (app and
+  Windows versions, every display adapter from the driver registry with driver version and reported
+  memory, each monitor's size, scale and refresh rate, RAM and the memory guard's card limit, mpv /
+  yt-dlp / Deno versions, settings changed from their defaults, the ends of the previous and current
+  logs). Each part is wrapped so one failure is written into the report instead of losing it. The
+  Windows user name is replaced in paths (`%USERPROFILE%`, `<user>`); video names stay, and the report
+  says so. It is collected on a worker thread (mpv and Deno are run for their versions) and put on the
+  clipboard with the Win32 API, not Tk's clipboard, which on Windows may only render while the app
+  runs. Nothing is sent anywhere. `test_diagnostics.py` covers the parts except the clipboard.
 - Playback keys (Phase 2): speed, frame step, A-B loop and track keys post mpv commands with the
   `osd-msg` prefix, so mpv itself shows the result on the video. `set` needs its value as text (`"1"`,
   not `1`): mpv silently ignored a number.
@@ -545,7 +569,7 @@ Everything below was observed on one PC: Windows 11, mpv 0.41 and later 0.42 (th
 bundled pin), Python 3.13, one 2560x1440 monitor at 100% scaling, AMD GPU with HDR enabled.
 
 - Embedding, resizing and animation with 2-10 players; clean shutdown with no mpv left behind.
-- Every feature in the README's controls table except those listed under "Not verified", through the
+- Every feature in the user guide's controls table (docs/GUIDE.md) except those listed under "Not verified", through the
   end-to-end tests, with real mouse and keyboard input.
 - Audio following the hover and the crossfade were confirmed by ear by the original user.
 
@@ -652,7 +676,7 @@ Notes for anyone running or writing them:
   height / 90, which ignored both. Settings drops to one column when two would be wider than the
   screen (about 95 units). The wall's own overlays (controls list, on-screen text) still scale with the
   screen height, since the wall is read from a distance. Every drawn control is reachable by Tab and
-  draws `focus_ring()` (2 px light outside, 1 px dark inside, visible on the accent blue too); sliders
+  draws `focus_ring()` (2 px light outside, 1 px dark inside, visible on the amber accent too); sliders
   take arrows, Page Up/Down, Home/End. A slider's unfilled track is `TRACK` (3.5:1 on a card). The menu
   bar opens from the keyboard with F10 (`show_topbar(keyboard=True)`: it holds `dialog_open` until Esc
   or a pick, set before the bar is built, because building runs the wall's tick, which hides a bar the
