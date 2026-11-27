@@ -207,7 +207,22 @@ folder on the development PC still has the old name; nothing depends on it.
   `public_repo`) and only works once the first manifest (winget-pkgs PR #490665) has been merged.
 - Installer checked 2026-11-12 on the development PC (silent install, upgrade over an existing
   install, shortcuts, Send To targets, right-click on files and folders, uninstall leaves only the
-  user's settings). Not yet tried on a clean PC or through the interactive wizard.
+  user's settings). Clean PC: `tests\sandbox\run.ps1` (silent install, use, uninstall). Interactive wizard
+  (2026-11-26): `run.ps1 -Script wizard_test.ps1` clicks through it with Enter and screenshots each page:
+  tasks page (both ticked), Ready, progress, Finish (starts the app); then again with the app open, as an
+  update: "Preparing to Install" offers to close it, the update closes, replaces and restarts it.
+  The wizard shows the app's icon in each page's corner and a plum side panel on the first and last pages
+  (`WizardSmallImageFile`, `WizardImageFile`: BMPs from tools/make_icon.py in assets/installer, several
+  sizes so Inno can pick one per display scaling).
+- Real compressed files (2026-11-26, M1): the CC-BY Blender films (Big Buck Bunny, Sintel, Tears of Steel)
+  re-encoded with the bundled mpv: H.264 1080p, 10-bit HEVC 1080p, VP9, AV1, 4K HEVC, portrait and square
+  crops, plus 300 four-second clips (200 landscape, 60 portrait, 40 square). A wall of the ten mixed files
+  started all of them within 0.8 s; the 300-clip folder opened 24 (the limit, reported) and swapped 428
+  times in 75 s with "when a video ends: random", no failures or restarts; Best fit read 300 shapes in
+  0.47 s (0 s cached) and chose 3x3 16:9. Checked through the log; the pictures themselves were not seen.
+- Display scaling (2026-11-26): at 125 % and 150 % on the 2560x1440 monitor the start window, Settings
+  (it scrolls, Done stays visible) and the wall (fills the screen in real pixels) are sharp and in place.
+  Mixed scaling across two monitors is still untested (Per-Monitor v1; Tk ignores WM_DPICHANGED).
 - Settings window: `settings_window()` is built from the `SETTINGS_UI` table, laid out after Windows 11's
   Settings app (Fluent 2): two columns (a `("column",)` entry starts the second), one rounded card per
   setting with its title and grey description on the left and its control on the right: a slider, a

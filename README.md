@@ -147,8 +147,8 @@ use about 1 GB of graphics memory.
 
 ## Status
 
-Beta. Developed and tested on one PC (Windows 11, one 2560×1440 monitor, AMD graphics) and on a fresh
-Windows 11 install. Other graphics cards, Windows 10, display scaling other than 100 % and more than one
+Beta. Developed and tested on one PC (Windows 11, one 2560×1440 monitor at 100, 125 and 150 % scaling,
+AMD graphics) and on a fresh Windows 11 install. Other graphics cards, Windows 10 and more than one
 monitor are untested so far: if you try it on one of those, a short
 [report](https://github.com/jdotcollins/tessera-wall/issues) (it works, or what went wrong) helps a lot.
 

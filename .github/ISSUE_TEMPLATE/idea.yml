@@ -1,0 +1,16 @@
+name: An idea
+description: Something you'd like Tessera Wall to do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New features are on hold until 1.0, which is about making what's there work on more PCs. Ideas are
+        still welcome and are kept for after it.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: And what you're using the wall for, if you'd like to say; it helps weigh ideas.
+    validations:
+      required: true

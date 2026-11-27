@@ -1,0 +1,51 @@
+name: Something went wrong
+description: A crash, a video that won't play, something that looks or behaves wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. The most useful thing you can add is the **diagnostics**: open Tessera Wall
+        (the start window) and click **Copy diagnostics**, then paste below. It holds your Windows, graphics
+        and display details and the end of the log of the run before, which is usually the one that went wrong.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what you expected instead.
+      placeholder: "I opened a folder of 9 videos and two stayed black; the others played."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: The steps, if you know them. "It happened once" is fine too.
+      placeholder: |
+        1. Right-click a folder, Play together in Tessera Wall
+        2. Press + three times
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - The installer from GitHub
+        - winget
+        - Running from source
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Start window > Copy diagnostics, then paste. Read it first: the log lines name the videos and links you
+        played. Remove any you'd rather not share. (Older versions without the button: attach
+        `%TEMP%\tesserawall.log`.)
+      render: text
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you post
+      options:
+        - label: I read the diagnostics and I'm fine sharing what's in them.

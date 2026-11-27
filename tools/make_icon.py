@@ -10,7 +10,9 @@ side. assets/logo/tessera-wall.svg is the same drawing as SVG, for the README an
 
 Large sizes are drawn from MASTER (a 64-unit grid). 16, 24 and 32 pixels have their own drawings on
 whole pixels (SMALL), because the master scaled down puts tile edges between pixels and turns them to
-mush. Change shapes or colours here and re-run; commit the generated files.
+mush. Change shapes or colours here and re-run; commit the generated files. It also writes the installer
+wizard's images (assets/installer/*.bmp, named in installer.iss): the icon on white for the corner of each
+page, and a plum panel with the icon for the side of the first and last pages.
 """
 import struct
 import zlib
@@ -136,6 +138,53 @@ def dib(rows):
     return header + pixels + mask
 
 
+def bmp(rows):
+    """24-bit Windows bitmap (bottom-up, rows padded to 4 bytes), for Inno Setup's wizard images."""
+    h, w = len(rows), len(rows[0])
+    pad = (4 - (w * 3) % 4) % 4
+    pixels = b"".join(bytes(v for (r, g, b) in row for v in (b, g, r)) + bytes(pad) for row in reversed(rows))
+    header = struct.pack("<IiiHHIIiiII", 40, w, h, 1, 24, 0, len(pixels), 2835, 2835, 0, 0)
+    return b"BM" + struct.pack("<IHHI", 14 + 40 + len(pixels), 0, 0, 54) + header + pixels
+
+
+def over(rows, background, x0=0, y0=0):
+    """Composite RGBA rows onto an RGB canvas (a list of lists, changed in place) at (x0, y0)."""
+    for j, row in enumerate(rows):
+        for i, (r, g, b, a) in enumerate(row):
+            if a:
+                br, bg, bb = background[y0 + j][x0 + i]
+                background[y0 + j][x0 + i] = (round(r * a / 255 + br * (255 - a) / 255),
+                                              round(g * a / 255 + bg * (255 - a) / 255),
+                                              round(b * a / 255 + bb * (255 - a) / 255))
+    return background
+
+
+# Inno Setup's wizard: the small image (top right of every page, on white) at its sizes for 100-250 %
+# scaling, and the side panel of the first and last pages (164 x 314 at 100 %) at 100, 150 and 200 %.
+WIZARD_SMALL = (55, 64, 69, 83, 92, 110, 119, 138)
+WIZARD_LARGE = ((164, 314), (246, 471), (328, 628))
+PANEL_TOP, PANEL_BOTTOM = (0x4A, 0x1C, 0x52), (0x24, 0x0D, 0x29)
+
+
+def wizard_images(folder):
+    import os
+    os.makedirs(folder, exist_ok=True)
+    for s in WIZARD_SMALL:
+        canvas = [[(255, 255, 255)] * s for _ in range(s)]
+        icon = render(round(s * 0.86), drawing_for(round(s * 0.86)))
+        off = (s - len(icon)) // 2
+        with open(os.path.join(folder, f"wizard-small-{s}.bmp"), "wb") as f:
+            f.write(bmp(over(icon, canvas, off, off)))
+    for w, h in WIZARD_LARGE:
+        canvas = [[tuple(round(a + (b - a) * y / (h - 1)) for a, b in zip(PANEL_TOP, PANEL_BOTTOM))] * w
+                  for y in range(h)]
+        size = round(w * 0.56)
+        icon = render(size, MASTER)
+        with open(os.path.join(folder, f"wizard-{w}.bmp"), "wb") as f:
+            f.write(bmp(over(icon, canvas, (w - size) // 2, round(h * 0.36) - size // 2)))
+    print("wrote wizard images to", folder)
+
+
 def drawing_for(size):
     """The hand-drawn version for 16, 24 and 32; 20 uses the 24 drawing (closest); the rest the master."""
     return SMALL.get(size) or (SMALL[24] if size == 20 else MASTER)
@@ -156,6 +205,7 @@ def main():
     with open("tesserawall-256.png", "wb") as f:       # preview only; not shipped
         f.write(png(images[256]))
     print("wrote tesserawall.ico", [s for s, _ in blobs], "and tesserawall.png (64 px)")
+    wizard_images("assets/installer")
 
 
 if __name__ == "__main__":

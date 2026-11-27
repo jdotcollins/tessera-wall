@@ -1,0 +1,53 @@
+name: I tried it on my PC
+description: Tell us how it went on your hardware, good or bad. Every report helps on the way to 1.0.
+labels: [test report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tessera Wall has so far been tested on one PC (AMD graphics, one 2560×1440 monitor). Reports from
+        other graphics cards, laptops, more than one monitor and Windows 10 help most, even when everything
+        worked.
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - Everything worked
+        - It worked, with some problems
+        - It didn't work
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: PC or laptop model
+      placeholder: "Desktop, or e.g. Lenovo IdeaPad 5"
+  - type: input
+    id: graphics
+    attributes:
+      label: Graphics
+      description: Task Manager > Performance > GPU
+      placeholder: "Intel Iris Xe / NVIDIA RTX 3060 / AMD Radeon 780M"
+  - type: input
+    id: displays
+    attributes:
+      label: Monitors and scaling
+      description: Settings > System > Display
+      placeholder: "One 1920×1080 at 125 %, plus a TV at 100 %"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2 / Windows 10 22H2"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What you tried, and what you noticed
+      description: How many videos, files or links, anything slow, blurry, cut off or odd.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional, very useful)
+      description: Start window > Copy diagnostics, then paste. Read it first; it names the videos you played.
+      render: text
