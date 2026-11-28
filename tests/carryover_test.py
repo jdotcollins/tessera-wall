@@ -22,6 +22,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ipc import MpvIpc
 from stepfile_test import make_clip, key, log_text, LEFTDOWN, LEFTUP, KEYUP, VK_NEXT, VK_Q
+from twpipes import player_pipe
 
 APP = os.path.join(ROOT, "tesserawall.pyw")
 user32 = ctypes.windll.user32
@@ -42,7 +43,7 @@ def main():
     wall = subprocess.Popen([sys.executable, APP, "--exit-after", "30", "--session", session, "--resume"])
     try:
         time.sleep(3.5)
-        ipc = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-1", timeout=3)
+        ipc = MpvIpc(player_pipe(wall.pid, 1), timeout=3)
         start_a = ipc.get("time-pos")
         assert start_a is not None and start_a >= 11.5, f"restored session should start a at 12 s, got {start_a}"
         ipc.set("pause", True)

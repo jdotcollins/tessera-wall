@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import config as C
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 APP = os.path.join(ROOT, "tesserawall.pyw")
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
@@ -82,7 +83,7 @@ def main():
                             env=dict(os.environ, TESSERAWALL_UNFOCUSED_SKIP=SKIP))   # off by default in config.py
     try:
         time.sleep(5)
-        ipc = [MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-{n}", timeout=3) for n in range(1, N + 1)]
+        ipc = [MpvIpc(player_pipe(wall.pid, n), timeout=3) for n in range(1, N + 1)]
         pids = [c.get("pid") for c in ipc]
 
         def sample(label, seconds=5.0):

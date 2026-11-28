@@ -17,6 +17,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 L, P = "av://lavfi:testsrc2=s=1280x720:r=30", "av://lavfi:testsrc2=s=720x1280:r=30"
@@ -32,7 +33,7 @@ def move(x, y):
 def mutes(pid, ns):
     out = []
     for n in ns:
-        c = MpvIpc(rf"\\.\pipe\tesserawall-{pid}-{n}", timeout=2)
+        c = MpvIpc(player_pipe(pid, n), timeout=2)
         out.append(c.get("mute"))
         c.close()
     return out
@@ -54,7 +55,7 @@ def main():
         move(sw * 7 // 8, sh * 7 // 8)         # bottom-right tile
         time.sleep(0.8)
         m2 = mutes(proc.pid, [1, 2, 3, 4])
-        c = MpvIpc(rf"\\.\pipe\tesserawall-{proc.pid}-2", timeout=2)   # close the portrait tile from outside
+        c = MpvIpc(player_pipe(proc.pid, 2), timeout=2)   # close the portrait tile from outside
         c.command("quit", timeout=0.5)
         code = proc.wait(15)
     finally:

@@ -7,6 +7,7 @@ import os
 import queue
 import random
 import re
+import secrets
 import subprocess
 import threading
 import time
@@ -186,6 +187,10 @@ class Wall:
         # Start "armed" at the launch position: nothing gets focus until the mouse actually moves.
         self.pos_at_focus_change: tuple[int, int] | None = self.cursor()
         self.counter = 0
+        # Player pipe names carry a random part, so another user on the PC cannot make one first and
+        # receive what the player is told (the pid alone is visible to everyone). The tests read it from here.
+        self.pipe_prefix = rf"\\.\pipe\tesserawall-{os.getpid()}-{secrets.token_hex(8)}"
+        log.info("player pipes %s-N", self.pipe_prefix)
         self.anim_start: float | None = None
         self.need_layout = False
         self.closing = False
@@ -346,7 +351,7 @@ class Wall:
     def spawn(self, frame, path: str, start: float = 0):
         """Start an mpv player drawing into `frame`. Returns (process, pipe name), or None on failure."""
         self.counter += 1
-        pipe = rf"\\.\pipe\tesserawall-{os.getpid()}-{self.counter}"
+        pipe = f"{self.pipe_prefix}-{self.counter}"
         args = [self.mpv, f"--wid={frame.winfo_id()}", f"--input-ipc-server={pipe}",
                 "--mute=yes", "--osc=no", "--input-default-bindings=no", "--input-vo-keyboard=no",
                 "--input-cursor=no", "--cursor-autohide=no", f"--loop-file={self.loop_file(self.pool_of.get(path))}", "--keep-open=yes",

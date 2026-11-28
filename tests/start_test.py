@@ -21,6 +21,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -124,7 +125,7 @@ def main():
         r["resume_tiles"] = log_text().count("tile added")
         pos = []
         for n in (1, 2):
-            c = MpvIpc(rf"\\.\pipe\tesserawall-{p.pid}-{n}", timeout=3)
+            c = MpvIpc(player_pipe(p.pid, n), timeout=3)
             pos.append(c.get("time-pos")); c.close()
         r["resume_positions"] = [round(v, 1) if v is not None else None for v in pos]
         r["resume_exit"] = p.wait(20)

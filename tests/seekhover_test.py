@@ -23,6 +23,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc  # noqa: E402
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -105,7 +106,7 @@ def main():
         x, y, w, h = last_rect(0)
         move(x + w // 2, y + h // 2, 1.0)                          # focus video 0
         x, y, w, h = last_rect(0)
-        ipc = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-1", timeout=3)
+        ipc = MpvIpc(player_pipe(wall.pid, 1), timeout=3)
 
         for frac in (0.25, 0.75):                                  # 1.
             mark = len(log_text())

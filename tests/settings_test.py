@@ -18,6 +18,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -84,7 +85,7 @@ def main():
                             env=dict(os.environ, TESSERAWALL_NO_DIALOGS="1"))
     try:
         time.sleep(3.5)
-        ipc = [MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-{n}", timeout=3) for n in (1, 2, 3, 4)]
+        ipc = [MpvIpc(player_pipe(wall.pid, n), timeout=3) for n in (1, 2, 3, 4)]
         dims = lambda: sorted(c.get("brightness") for c in ipc)
         click_at(sw // 4, sh // 4)                          # pin a tile: one focused, three dimmed
         time.sleep(0.6)

@@ -24,6 +24,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc  # noqa: E402
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -118,7 +119,7 @@ def main():
     try:
         assert wait_count("relayout", 1, 10) and wait_count("aspect known", 5, 15), "the wall did not start"
         time.sleep(1.0)
-        ipc = [MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-{n}", timeout=3) for n in range(1, 6)]
+        ipc = [MpvIpc(player_pipe(wall.pid, n), timeout=3) for n in range(1, 6)]
         pos = lambda i: ipc[i].get("time-pos") or 0.0
 
         # 1. wheel over video 0 seeks it (all paused, so positions stay put between reads)

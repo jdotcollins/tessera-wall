@@ -33,7 +33,7 @@ import templates as T
 import updates
 import ytdlp
 from files import SESSION_PATH, expand, explorer_sorted, load_session  # expand: tests load this file by path and call it
-from instance import claim_control_pipe, gather_batch, listen
+from instance import ALONE, claim_control_pipe, gather_batch, listen
 from ui import enable_drop, make_root, start_window, template_window
 from wall import Wall
 from winapi import monitor_under_cursor
@@ -113,7 +113,8 @@ def main():
     claimed_at = time.monotonic()
     # From here on later launches queue their files here, even while the start window is open.
     incoming: queue.Queue = queue.Queue()
-    threading.Thread(target=listen, args=(listener, incoming), daemon=True).start()
+    if listener is not ALONE:    # ALONE: another user's program holds the pipe name; take no hand-overs
+        threading.Thread(target=listen, args=(listener, incoming), daemon=True).start()
 
     log_file = C.LOG_PATH or os.path.join(tempfile.gettempdir(), "tesserawall.log")
     try:      # keep the last run's log: after a problem, reopening the app to copy diagnostics must not erase it

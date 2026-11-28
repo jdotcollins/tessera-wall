@@ -21,6 +21,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -110,7 +111,7 @@ def main():
         r["A_removed"] = "tile removed (one fewer" in log_text()
         centres = [(rx + rw // 2, ry + rh // 2) for rx, ry, rw, rh in rects()]
         before = pixel_brightness(centres)
-        ipc = [MpvIpc(rf"\\.\pipe\tesserawall-{p.pid}-{n}", timeout=3) for n in (1, 2, 3)]
+        ipc = [MpvIpc(player_pipe(p.pid, n), timeout=3) for n in (1, 2, 3)]
         press(ord("B"), (VK_CTRL,), pause=1.0)
         r["A_black"] = pixel_brightness(centres)
         r["A_black_state"] = [(c.get("pause"), c.get("mute")) for c in ipc]
@@ -127,7 +128,7 @@ def main():
         p = launch(base + [LONG, LONG, LONG], 20)
         procs.append(p)
         time.sleep(3.5)
-        ipc = [MpvIpc(rf"\\.\pipe\tesserawall-{p.pid}-{n}", timeout=3) for n in (1, 2, 3)]
+        ipc = [MpvIpc(player_pipe(p.pid, n), timeout=3) for n in (1, 2, 3)]
         pos = lambda: [round(c.get("time-pos") or -1, 2) for c in ipc]
         ipc[1].command("seek", 8, "relative")
         ipc[2].command("seek", 4, "relative")

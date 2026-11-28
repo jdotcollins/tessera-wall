@@ -18,6 +18,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 SHOT = os.path.join(tempfile.gettempdir(), "tesserawall-shot.png")
@@ -85,7 +86,7 @@ def last_rects():
 
 
 def prop(pid, n, name):
-    c = MpvIpc(rf"\\.\pipe\tesserawall-{pid}-{n}", timeout=2)
+    c = MpvIpc(player_pipe(pid, n), timeout=2)
     v = c.get(name)
     for _ in range(20):          # time-pos is briefly empty while mpv is seeking or looping
         if v is not None:

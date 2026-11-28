@@ -17,6 +17,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -59,7 +60,7 @@ def main():
     wall = subprocess.Popen([sys.executable, APP, "--exit-after", "30", p("a"), p("c")])
     try:
         time.sleep(3.5)
-        ipc = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-1", timeout=3)
+        ipc = MpvIpc(player_pipe(wall.pid, 1), timeout=3)
         x, y, w, h = eval(re.findall(r"rects=(\[.*?\]) panscan", log_text())[-1])[0]
         user32.SetCursorPos(x + w // 2 - 1, y + h // 2)
         time.sleep(0.05)

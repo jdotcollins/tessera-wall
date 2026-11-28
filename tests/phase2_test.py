@@ -17,6 +17,7 @@ ctypes.windll.shcore.SetProcessDpiAwareness(2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from ipc import MpvIpc
+from twpipes import player_pipe
 
 LOG = os.path.join(tempfile.gettempdir(), "tesserawall.log")
 APP = os.path.join(ROOT, "tesserawall.pyw")
@@ -89,7 +90,7 @@ def main():
     wall = subprocess.Popen([sys.executable, APP, "--exit-after", "45", "--config", cfg, clip, clip])
     try:
         time.sleep(3.5)
-        p1 = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-1", timeout=3)
+        p1 = MpvIpc(player_pipe(wall.pid, 1), timeout=3)
         rects = eval(re.findall(r"rects=(\[.*?\]) panscan", log_text())[-1])
         x, y, w, h = rects[0]
         user32.SetCursorPos(x + w // 2 - 1, y + h // 2)
@@ -137,20 +138,20 @@ def main():
                 r["snapshot_is_png"] = f.read(8) == b"\x89PNG\r\n\x1a\n"
 
         # Crash the OTHER video's player (pipe 2): it should come back in place, near the same moment.
-        p2 = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-2", timeout=3)
+        p2 = MpvIpc(player_pipe(wall.pid, 2), timeout=3)
         before = p2.get("time-pos")
         crash(player_pid(wall.pid, 2))
-        restarted = wait_for(r"tile restarted \(mpv exited with 1\) at [\d.]+s pipe=\\\\\.\\pipe\\tesserawall-\d+-(\d+)", 1)
+        restarted = wait_for(r"tile restarted \(mpv exited with 1\) at [\d.]+s pipe=\\\\\.\\pipe\\tesserawall-\d+-[0-9a-f]+-(\d+)", 1)
         r["restarted"] = bool(restarted)
         if restarted:
             n = restarted[-1]
             time.sleep(1.5)
-            pn = MpvIpc(rf"\\.\pipe\tesserawall-{wall.pid}-{n}", timeout=3)
+            pn = MpvIpc(player_pipe(wall.pid, n), timeout=3)
             after = pn.get("time-pos")
             r["resume_position"] = (round(before, 1), round(after or -1, 1))
             for i in range(3):                             # three more crashes inside a minute
                 crash(player_pid(wall.pid, n))
-                more = wait_for(r"tile restarted .*?pipe=\\\\\.\\pipe\\tesserawall-\d+-(\d+)", 2 + i, 6)
+                more = wait_for(r"tile restarted .*?pipe=\\\\\.\\pipe\\tesserawall-\d+-[0-9a-f]+-(\d+)", 2 + i, 6)
                 if len(more) >= 2 + i:
                     n = more[-1]
                     time.sleep(1.0)
