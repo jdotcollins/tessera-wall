@@ -42,12 +42,23 @@ folder on the development PC still has the old name; nothing depends on it.
 
 **Players and input**
 - One `mpv.exe` per video, embedded with `--wid` into a tkinter `Frame` inside one full-screen window.
-  Each mpv has its own named pipe `\\.\pipe\tesserawall-<pid>-<n>`; all control goes through it.
+  Each mpv has its own named pipe `\\.\pipe\tesserawall-<pid>-<random>-<n>`; all control goes through it.
   Every `show-text` is sent with mpv's `$>` prefix (`ipc.literal_osd`), so `${...}` in a title, file
   name or path is shown as written instead of being expanded by mpv. mpv and yt-dlp found on PATH come
   from `config.on_path`, which never looks in the current folder (an Explorer verb starts the app in the
-  clicked folder). The pipe names stay predictable on purpose: the end-to-end tests address players by
-  them (security audit S3/S4, deferred).
+  clicked folder). The app itself moves to its own folder at start (`os.chdir(C.app_dir())` in
+  tesserawall.pyw, after making command-line paths absolute), so nothing it starts inherits the folder of
+  the clicked videos: yt-dlp would read a `yt-dlp.conf` there, and Windows searches the working directory
+  early for programs. Every yt-dlp run also gets `--ignore-config` (`ytdlp.IGNORE_CONFIG`; for link
+  players `--ytdl-raw-options-append=ignore-config=`), so neither a planted config nor the user's own
+  yt-dlp config changes Tessera Wall's lookups (security audit 2, T2). File players run with
+  `--access-references=no --ytdl=no`: mpv opens a file by its content, and a "video" that is really a
+  playlist or EDL would otherwise make it open what it lists, such as a network share (Windows then
+  offers the user's login hash to that server) or a web link (T1). The shape probe sets
+  `access-references` from probe.lua instead, because on the command line it also stops mpv reading the
+  probe's own `--playlist` file. The random part (16 hex digits, new each run) keeps another user on the PC from
+  creating a player's pipe first and receiving what it is told (security audit S4). The wall logs the
+  prefix once, `player pipes <prefix>-N`; the end-to-end tests get names from `tests/twpipes.player_pipe`.
 - mpv runs with `--input-cursor=no --input-vo-keyboard=no`, so its window is transparent to input and
   tkinter receives every click, wheel and key. Keys are forwarded to the focused player over IPC.
 - `Wall.tick()` runs every `TICK_MS` (16 ms while animating or fading): reap dead players, connect
@@ -111,7 +122,14 @@ folder on the development PC still has the old name; nothing depends on it.
 
 **Files, sessions, settings**
 - A second launch sends its paths to the running wall through the per-user pipe
-  `\\.\pipe\tesserawall-control-<username>` and exits. The payload is raw bytes holding a JSON list.
+  `\\.\pipe\tesserawall-control-<user SID>-<session>` and exits. The payload is raw bytes holding a JSON list.
+  The wall creates the pipe with a DACL for the user's SID only and `PIPE_REJECT_REMOTE_CLIENTS`
+  (`instance.OwnerOnlyPipeListener`, multiprocessing's PipeListener with its own `CreateNamedPipeW`), so
+  another account cannot even connect (T5). Both ends also check who is on the other side (security audit S3): the launch sends only to a wall running
+  as the same user (`pipe_server_sid`, else it opens a wall of its own that takes no hand-overs,
+  `instance.ALONE`); the wall reads a hand-over only from the same user (`pipe_client_sid`, by
+  impersonating the sender, so it holds for remote clients too) and drops a client that sends nothing
+  within 2 s, which used to stall every later hand-over. `test_instance.py`.
   **Never use `conn.send()` / `conn.recv()` there**: those pickle, and unpickling data from another
   local program can run code.
 - Per-tile playlist: `Wall.step_file(+1/-1)` loads the next/previous video in the focused tile's folder
@@ -599,7 +617,12 @@ bundled pin), Python 3.13, one 2560x1440 monitor at 100% scaling, AMD GPU with H
 
 ## Not verified
 
-- Any other machine: other GPUs, Windows 10, other DPI scaling, HDR off, more than one monitor.
+- Any other machine: other GPUs, Windows 10, HDR off, more than one monitor. Windows 10 was reviewed by
+  reading (2026-11-27): every Windows call the app makes exists on Windows 10 1607 or later; the
+  Windows 11-only ones (title bar colour 35/36, rounded corners 33) fail quietly and Windows 10 20H1+ uses
+  its own dark title bar; the five icon-font glyphs exist in Segoe MDL2 Assets; GPU memory comes from the
+  driver's registry value, which WDDM 2 drivers on Windows 10 write. The installer refuses anything older
+  than Windows 10 (`MinVersion=10.0`). Not yet run there: `tests\vm` (below) is ready but needs Hyper-V.
 - Ordinary compressed files in everyday use beyond one manual session; the tests use generated clips.
 - The memory guard against a card actually running out of memory; only its estimate and a pretend
   700 MB card were tested.
@@ -637,6 +660,11 @@ python tests/controls_test.py   # 1-9, + / -, Ctrl+B blackout (screen pixels), C
 powershell -ExecutionPolicy Bypass -File tests\sandbox\run.ps1   # clean PC in Windows Sandbox (~3 min, opens a
                                 # Sandbox window; this PC is not changed): install, a wall with a file, a clip and
                                 # YouTube, first yt-dlp update, update check, uninstall. Report: build\sandbox\out\
+powershell -ExecutionPolicy Bypass -File tests\vm\run.ps1      # the same on Windows 10, in the Hyper-V VM TW-Win10
+                                # (from its "clean" checkpoint; its own screen, this PC's is not used).
+                                # One-time setup: tests\vm\enable-hyperv.ps1 elevated + restart, then
+                                # tests\vm\new-vm.ps1 (unattended Windows 10 22H2 evaluation, 20-40 min).
+                                # Report: build\vm\out\
 python tests/clean_test.py      # clean mode (I): outline, progress line, dimming, messages, menu bar off and on
 python tests/magnify_test.py    # Ctrl+wheel, drag and Z on a four-colour clip, checked by screen pixels
 python tests/sources_test.py    # NEEDS INTERNET + build.ps1 first: a channel's Shorts tab as a pool, N and +
@@ -708,8 +736,16 @@ Notes for anyone running or writing them:
   `Wall.announce` to one tile (`message_tile`: the focused one, else the one at the screen's middle, not
   the top-left one under the menu bar); problems (a video that could not play, a link being retried,
   videos refused) are posted at OSD level 0, so they show with Messages off and in clean mode. L and C
-  announce once, in Settings' words. Not done: screen-reader support (tk 8.6 exposes no UI Automation
-  for canvas-drawn controls), contrast themes, reduced motion.
+  announce once, in Settings' words. Contrast themes (Windows' high contrast): `ui._apply_high_contrast`
+  reads the theme's colours once at start (SPI_GETHIGHCONTRAST, GetSysColor) and remaps the palette: one
+  background, text and every outline in the text colour, the accent and hovered rows in the highlight
+  colours (text on them `ON_HOT`), disabled text in the disabled colour; a hovered card keeps its fill
+  and gets a 2 px highlight edge; title bars are left to Windows. Every window colour therefore comes
+  from the named palette in ui.py (no literal colours outside it). The video area keeps its own colours
+  (tile notes use `wall.NOTE`, fixed, on black). `TESSERAWALL_TEST_HIGH_CONTRAST` forces a theme's six
+  colours for tests; checked 2026-11-27 by screenshots with Night sky and Desert colours forced; a real
+  theme switch is not tried yet. Not done: screen-reader support (tk 8.6 exposes no UI Automation for
+  canvas-drawn controls), reduced motion.
 - A popup that the wall does not wait for (`popup_list`) must end its keys with "break", and the wall
   must forget a press it opened one with: the wall ignores mouse events while `dialog_open`, so the
   release of that click never reaches it (`recent_test.py` caught both: a stuck press that kept the

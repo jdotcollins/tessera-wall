@@ -378,6 +378,11 @@ class Wall:
         if log_dir:  # one verbose mpv log per player, for diagnosing renderer/driver problems
             os.makedirs(log_dir, exist_ok=True)
             args.append("--log-file=" + os.path.join(log_dir, f"mpv-{os.getpid()}-{self.counter}.log"))
+        if "://" not in path:
+            # A file is opened by what it contains, not its name: a "video" that is really a playlist or an
+            # EDL would otherwise make mpv open what it lists, such as a network share (Windows then sends
+            # the user's login hash to that server) or a web address (and start yt-dlp for it).
+            args += ["--access-references=no", "--ytdl=no"]
         if "://" in path:                         # links: which yt-dlp (remembered for retries), the quality
             exe = self.link_next.pop(path, None) or ytdlp.find()
             if exe:

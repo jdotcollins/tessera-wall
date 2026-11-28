@@ -19,6 +19,7 @@ import argparse
 import logging
 import queue
 import random
+import re
 import tempfile
 import threading
 import time
@@ -77,6 +78,19 @@ def main():
                     help="show the template chooser for the given folders (Explorer's Play as template)")
     ap.add_argument("paths", nargs="*")
     ns = ap.parse_args()
+
+    # Work in the program's own folder, not wherever the app was started from. An Explorer verb starts it
+    # in the folder of the clicked videos, and everything the app starts inherits the working directory:
+    # yt-dlp reads a yt-dlp.conf from it, and Windows looks there early for programs and libraries. So a
+    # file planted among downloaded videos must never be in reach. Paths given relative to the old
+    # folder are made absolute first.
+    ns.paths = [p if "://" in p or re.match(r"(?i)ytsearch\d*:", p) else os.path.abspath(p) for p in ns.paths]
+    ns.config = os.path.abspath(ns.config) if ns.config else None
+    ns.session = os.path.abspath(ns.session) if ns.session else None
+    try:
+        os.chdir(C.app_dir())
+    except OSError:
+        pass
 
     # Settings first: opening a folder depends on video_exts.
     config_path = ns.config or C.user_config_path()

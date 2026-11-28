@@ -26,6 +26,39 @@ def test_links_from_text():
                                                                            "ytsearch10: cats"], "a search line"
 
 
+def test_pasted_network_paths_are_never_touched():
+    """Checking \\\\server\\share makes Windows contact the server (and offer the login hash): pasted
+    text must not cause that, whatever it contains (security T3)."""
+    looked_at = []
+    saved = os.path.exists
+    os.path.exists = lambda p: looked_at.append(p) or saved(p)
+    try:
+        got = Y.links_from_text("\\\\attacker@80\\share\\x.mp4\n"
+                                "see //attacker/share/y.mp4 and \\\\10.0.0.9\\z.mp4\n"
+                                "\"\\\\nas\\videos\\clip.mp4\"")
+    finally:
+        os.path.exists = saved
+    assert got == [], got
+    assert not any(p.startswith(("\\\\", "//")) for p in looked_at), looked_at
+
+
+def test_every_ytdlp_run_ignores_config_files():
+    """yt-dlp would read a yt-dlp.conf from its working directory and the user's config folders (T2)."""
+    assert "--ytdl-raw-options-append=ignore-config=" in Y.mpv_args("https://www.youtube.com/watch?v=x")
+    seen = []
+    saved = Y.run, C.YTDLP_PATH
+    exe = os.path.join(tempfile.mkdtemp(prefix="tesserawall-ytdlp-"), "yt-dlp.exe")
+    open(exe, "w").close()
+    try:
+        Y.run, C.YTDLP_PATH = (lambda args, timeout, env=None: (seen.append(args), (1, ""))[1]), exe
+        Y.version_of(exe)
+        Y.resolve("https://www.youtube.com/watch?v=x")
+    finally:
+        Y.run, C.YTDLP_PATH = saved
+    assert len(seen) == 2 and all(Y.IGNORE_CONFIG in a for a in seen), seen
+    assert all(a.index(Y.IGNORE_CONFIG) < a.index("--") for a in seen if "--" in a), "an option, not the link"
+
+
 def test_mpv_args():
     saved = C.YTDLP_PATH, C.STREAM_MAX_HEIGHT
     try:

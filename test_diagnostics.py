@@ -14,6 +14,12 @@ def test_user_name_is_taken_out_of_paths():
     assert D.redact(r"D:\Users\someone\clip.mp4") == r"D:\Users\<user>\clip.mp4"     # another drive or account
     assert D.redact(r"C:\Users\Public\Videos\x.mp4") == r"C:\Users\Public\Videos\x.mp4"
     assert D.redact("https://www.youtube.com/watch?v=abc") == "https://www.youtube.com/watch?v=abc"
+    # Other spellings of the same paths (security T6): forward slashes, file URLs, %-encoding.
+    fwd = home.replace("\\", "/")
+    for spelled in (fwd + "/Videos/a.mp4", "file:///" + fwd + "/a.mp4",
+                    "file:///" + fwd.replace(":", "%3A", 1) + "/a.mp4"):
+        assert os.environ["USERNAME"].lower() not in D.redact(spelled).lower(), spelled
+    assert D.redact("file:///D:/Users/bob/a.mp4") == "file:///D:/Users/<user>/a.mp4"
 
 
 def test_log_tail_is_the_end_of_the_log():

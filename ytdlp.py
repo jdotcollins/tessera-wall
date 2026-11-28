@@ -31,6 +31,10 @@ import config as C
 log = logging.getLogger("tesserawall")
 UPDATE_INTERVAL = 24 * 3600          # routine check
 RECOVER_INTERVAL = 3 * 3600          # update attempts triggered by a failing link
+# On every yt-dlp run: without it yt-dlp also reads a yt-dlp.conf from its working directory (its "home"
+# config), which could be a file planted in a downloaded folder of videos, and from the user's own config
+# folders, whose options (output paths, --exec, proxies) were never meant for Tessera Wall's lookups.
+IGNORE_CONFIG = "--ignore-config"
 URL = re.compile(r"^(?:https?|rtmps?|rtsp|mms)://\S+$", re.IGNORECASE)
 VERSION = re.compile(r"^\d{4}\.\d{1,2}\.\d{1,2}(?:\.\d+)?$")   # stable 2026.10.26, nightly 2026.11.03.233012
 _state_dir: str | None = None
@@ -148,6 +152,7 @@ def mpv_args(item: str, exe: str | None = None, height: int | None = None) -> li
     exe = exe or find()
     if exe:
         args.append(f"--script-opts-append=ytdl_hook-ytdl_path={exe}")
+    args.append("--ytdl-raw-options-append=ignore-config=")      # see IGNORE_CONFIG
     if os.path.isfile(deno_path()):
         args.append(f"--ytdl-raw-options-append=js-runtimes=deno:{deno_path()}")
     return args
@@ -221,11 +226,19 @@ def links_from_text(text: str) -> list[str]:
     """Links and existing file/folder paths in pasted or dropped text, in order, one per line or separated
     by spaces. Quotes and angle brackets around an item are removed; anything else is ignored."""
     out = []
+
+    def local(item: str) -> bool:
+        """An existing path that isn't on another computer. Pasted text may come from anywhere, and merely
+        checking a network path (\\\\server\\share, //server/share) makes Windows contact that server and
+        offer the user's login hash, so those are not even looked at. Files on a network share still
+        open when dragged from Explorer or chosen in the file dialog."""
+        return not item.startswith(("\\\\", "//")) and os.path.exists(item)
+
     for line in (text or "").splitlines():
         line = line.strip().strip('"').strip()
         if not line:
             continue
-        if os.path.exists(line):                       # a path with spaces in it, on its own line
+        if local(line):                                # a path with spaces in it, on its own line
             out.append(line)
             continue
         if re.match(r"ytsearch\d*:\s*\S", line, re.IGNORECASE):   # a search ("ytsearch:words"), the whole line
@@ -235,7 +248,7 @@ def links_from_text(text: str) -> list[str]:
             token = token.strip('"\'<>')
             if URL.match(token):
                 out.append(token)
-            elif os.path.exists(token):
+            elif local(token):
                 out.append(token)
     return list(dict.fromkeys(out))
 
@@ -287,7 +300,7 @@ def resolve(link: str, height: int | None = None, exe: str | None = None) -> dic
     exe = exe or find()
     if not exe:
         return None
-    args = [exe, "--no-warnings", "-j", "--no-playlist", "-f", format_for(link, height)]
+    args = [exe, "--no-warnings", "-j", "--no-playlist", "-f", format_for(link, height), IGNORE_CONFIG]
     if os.path.isfile(deno_path()):
         args += ["--js-runtimes", f"deno:{deno_path()}"]
     code, out = run(args + ["--", link], 60, env=mpv_env(link))
@@ -325,7 +338,7 @@ def loadfile_options(r: dict) -> str:
 
 def version_of(exe: str) -> str | None:
     """The version a yt-dlp.exe reports, or None if it does not run properly."""
-    code, out = run([exe, "--version"], 60)
+    code, out = run([exe, "--version", IGNORE_CONFIG], 60)
     lines = [l.strip() for l in out.splitlines() if l.strip()]
     return lines[-1] if code == 0 and lines and VERSION.match(lines[-1]) else None
 
@@ -364,7 +377,7 @@ def refresh() -> bool:
                 log.info("yt-dlp: could not set up the updatable copy: %s", e)
                 return False
             write_state(version=bundled_version() or version_of(own))
-        code, out = run([own, "--update-to", "stable"], 300)
+        code, out = run([own, "--update-to", "stable", IGNORE_CONFIG], 300)
         lines = [l for l in out.splitlines() if l.strip()]
         log.info("yt-dlp update: exit %s, %s", code, lines[-1] if lines else "no output")
         v = version_of(own)

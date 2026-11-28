@@ -6,6 +6,12 @@
 -- A file that fails to open writes no line.
 local out = io.open(mp.get_opt("tw-out"), "w")
 
+-- Don't follow references inside the files (a "video" that is really a playlist or EDL could point at a
+-- network share, leaking the user's login hash, or at a web address). Set here, not on the command line:
+-- --access-references=no there also stops mpv reading probe.py's own --playlist file, which is already
+-- read by the time scripts load.
+mp.set_property("access-references", "no")
+
 mp.register_event("file-loaded", function()
     local index = mp.get_property_number("playlist-pos", -1)
     local w, h, rot, par = 0, 0, 0, 1

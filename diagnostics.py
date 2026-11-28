@@ -228,11 +228,21 @@ def log_tail(path: str, lines: int = LOG_LINES) -> list[str]:
 
 
 def redact(text: str) -> str:
-    """Take the Windows user name out of paths."""
+    """Take the Windows user name out of paths, however they are spelled: C:\\Users\\name, C:/Users/name,
+    file:///C:/Users/name and its %-encoded form (C%3A/Users/name)."""
+    sep = r"(?:\\|/|%5C|%2F)+"
     home = os.path.expanduser("~")
     if home and home != "~":
-        text = re.sub(re.escape(home), "%USERPROFILE%", text, flags=re.IGNORECASE)
-    return re.sub(r"(?i)\b([A-Z]:\\Users\\)(?!Public\\)[^\\/\s\"']+", r"\1<user>", text)
+        drive, rest = os.path.splitdrive(home)
+        parts = [re.escape(p) for p in rest.replace("/", "\\").split("\\") if p]
+        pattern = re.escape(drive).replace(":", "(?::|%3A)") + sep + sep.join(parts) + r"(?![^\\/\s\"'%])"
+        text = re.sub(pattern, "%USERPROFILE%", text, flags=re.IGNORECASE)
+    name = os.environ.get("USERNAME")
+    text = re.sub(r"(?i)\b([A-Z](?::|%3A)" + sep + "Users" + sep + r")(?!Public\b)[^\\/\s\"'%]+", r"\1<user>",
+                  text)
+    if name and len(name) > 2:            # anywhere else it still turns up (a share path, a log line)
+        text = re.sub(r"(?i)(?<![\w.-])" + re.escape(name) + r"(?![\w.-])", "<user>", text)
+    return text
 
 
 # ---- the report -------------------------------------------------------------------------------------

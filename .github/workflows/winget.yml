@@ -32,6 +32,13 @@ jobs:
           if ($env:TAG -notmatch '^v\d+(\.\d+)+$') { throw "Unexpected tag '$env:TAG'" }
           $v = $env:TAG.Substring(1)
           $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG/TesseraWall-setup-$v.exe"
-          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe -UseBasicParsing
+          # A pinned wingetcreate, checked before it is given the token (which can write to the account's
+          # public repositories). To update: the release's wingetcreate.exe URL and its SHA-256 (the
+          # release page lists the digest; or Get-FileHash).
+          $wc = 'https://github.com/microsoft/winget-create/releases/download/v1.28.1.0/wingetcreate.exe'
+          $wcSha = '63D980BA79E97042395BD6EB5992C2DB9E01E9E7A8A22958A95C288F27310413'
+          Invoke-WebRequest $wc -OutFile wingetcreate.exe -UseBasicParsing
+          $got = (Get-FileHash wingetcreate.exe -Algorithm SHA256).Hash
+          if ($got -ne $wcSha) { throw "wingetcreate.exe SHA-256 $got does not match the pinned $wcSha" }
           .\wingetcreate.exe update jdotcollins.TesseraWall --version $v --urls $url --submit --token $env:WINGET_TOKEN
           if ($LASTEXITCODE -ne 0) { throw "wingetcreate failed" }
