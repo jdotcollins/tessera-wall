@@ -31,11 +31,12 @@ import resources
 import sources
 import templates
 import ytdlp
-from ui import (ACCENT, BG, CTL, DIM, FG, Button, ask_text, fade, hover, icon_font, key_chip, metrics_for, motion,
-                paste_async, popup_list, round_corners, settings_window)
+from ui import (ACCENT, BG, CTL, DIM, EDGE, FG, TITLE, Button, ask_text, fade, hover, icon_font, key_chip,
+                metrics_for, motion, paste_async, popup_list, round_corners, settings_window)
 from winapi import GA_ROOT, end_with_app, pictures_folder, user32
 
 log = logging.getLogger("tesserawall")
+NOTE, NOTE_DIM = "#E8E5E8", "#B1A9B2"    # text on a tile's black, fixed: contrast themes don't change the video area
 
 
 # The on-screen controls list (H). Keep this in step with Wall.bind_keys: it is the only place a user
@@ -477,7 +478,7 @@ class Wall:
         if self.clean or not C.SHOW_MESSAGES:
             self.clear_note(t)
             return
-        self.set_note(t, [(self.tile_name(t), FG), ("Loading…", DIM)])
+        self.set_note(t, [(self.tile_name(t), NOTE), ("Loading…", NOTE_DIM)])
         log.info("loading note: %s", t.path)
 
     def fail_in_place(self, t: Tile, why: str):
@@ -493,15 +494,15 @@ class Wall:
         t.failed, t.gain = True, 0.0
         if self.open_failed(t.path, tile=t):
             t.gone_at = None
-            self.set_note(t, [(self.tile_name(t), FG), ("Didn't open. Trying again…", DIM)])
+            self.set_note(t, [(self.tile_name(t), NOTE), ("Didn't open. Trying again…", NOTE_DIM)])
         else:
             self.say_failed(t)
 
     def say_failed(self, t: Tile):
         link = "://" in t.path
-        self.set_note(t, [(f"Couldn't play {self.tile_name(t)}", FG),
+        self.set_note(t, [(f"Couldn't play {self.tile_name(t)}", NOTE),
                           ("It may be offline, private or not a video." if link else
-                           "The file may be damaged or not a video.", DIM)])
+                           "The file may be damaged or not a video.", NOTE_DIM)])
         t.gone_at = time.monotonic() + self.FAILED_SHOW_S
         self.failed_shown.add(t.path)
         log.info("could not play: %s (shown in its place)", t.path)
@@ -1076,14 +1077,14 @@ class Wall:
         win.withdraw()                                   # build it hidden, then map it once, on top
         win.overrideredirect(True)
         win.configure(bg=bg, padx=pad, pady=int(pad * 0.8))
-        tk.Label(win, text="Controls", bg=bg, fg="white", font=("Segoe UI Semibold", -int(size * 1.45))
+        tk.Label(win, text="Controls", bg=bg, fg=TITLE, font=("Segoe UI Semibold", -int(size * 1.45))
                  ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, size // 2))
         sections = dict(HELP_SECTIONS)
 
         def keys_cell(parent, keys):
             cell = tk.Frame(parent, bg=bg)
             if isinstance(keys, str):                    # a mouse action, in words
-                tk.Label(cell, text=keys, bg=bg, fg="white", font=strong).pack(side="left")
+                tk.Label(cell, text=keys, bg=bg, fg=TITLE, font=strong).pack(side="left")
                 return cell
             for i, alt in enumerate(keys):
                 if i:
@@ -1179,7 +1180,7 @@ class Wall:
         bar.withdraw()
         bar.overrideredirect(True)
         bar.configure(bg=BG)
-        tk.Frame(bar, bg="#2D252F", height=1).pack(side="bottom", fill="x")    # a hairline under the bar
+        tk.Frame(bar, bg=EDGE, height=1).pack(side="bottom", fill="x")    # a hairline under the bar
         row = tk.Frame(bar, bg=BG, padx=f(8), pady=f(4))
         row.pack(fill="x")
         tk.Label(row, text="Tessera Wall", bg=BG, fg=DIM, font=m.strong).pack(side="left", padx=(f(8), f(12)))

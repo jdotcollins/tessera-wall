@@ -27,6 +27,9 @@ SetupIconFile=tesserawall.ico
 UninstallDisplayIcon={app}\TesseraWall.exe
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+; Windows 10 or later (the bundled Python, mpv and Deno need it): older Windows gets Setup's own message
+; instead of an app that fails to start.
+MinVersion=10.0
 CloseApplications=yes
 ; tell Explorer the right-click entries changed, so they appear without signing out
 ChangesAssociations=yes

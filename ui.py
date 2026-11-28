@@ -79,7 +79,10 @@ def enable_drop(root, incoming: queue.Queue):
 
 def dark_title_bar(win) -> bool:
     """Give a window a dark title bar matching its body (#141115), through the same Windows option
-    dark-mode apps use. Windows 11 honours the exact colour; Windows 10 20H1+ uses its own dark grey."""
+    dark-mode apps use. Windows 11 honours the exact colour; Windows 10 20H1+ uses its own dark grey. Left to
+    Windows under a contrast theme, which draws title bars in the theme's own colours."""
+    if HIGH_CONTRAST:
+        return False
     try:
         win.update_idletasks()
         hwnd = wintypes.HWND(user32.GetAncestor(win.winfo_id(), GA_ROOT))
@@ -295,6 +298,64 @@ FG, DIM, FAINT, ACCENT, ACCENT_HOT, HOT = "#E8E5E8", "#B1A9B2", "#685E6A", "#FFB
 ON_ACCENT, DANGER, THUMB = "#1E1407", "#C42B1C", "#443E45"
 LIT_WELL = "#2A1F10"         # a drop zone with something dragged over it: a dark, warm version of the accent
 TRACK = "#7C6F7D"            # a slider's unfilled track: 3.5:1 on CARD (WCAG 1.4.11 asks 3:1 for controls)
+TITLE, PANEL, SOFT, ERROR = "#FFFFFF", "#231C24", "#A9A0AA", "#FF8A80"
+CTL_EDGE = CTL               # the outline of a button, text box or segmented control
+KEY_EDGE, BOX_EDGE, SCROLL, WARM_EDGE = "#453F46", "#9A8E9B", "#574F59", "#463F48"
+KNOB, KNOB_DARK = "#C0BAC2", "#0B0D0F"                       # a switch's knob, off and on
+ON_HOT, ON_DANGER, CARD_HOT = FG, "#FFFFFF", HOT             # text on a hovered row; a hovered card
+HIGH_CONTRAST = False
+
+
+def _high_contrast_colours() -> dict | None:
+    """Windows' high-contrast (contrast themes) colours when one is on, else None. Read once at start:
+    tk has no way to repaint every window, so a theme switched while the app runs applies next time.
+    TESSERAWALL_TEST_HIGH_CONTRAST = six #RRGGBB colours (window, text, highlight, highlight text, disabled
+    text, link) forces it for tests, as if that theme were on."""
+    test = os.environ.get("TESSERAWALL_TEST_HIGH_CONTRAST")
+    names = ("window", "text", "highlight", "on_highlight", "disabled", "link")
+    if test:
+        return dict(zip(names, test.split(",")))
+    try:
+        class HighContrast(ctypes.Structure):
+            _fields_ = [("cbSize", wintypes.UINT), ("dwFlags", wintypes.DWORD), ("scheme", wintypes.LPWSTR)]
+        hc = HighContrast(ctypes.sizeof(HighContrast), 0, None)
+        if not ctypes.windll.user32.SystemParametersInfoW(0x42, hc.cbSize, ctypes.byref(hc), 0):   # SPI_GETHIGHCONTRAST
+            return None
+        if not hc.dwFlags & 1:                                                                   # HCF_HIGHCONTRASTON
+            return None
+        get = ctypes.windll.user32.GetSysColor
+        colours = []
+        for index in (5, 8, 13, 14, 17, 26):  # COLOR_WINDOW, _WINDOWTEXT, _HIGHLIGHT, _HIGHLIGHTTEXT, _GRAYTEXT, _HOTLIGHT
+            c = get(index)
+            colours.append("#%02X%02X%02X" % (c & 0xFF, (c >> 8) & 0xFF, (c >> 16) & 0xFF))
+        return dict(zip(names, colours))
+    except Exception as e:
+        log.info("high-contrast check failed: %s", e)
+        return None
+
+
+def _apply_high_contrast():
+    """With a contrast theme on, draw every window in its colours, the way Windows' own apps do: one background,
+    text and every outline in the text colour, the accent and hovered rows in the highlight colours, disabled
+    text in the disabled colour. Cards keep their outline; a hovered card's outline turns to the highlight."""
+    global BG, CARD, EDGE, WELL, CTL, FG, DIM, FAINT, ACCENT, ACCENT_HOT, HOT, ON_ACCENT, DANGER, THUMB, LIT_WELL
+    global TRACK, TITLE, PANEL, SOFT, ERROR, CTL_EDGE, KEY_EDGE, BOX_EDGE, SCROLL, WARM_EDGE, KNOB, KNOB_DARK
+    global ON_HOT, ON_DANGER, CARD_HOT, HIGH_CONTRAST
+    hc = _high_contrast_colours()
+    if not hc:
+        return
+    window, text, high, on_high = hc["window"], hc["text"], hc["highlight"], hc["on_highlight"]
+    BG = CARD = WELL = CTL = THUMB = LIT_WELL = PANEL = CARD_HOT = window
+    FG = DIM = TITLE = SOFT = ERROR = KNOB = text
+    EDGE = TRACK = CTL_EDGE = KEY_EDGE = BOX_EDGE = SCROLL = WARM_EDGE = text
+    ACCENT = ACCENT_HOT = HOT = DANGER = high
+    ON_ACCENT = KNOB_DARK = ON_HOT = ON_DANGER = on_high
+    FAINT = hc["disabled"]
+    HIGH_CONTRAST = True
+    log.info("high contrast: window %s, text %s, highlight %s on %s", window, text, high, on_high)
+
+
+_apply_high_contrast()
 
 
 def focus_ring(cv, x0, y0, x1, y1, r, fill, behind):
@@ -428,22 +489,23 @@ class Button(tk.Canvas):
             colour = ON_ACCENT if self.enabled else FAINT
         elif self.kind == "standard":
             fill = HOT if hot else CARD
-            colour = FG if self.enabled else FAINT
+            colour = (ON_HOT if hot else FG) if self.enabled else FAINT
         else:
             fill = (DANGER if self.danger else HOT) if hot else self.behind
-            colour = ("white" if hot and self.danger else (self.fg or FG)) if self.enabled else FAINT
+            colour = ((ON_DANGER if self.danger else ON_HOT) if hot and (self.danger or HIGH_CONTRAST)
+                      else (self.fg or FG)) if self.enabled else FAINT
         if focused:
             focus_ring(self, 0, 0, w, h, r, fill, self.behind)
         elif self.kind == "accent":
             rounded(self, 0, 0, w, h, r, fill, self.behind)
         elif self.kind == "standard":
-            rounded(self, 0, 0, w, h, r, fill, self.behind, CTL, 1)
+            rounded(self, 0, 0, w, h, r, fill, self.behind, CTL_EDGE, 1)
         elif hot:
             rounded(self, 0, 0, w, h, r, fill, self.behind)
         if self.shortcut:
             x = (w - self.text_w - self.key_w) / 2
             self.create_text(x, h / 2, text=self.text, font=self.font, fill=colour, anchor="w")
-            key = colour if (hot and self.danger) or not self.enabled else DIM
+            key = colour if (hot and (self.danger or HIGH_CONTRAST)) or not self.enabled else DIM
             self.create_text(x + self.text_w + self.key_w, h / 2, text=self.shortcut, font=self.font, fill=key,
                              anchor="e")
         else:
@@ -462,7 +524,7 @@ def card_frame(parent, m: Metrics, behind=BG, click=None, min_h=None, accent_edg
     cv = tk.Canvas(parent, bg=behind, highlightthickness=0, height=min_h)
     inner = tk.Frame(cv, bg=CARD)
     item = cv.create_window(pad_x, pad_y, anchor="nw", window=inner)
-    look = {"fill": CARD}
+    look = {"fill": CARD, "hot": False}
 
     def focused():
         try:
@@ -476,7 +538,9 @@ def card_frame(parent, m: Metrics, behind=BG, click=None, min_h=None, accent_edg
         if click and focused():                    # Fluent's focus visual: a 2 px light outline
             rounded(cv, 0, 0, w_, h_, m.f(5), look["fill"], behind, FG, 2)
         else:
-            rounded(cv, 0, 0, w_, h_, m.f(5), look["fill"], behind, ACCENT if accent_edge else EDGE, 1)
+            hot_edge = HIGH_CONTRAST and look["hot"]       # contrast themes: the fill cannot change, the edge does
+            rounded(cv, 0, 0, w_, h_, m.f(5), look["fill"], behind, ACCENT if accent_edge or hot_edge else EDGE,
+                    2 if hot_edge else 1)
         cv.itemconfig(item, width=w_ - 2 * pad_x)
         cv.coords(item, pad_x, (h_ - inner.winfo_reqheight()) // 2)
 
@@ -490,7 +554,7 @@ def card_frame(parent, m: Metrics, behind=BG, click=None, min_h=None, accent_edg
     cv.bind("<Configure>", redraw)
     inner.bind("<Configure>", fit)
 
-    def shade(colour):       # the card and everything on it that shares its colour
+    def shade(colour, hot=False):   # the card and everything on it that shares its colour
         def walk(w):
             try:
                 if w.cget("bg") == look["fill"]:
@@ -504,8 +568,9 @@ def card_frame(parent, m: Metrics, behind=BG, click=None, min_h=None, accent_edg
                     c.draw()
                 else:
                     walk(c)
-        walk(inner)
-        look["fill"] = colour
+        if colour != look["fill"]:
+            walk(inner)
+        look["fill"], look["hot"] = colour, hot
         redraw()
 
     def pointer_inside():
@@ -524,8 +589,8 @@ def card_frame(parent, m: Metrics, behind=BG, click=None, min_h=None, accent_edg
             return
 
         def enter(e):
-            if look["fill"] != HOT:
-                shade(HOT)
+            if not look["hot"]:
+                shade(CARD_HOT, hot=True)
 
         def leave(e):
             cv.after(1, lambda: None if pointer_inside() else shade(CARD))
@@ -562,8 +627,8 @@ def key_chip(parent, text: str, font, behind: str) -> tk.Canvas:
     pad, h = max(5, -font[1] // 2), int(-font[1] * 1.7)
     w = max(h, fnt.measure(text) + 2 * pad)
     cv = tk.Canvas(parent, width=w, height=h, bg=behind, highlightthickness=0)
-    rounded(cv, 0, 0, w, h, max(3, h // 6), CTL, behind, "#453F46", 1)
-    cv.create_text(w / 2, h / 2, text=text, font=font, fill="white")
+    rounded(cv, 0, 0, w, h, max(3, h // 6), CTL, behind, KEY_EDGE, 1)
+    cv.create_text(w / 2, h / 2, text=text, font=font, fill=TITLE)
     return cv
 
 
@@ -579,7 +644,7 @@ def ask_text(parent, title: str, prompt: str, ok: str, initial: str = "", topmos
     win.configure(bg=BG, padx=m.f(24), pady=m.f(20))
     win.resizable(False, False)
     answer: list = []
-    tk.Label(win, text=title, bg=BG, fg="white", font=m.subtitle).pack(anchor="w", pady=(0, m.f(12)))
+    tk.Label(win, text=title, bg=BG, fg=TITLE, font=m.subtitle).pack(anchor="w", pady=(0, m.f(12)))
     tk.Label(win, text=prompt, bg=BG, fg=FG, font=m.body).pack(anchor="w", pady=(0, m.f(8)))
     box_w, box_h = m.f(360), m.control_h
     box = tk.Canvas(win, width=box_w, height=box_h, bg=BG, highlightthickness=0)
@@ -591,9 +656,9 @@ def ask_text(parent, title: str, prompt: str, ok: str, initial: str = "", topmos
     def draw_box(e=None):    # Fluent's text box: a well with a bottom line, accent while typing
         box.delete("shape")
         focused = entry.focus_get() is entry
-        rounded(box, 0, 0, box_w, box_h, m.f(4), WELL, BG, CTL, 1)
+        rounded(box, 0, 0, box_w, box_h, m.f(4), WELL, BG, CTL_EDGE, 1)
         box.create_rectangle(m.f(4), box_h - (2 if focused else 1), box_w - m.f(4), box_h,
-                             fill=ACCENT if focused else "#9A8E9B", width=0, tags="shape")
+                             fill=ACCENT if focused else BOX_EDGE, width=0, tags="shape")
         box.tag_lower("shape")
     box.create_window(m.f(10), box_h // 2, anchor="w", window=entry, width=box_w - 2 * m.f(10))
     entry.bind("<FocusIn>", draw_box)
@@ -742,11 +807,15 @@ def _menu_row_draw(b: "Button"):
     if b.mark_w:
         if b.mark:
             glyph, colour = b.mark if isinstance(b.mark, tuple) else (b.mark, ACCENT)
+            if b.state["hot"] and HIGH_CONTRAST:
+                colour = ON_HOT
             b.create_text(x, h / 2, text=glyph, font=b.mark_font, fill=colour, anchor="w")
         x += b.mark_w + b.m.f(10)
-    b.create_text(x, h / 2, text=b.label, font=b.m.body, fill=FG, anchor="w")
+    on = ON_HOT if b.state["hot"] else FG
+    b.create_text(x, h / 2, text=b.label, font=b.m.body, fill=on, anchor="w")
     if b.shortcut:
-        b.create_text(w - b.m.f(12), h / 2, text=b.shortcut, font=b.m.body, fill=DIM, anchor="e")
+        b.create_text(w - b.m.f(12), h / 2, text=b.shortcut, font=b.m.body,
+                      fill=on if b.state["hot"] and HIGH_CONTRAST else DIM, anchor="e")
 
 
 def settings_window(parent, config_path: str, apply, on_close, topmost: bool = False) -> tk.Toplevel:
@@ -764,7 +833,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
     m = metrics_for(parent)
     u, f = m.u, m.f
     log.info("settings text unit %d", u)               # tests work out the sliders' margins from it
-    bg, card, edge, well, ctl = BG, CARD, EDGE, WELL, CTL
+    bg, card, edge, well, ctl = BG, CARD, EDGE, WELL, CTL_EDGE
     fg, dim, faint, accent, accent_hot, hot = FG, DIM, FAINT, ACCENT, ACCENT_HOT, HOT
     body, caption, strong, title_font = m.body, m.caption, m.strong, m.title
     win = tk.Toplevel(parent)
@@ -800,7 +869,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
             status.config(text="Saved.", fg=dim)
             log.info("settings saved: %s", ", ".join(f"{k.lower()}={v!r}" for k, v in values.items()))
         except Exception as e:
-            status.config(text=f"Could not save: {e}"[:90], fg="#FF8A80")
+            status.config(text=f"Could not save: {e}"[:90], fg=ERROR)
             log.error("settings window: %s: %s", type(e).__name__, e)
 
     def change(name, value, delay=0):
@@ -818,7 +887,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
                 hint.config(fg=faint if clean.get() else dim)
     clean.trace_add("write", grey_out)
 
-    title = tk.Label(win, text="Settings", bg=bg, fg="white", font=title_font)
+    title = tk.Label(win, text="Settings", bg=bg, fg=TITLE, font=title_font)
     title.pack(anchor="w", pady=(0, f(16)))
     # The cards sit in a canvas, so that on a screen too short for them they scroll (wheel, a thin bar on
     # the right, and Tab brings the focused control into view). On a tall enough screen nothing scrolls.
@@ -849,7 +918,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
         h_ = sb.winfo_height()
         if scroll["on"] and h_ > 1:
             y0, y1 = scroll["first"] * h_, max(scroll["first"] * h_ + f(24), scroll["last"] * h_)
-            rounded(sb, 0, y0, f(6), min(h_, y1), f(3), "#574F59", bg)
+            rounded(sb, 0, y0, f(6), min(h_, y1), f(3), SCROLL, bg)
     view.config(yscrollcommand=draw_bar)
     sb.bind("<Configure>", lambda e: draw_bar())
     sb.bind("<B1-Motion>", lambda e: view.yview_moveto(max(0.0, e.y / max(1, sb.winfo_height())
@@ -1016,7 +1085,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
                 if chosen or hover_at[0] == i:
                     rounded(cv, x0 + 3, 3, x1 - 3, control_h - 3, f(3), accent if chosen else hot, well)
                 cv.create_text((x0 + x1) / 2, control_h / 2, text=text, font=body,
-                               fill="#0B0D0F" if chosen else (fg if hover_at[0] == i else dim))
+                               fill=KNOB_DARK if chosen else (ON_HOT if hover_at[0] == i else dim))
                 located[f"{name}:{value}"] = (cv, x0, 0, x1 - x0, control_h)
 
         def choose(i):
@@ -1060,11 +1129,11 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
                 else:
                     rounded(cv, 0, 0, w_, h_, r_, accent, card)
                 k = f(6) if focused else f(7)
-                rounded(cv, w_ - r_ - k, r_ - k, w_ - r_ + k, r_ + k, k, "#0B0D0F", accent)
+                rounded(cv, w_ - r_ - k, r_ - k, w_ - r_ + k, r_ + k, k, KNOB_DARK, accent)
             else:
-                rounded(cv, 0, 0, w_, h_, r_, card, card, fg if focused else "#9A8E9B", 2 if focused else 1)
+                rounded(cv, 0, 0, w_, h_, r_, card, card, fg if focused else BOX_EDGE, 2 if focused else 1)
                 k = f(6)
-                rounded(cv, r_ - k, r_ - k, r_ + k, r_ + k, k, "#C0BAC2", card)
+                rounded(cv, r_ - k, r_ - k, r_ + k, r_ + k, k, KNOB, card)
             word.config(text="On" if var.get() else "Off")
 
         def toggle(e=None):
@@ -1196,7 +1265,7 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
     chosen: list = []
     chosen_plan: list = []                                # a templates.Plan, when a template was chosen
     u = text_unit(root)                                   # layout unit in pixels: 14 at 100 % scaling
-    bg, panel, fg, dim, accent = "#141115", "#231C24", "#E8E5E8", "#A9A0AA", ACCENT
+    bg, panel, fg, dim, accent = BG, PANEL, FG, SOFT, ACCENT
     w, h = u * 42, u * 31
     mx, my, mw, mh = monitor_under_cursor()
     root.geometry(f"{w}x{h}+{mx + (mw - w) // 2}+{my + (mh - h) // 2}")
@@ -1254,7 +1323,7 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
 
     m = metrics_for(root)
     f = m.f
-    tk.Label(root, text="Tessera Wall", bg=bg, fg="white", font=m.title).pack(anchor="w")
+    tk.Label(root, text="Tessera Wall", bg=bg, fg=TITLE, font=m.title).pack(anchor="w")
     tk.Label(root, text="Play several videos at once, side by side.", bg=bg, fg=DIM, font=m.body
              ).pack(anchor="w", pady=(0, f(16)))
     can_drop = hasattr(root, "drop_target_register")
@@ -1272,7 +1341,7 @@ def start_window(last_session: list, incoming: queue.Queue, checker: "updates.Ch
         warm = zone["state"] == "hover"
         drop.delete("all")
         rounded(drop, 0, 0, w_, h_, f(8), LIT_WELL if lit else (HOT if warm else CARD), bg,
-                ACCENT if lit else ("#463F48" if warm else EDGE), 2 if lit else 1)
+                ACCENT if lit else (WARM_EDGE if warm else EDGE), 2 if lit else 1)
         top = h_ // 2 - (f(22) if glyph else f(10))
         if glyph:                                          # an upload arrow, from Windows' icon font
             drop.create_text(w_ // 2, top - f(4), text="", font=glyph, fill=ACCENT if lit else DIM)
@@ -1629,7 +1698,7 @@ def template_window(folders: list, config_path: str | None, parent=None) -> "tem
         win.transient(parent)
     win.title("Tessera Wall – templates")
     u = text_unit(win)
-    bg, panel, fg, dim, accent = "#141115", "#231C24", "#E8E5E8", "#A9A0AA", ACCENT
+    bg, panel, fg, dim, accent = BG, PANEL, FG, SOFT, ACCENT
     win.configure(bg=bg, padx=u * 2, pady=u * 2)
     win.resizable(False, False)
     font = lambda s=1.0, b=False: ("Segoe UI", -int(u * s), "bold") if b else ("Segoe UI", -int(u * s))
@@ -1644,7 +1713,7 @@ def template_window(folders: list, config_path: str | None, parent=None) -> "tem
     state = {"done": 0, "total": len(paths), "shapes": None, "per_template": {}}
 
     m = metrics_for(win)
-    tk.Label(win, text="Choose a template", bg=bg, fg="white", font=m.title).pack(anchor="w")
+    tk.Label(win, text="Choose a template", bg=bg, fg=TITLE, font=m.title).pack(anchor="w")
     tk.Label(win, text=f"{name} – {len(paths)} video{'s' if len(paths) != 1 else ''}", bg=bg, fg=DIM,
              font=m.body, wraplength=u * 36, justify="left").pack(anchor="w", pady=(0, m.f(16)))
     status = tk.Label(win, text="Reading video shapes…", bg=bg, fg=DIM, font=m.caption)
