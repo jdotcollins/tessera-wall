@@ -1,5 +1,6 @@
 # Runs INSIDE Windows Sandbox (a fresh Windows): install, use, update, uninstall Tessera Wall, and write a
-# report to the mapped out folder. Staged and started by tests\sandbox\run.ps1.
+# report to the mapped out folder. Staged and started by tests\sandbox\run.ps1, or by tests\vm\run.ps1 in
+# the Windows 10 VM (same layout: in\ and out\ side by side).
 $ErrorActionPreference = 'Continue'
 $in  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = Join-Path (Split-Path -Parent $in) 'out'
@@ -87,7 +88,7 @@ Copy-Item $log (Join-Path $out 'normal.log') -ErrorAction SilentlyContinue
 Note 'update_log_line' ((Select-String $log -Pattern 'yt-dlp update' | Select-Object -First 1).Line)
 Note 'app_update_check' ((Select-String $log -Pattern 'update check|newer release|latest release' | Select-Object -First 1).Line)
 Stop-Process -Id $w.Id -Force -ErrorAction SilentlyContinue
-Get-Process mpv -ErrorAction SilentlyContinue | Stop-Process -Force    # inside the throwaway Sandbox only
+Get-Process mpv -ErrorAction SilentlyContinue | Stop-Process -Force    # inside the throwaway Sandbox or VM only
 Start-Sleep 2
 
 # 4. Defender's view of what just ran
@@ -112,4 +113,6 @@ Note 'left_start_menu' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Pro
 
 'done' | Set-Content (Join-Path $out 'done.txt')
 Start-Sleep 2
-Stop-Computer -Force      # closes the Sandbox window; everything in it is discarded
+if ($env:USERNAME -eq 'WDAGUtilityAccount') {   # Windows Sandbox: closes its window, everything is discarded
+    Stop-Computer -Force                        # (the Windows 10 VM, tests\vm\run.ps1, copies the report out first)
+}
