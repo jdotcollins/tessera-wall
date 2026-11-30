@@ -80,7 +80,15 @@ def test_only_this_user_may_connect():
     assert adv.ConvertSecurityDescriptorToStringSecurityDescriptorW(sd, 1, DACL, ctypes.byref(text), None)
     dacl = text.value
     aces = dacl.split("(")[1:]
-    assert dacl.startswith("D:P") and len(aces) == 1 and aces[0].rstrip(")").endswith(instance.MY_SID), dacl
+    assert dacl.startswith("D:P") and len(aces) == 1, dacl
+    # The trustee is the last field; Windows may write well-known accounts as an alias ("LA" for the
+    # built-in Administrator, as on CI runners), so turn it back into a SID before comparing.
+    trustee = aces[0].rstrip(")").split(";")[-1]
+    adv.ConvertStringSidToSidW.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+    adv.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.LPWSTR)]
+    psid, sid_text = ctypes.c_void_p(), wintypes.LPWSTR()
+    assert adv.ConvertStringSidToSidW(trustee, ctypes.byref(psid)) and adv.ConvertSidToStringSidW(psid, ctypes.byref(sid_text))
+    assert sid_text.value == instance.MY_SID, (dacl, sid_text.value)
     listener.close()
 
 
