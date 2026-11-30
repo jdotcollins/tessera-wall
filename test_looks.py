@@ -158,6 +158,16 @@ def test_controls_messages():
     assert looks.controls([{"name": "empty", "values": []}], "C:/s/empty.glsl") == ([], "empty has no values to tune")
     failed = [{"name": "bad", "status": "failed", "message": "line 3: oops", "values": []}]
     assert looks.controls(failed, "C:/s/bad.glsl") == ([], "bad: line 3: oops")
+    named = [{"name": "bad", "status": "failed", "message": "bad: line 3: oops", "values": []}]
+    assert looks.controls(named, "C:/s/bad.glsl") == ([], "bad: line 3: oops")      # not "bad: bad: ..."
+
+
+def test_controls_skip_fixed_values():
+    pub = [{"name": "crt", "values": [
+        {"kind": "param", "name": "HEADING", "type": "float", "value": 0, "default": 0, "min": 0, "max": 0},
+        {"kind": "param", "name": "scan", "type": "float", "value": 0.5, "default": 0.5, "min": 0, "max": 1}]}]
+    ctrls, msg = looks.controls(pub, "C:/s/crt.glsl")
+    assert [c["name"] for c in ctrls] == ["scan"] and msg is None
 
 
 if __name__ == "__main__":

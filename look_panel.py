@@ -294,6 +294,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     detach(win)
     win.close = close
     win.bind("<Escape>", lambda e: close())
+    for seq in ("<v>", "<V>"):            # V opened it, so V closes it too: the panel has the keys once open
+        win.bind(seq, lambda e: close())
     win.protocol("WM_DELETE_WINDOW", close)
     win.update_idletasks()
     w, h = win.winfo_reqwidth(), win.winfo_reqheight()

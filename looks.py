@@ -160,6 +160,8 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
     params = [v for v in values if v.get("kind") == "param"]
     out = []
     for v in params or [v for v in values if v.get("kind") == "define"]:
+        if _number(v.get("min")) and v.get("min") == v.get("max"):
+            continue                      # a fixed value, such as a RetroArch-style section heading: nothing to move
         enum = v.get("enum")
         if isinstance(enum, list) and enum:
             out.append({"name": v["name"], "desc": v.get("desc"), "low": 0, "high": max(1, len(enum) - 1),
@@ -182,7 +184,8 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
                     "step": 1 if whole else (high - low) / 100, "whole": whole, "enum": None, "value": value,
                     "default": default})
     if entry.get("status") in ("failed", "unsupported"):
-        return out, f"{shader_name(shader)}: {entry.get('message') or entry.get('status')}"
+        name, why = shader_name(shader), str(entry.get("message") or entry.get("status"))
+        return out, why if why.startswith(name + ":") else f"{name}: {why}"   # hookdial's message may name it
     if not out:
         return out, f"{shader_name(shader)} has no values to tune"
     return out, None
