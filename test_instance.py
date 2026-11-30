@@ -2,6 +2,7 @@
 Uses its own pipe name, so it does not touch a wall that is open. Run: python test_instance.py"""
 import os
 import queue
+import secrets
 import threading
 import time
 from multiprocessing.connection import Client
@@ -10,7 +11,9 @@ import instance
 
 
 def fresh_pipe():
-    instance.CONTROL_PIPE = rf"\\.\pipe\tesserawall-unittest-{os.getpid()}-{time.monotonic_ns()}"
+    # Random, not a clock: on Python 3.11 under Windows time.monotonic_ns() ticks every ~15 ms, so two tests
+    # in a row could get the same name and the second would find the first one's pipe still open.
+    instance.CONTROL_PIPE = rf"\\.\pipe\tesserawall-unittest-{os.getpid()}-{secrets.token_hex(8)}"
 
 
 def test_own_user_is_known():

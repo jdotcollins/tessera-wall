@@ -237,3 +237,4 @@ def listen(listener: Listener, incoming: queue.Queue):
                             incoming.put(p)
         except Exception as e:  # a broken client must not kill the listener
             log.error("listener: %s", e)
+            time.sleep(0.5)     # an error that repeats (a closed pipe) must not spin a core and flood the log
