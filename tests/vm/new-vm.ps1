@@ -63,7 +63,9 @@ $disk = Join-Path $Folder "$Name.vhdx"
 if (Test-Path $disk) { Remove-Item $disk }
 New-VM -Name $Name -Generation 1 -MemoryStartupBytes 4GB -NewVHDPath $disk -NewVHDSizeBytes 64GB `
        -Path $Folder -SwitchName 'Default Switch' | Out-Null
-Set-VM -Name $Name -ProcessorCount 4 -DynamicMemory -MemoryMinimumBytes 2GB -MemoryMaximumBytes 8GB `
+# Fixed memory: with Hyper-V's dynamic memory Windows sees only a little more than it uses, so the app's
+# free-memory guard (resources.room_for_one_more) refused every video after the first.
+Set-VM -Name $Name -ProcessorCount 4 -StaticMemory -MemoryStartupBytes 4GB `
        -AutomaticCheckpointsEnabled $false -CheckpointType Standard
 Set-VMDvdDrive -VMName $Name -ControllerNumber 1 -ControllerLocation 0 -Path $Iso
 Add-VMDvdDrive -VMName $Name -ControllerNumber 1 -ControllerLocation 1 -Path $answer

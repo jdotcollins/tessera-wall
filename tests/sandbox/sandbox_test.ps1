@@ -29,7 +29,7 @@ Note 'install_exit' $p.ExitCode
 Note 'install_seconds' ([int]$t.TotalSeconds)
 $app = Join-Path $env:LOCALAPPDATA 'Programs\Tessera Wall'
 Note 'installed_version' (Get-Content (Join-Path $app 'VERSION') -ErrorAction SilentlyContinue)
-foreach ($f in 'TesseraWall.exe', 'mpv\mpv.exe', 'yt-dlp\yt-dlp.exe', 'yt-dlp\deno.exe', 'yt-dlp\version.txt', 'probe.lua', 'THIRD-PARTY-NOTICES.txt') {
+foreach ($f in 'TesseraWall.exe', 'mpv\mpv.exe', 'mpv\vulkan-1.dll', 'yt-dlp\yt-dlp.exe', 'yt-dlp\deno.exe', 'yt-dlp\version.txt', 'probe.lua', 'THIRD-PARTY-NOTICES.txt') {
     Note "file $f" (Test-Path (Join-Path $app $f))
 }
 Note 'start_menu_shortcut' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Tessera Wall.lnk")

@@ -187,6 +187,12 @@ folder on the development PC still has the old name; nothing depends on it.
   git), hash-checked on every build, unpacked with Windows' `tar`. `THIRD-PARTY-NOTICES.txt` is
   generated from the pin. That project prunes old releases, so keep the archive of any build you
   ship. To update: change the four values, build, and run the tests against the packaged exe.
+- Vulkan loader: `mpv.exe` imports `vulkan-1.dll` directly, and Windows does not ship it (GPU drivers
+  install it), so on a PC without a Vulkan driver mpv could not start at all (exit 0xC0000135; found
+  in the Windows 10 VM). `build.ps1` puts Khronos's loader from LunarG's Vulkan Runtime components zip
+  (`$Vulkan*`, SHA-256 from vulkan.lunarg.com/sdk/files.json) beside mpv.exe. It takes precedence over
+  the driver's copy in System32; it is only a loader and finds the driver's Vulkan through the registry
+  (checked with `--gpu-api=vulkan` on the RX 9070 XT). mpv itself still draws with Direct3D 11.
 - Updating the bundled mpv: `update-mpv.ps1` (`-CheckOnly` to just look) asks GitHub for the build
   project's latest release, picks the plain x86_64 archive, downloads it, checks it against GitHub's
   published SHA-256 digest, rewrites the four `$Mpv*` lines in `build.ps1`, bumps the patch number in
@@ -617,12 +623,15 @@ bundled pin), Python 3.13, one 2560x1440 monitor at 100% scaling, AMD GPU with H
 
 ## Not verified
 
-- Any other machine: other GPUs, Windows 10, HDR off, more than one monitor. Windows 10 was reviewed by
+- Any other machine: other GPUs, HDR off, more than one monitor. Windows 10 was reviewed by
   reading (2026-11-27): every Windows call the app makes exists on Windows 10 1607 or later; the
   Windows 11-only ones (title bar colour 35/36, rounded corners 33) fail quietly and Windows 10 20H1+ uses
   its own dark title bar; the five icon-font glyphs exist in Segoe MDL2 Assets; GPU memory comes from the
   driver's registry value, which WDDM 2 drivers on Windows 10 write. The installer refuses anything older
-  than Windows 10 (`MinVersion=10.0`). Not yet run there: `tests\vm` (below) is ready but needs Hyper-V.
+  than Windows 10 (`MinVersion=10.0`). Run there 2026-11-29 (`tests\vm`, Windows 10 22H2
+  build 19045.2006, Hyper-V's basic display adapter, software rendering): install, a file, a generated
+  clip and YouTube played, update, uninstall clean. That run found the missing Vulkan loader (above).
+  Not run on Windows 10 with a real GPU.
 - Ordinary compressed files in everyday use beyond one manual session; the tests use generated clips.
 - The memory guard against a card actually running out of memory; only its estimate and a pretend
   700 MB card were tested.

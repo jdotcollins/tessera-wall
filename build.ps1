@@ -46,6 +46,14 @@ $YtdlpSha256  = '622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5
 $DenoVersion = '2.9.8'
 $DenoSha256  = 'cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf'
 
+# The Vulkan loader (vulkan-1.dll; Khronos/LunarG, Apache-2.0 and MIT). mpv.exe imports it directly, and
+# Windows does not ship it: GPU drivers install it. Without it mpv cannot start at all, so on a PC whose
+# driver has no Vulkan (a VM, Microsoft's basic display driver, some old Intel graphics) nothing played.
+# From LunarG's Vulkan Runtime components zip; SHA-256 as published in https://vulkan.lunarg.com/sdk/files.json.
+# mpv still draws with Direct3D 11; the loader only has to be there.
+$VulkanVersion = '1.4.363.0'
+$VulkanSha256  = 'a25a927aa8b9f0371048f1861cf88ac3b9bc9b1fb332c42d897c8ab32695769a'
+
 $version = (Get-Content VERSION -Raw).Trim()
 "Building Tessera Wall $version"
 $app = Join-Path $PSScriptRoot 'build\dist\TesseraWall'
@@ -125,6 +133,29 @@ foreach ($item in 'mpv.exe', 'd3dcompiler_43.dll', 'mpv', 'doc') {
     $src = Join-Path $MpvDir $item
     if (Test-Path $src) { Copy-Item $src (Join-Path $dest $item) -Recurse -Force }
 }
+
+# 2a. the Vulkan loader beside mpv.exe (checked against the pinned SHA-256)
+$vulkanZip = "VulkanRT-X64-$VulkanVersion-Components.zip"
+$vulkanCache = Join-Path $PSScriptRoot "downloads\$vulkanZip"
+if (-not (Test-Path $vulkanCache)) {
+    New-Item -ItemType Directory -Force (Split-Path $vulkanCache) | Out-Null
+    $url = "https://sdk.lunarg.com/sdk/download/$VulkanVersion/windows/$vulkanZip"
+    "Downloading $url"
+    Invoke-WebRequest $url -OutFile "$vulkanCache.part" -UseBasicParsing
+    Move-Item "$vulkanCache.part" $vulkanCache -Force
+}
+$hash = (Get-FileHash $vulkanCache -Algorithm SHA256).Hash.ToLower()
+if ($hash -ne $VulkanSha256) {
+    throw "$vulkanCache has SHA-256 $hash, expected $VulkanSha256. Delete it to download again; if it fails again, do not ship it."
+}
+$vulkanTmp = Join-Path $PSScriptRoot 'build\vulkan'
+if (Test-Path $vulkanTmp) { Remove-Item $vulkanTmp -Recurse -Force }
+Expand-Archive $vulkanCache $vulkanTmp
+$vulkanRoot = Join-Path $vulkanTmp "VulkanRT-X64-$VulkanVersion-Components"
+Copy-Item (Join-Path $vulkanRoot 'x64\vulkan-1.dll') (Join-Path $dest 'vulkan-1.dll') -Force
+$vulkanLicence = Join-Path $vulkanRoot 'VulkanRT-License.txt'
+"Bundled: Vulkan loader $((Get-Item (Join-Path $dest 'vulkan-1.dll')).VersionInfo.FileVersion)"
+
 $mpvVersion = (& $mpvExe --version | Select-Object -First 1)
 "Bundled: $mpvVersion$(if (-not $pinned) { '  (UNPINNED local build: not for release)' })"
 
@@ -204,10 +235,17 @@ Tessera Wall also includes Deno $DenoVersion (yt-dlp\deno.exe, from deno-x86_64-
 $DenoSha256), the JavaScript runtime yt-dlp uses for YouTube. Its licence follows at the end of this file.
   Project:        https://deno.com   https://github.com/denoland/deno
 
+Tessera Wall also includes the Vulkan loader $VulkanVersion (mpv\vulkan-1.dll, from LunarG's
+$vulkanZip, SHA-256 $VulkanSha256), which mpv needs to start on PCs whose graphics driver does not
+install it. It is open source (Apache 2.0 and MIT); its licence follows at the end of this file.
+  Project:        https://github.com/KhronosGroup/Vulkan-Loader   https://vulkan.lunarg.com
+
 Tessera Wall also includes Python (PSF licence), Tcl/Tk (BSD-style licence), tkinterdnd2 (MIT), tkdnd (BSD) and
 truststore (MIT, https://github.com/sethmlarson/truststore).
 "@ | Set-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Encoding utf8
 @("", "---- Deno $DenoVersion ----", "") + (Get-Content (Join-Path $PSScriptRoot 'licenses\deno-LICENSE.md')) |
+    Add-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Encoding utf8
+@("", "---- Vulkan loader $VulkanVersion ----", "") + (Get-Content $vulkanLicence) |
     Add-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Encoding utf8
 Copy-Item tesserawall.ico, tesserawall.png $app -Force          # window icons, loaded by set_icon() at run time
 Copy-Item probe.lua $app -Force                                 # mpv script used by probe.py (templates)
