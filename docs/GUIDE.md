@@ -184,6 +184,33 @@ of the whole PC slowing to a crawl.
 | `Q` | Quit and remember this session |
 | Pointer at the top edge | Menu bar: add videos, controls, save wall, settings, close |
 
+## Looks
+
+A look is one mpv shader on every video of the wall: a CRT effect, film grain, sharpening. Press **V** (or
+choose *Look* on the top-edge menu bar) to open the Look panel, pick a shader from the list, and move its
+sliders: every video changes together. Escape or *Done* closes the panel; the look stays.
+
+The list shows the `.glsl` and `.hook` files in `%APPDATA%\TesseraWall\shaders` (*Open the shaders
+folder* creates and opens it) and in mpv's own `%APPDATA%\mpv\shaders`. *Choose a file…* takes one from
+anywhere. Shaders are not included with Tessera Wall; libplacebo's
+[custom shader page](https://libplacebo.org/custom-shaders/) and mpv's
+[User Scripts wiki](https://github.com/mpv-player/mpv/wiki/User-Scripts#user-shaders) list many.
+
+The sliders are the values the shader's author made tunable (its `//!PARAM` lines, or the numeric
+`#define`s of a shader that has none). Your values are remembered per shader, so switching back to one
+brings its tuning back, and new videos join with them. *Reset values* goes back to the shader's own.
+
+Things to know:
+
+- A shader runs once per video, so a heavy one on a big wall costs that many times as much; if the videos
+  start to stutter, choose a lighter shader or fewer videos.
+- Some shaders (many CRT ones) only work with mpv's default renderer, which Tessera Wall uses. A shader
+  that fails shows why at the bottom of the panel.
+- The look replaces any shaders your own mpv config adds (`use_user_mpv_config`).
+
+The sliders come from [hookdial](https://github.com/jdotcollins/mpv-hookdial), an mpv script included with
+Tessera Wall.
+
 ## Settings
 
 The settings most people want are in a **Settings** window: press **S** in the wall, choose *Settings*

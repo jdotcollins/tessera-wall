@@ -115,6 +115,7 @@ instead of letting the PC slow to a crawl. Up to 24 videos.
 | `+` / `-` | One more video / one fewer |
 | `Ctrl+V` | Open the links on the clipboard |
 | `I` | Clean mode: only the videos |
+| `V` | Look: one shader (a CRT effect, sharpening…) on every video, tuned with sliders |
 | `H` | Every control, on screen |
 | `Esc` | Back out of pin or zoom, then quit |
 

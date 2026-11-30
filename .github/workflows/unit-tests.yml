@@ -38,6 +38,8 @@ jobs:
         run: python test_jobs.py
       - name: Files, folders and state
         run: python test_files.py
+      - name: Looks
+        run: python test_looks.py
       - name: Memory guard
         run: python test_resources.py
       - name: Diagnostics report

@@ -54,6 +54,10 @@ $DenoSha256  = 'cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf
 $VulkanVersion = '1.4.363.0'
 $VulkanSha256  = 'a25a927aa8b9f0371048f1861cf88ac3b9bc9b1fb332c42d897c8ab32695769a'
 
+# hookdial, the mpv script behind the Look panel (MIT). Kept in vendor\hookdial (see vendor\README.md); this
+# names the release that copy is, for THIRD-PARTY-NOTICES.txt.
+$HookdialVersion = 'v0.1.0'
+
 $version = (Get-Content VERSION -Raw).Trim()
 "Building Tessera Wall $version"
 $app = Join-Path $PSScriptRoot 'build\dist\TesseraWall'
@@ -240,6 +244,10 @@ $vulkanZip, SHA-256 $VulkanSha256), which mpv needs to start on PCs whose graphi
 install it. It is open source (Apache 2.0 and MIT); its licence follows at the end of this file.
   Project:        https://github.com/KhronosGroup/Vulkan-Loader   https://vulkan.lunarg.com
 
+Tessera Wall also includes hookdial $HookdialVersion (hookdial\), an mpv script every player loads for the Look
+panel: it gives a shader's tunable values to Tessera Wall and applies changes. MIT licence (hookdial\LICENSE).
+  Project:        https://github.com/jdotcollins/mpv-hookdial
+
 Tessera Wall also includes Python (PSF licence), Tcl/Tk (BSD-style licence), tkinterdnd2 (MIT), tkdnd (BSD) and
 truststore (MIT, https://github.com/sethmlarson/truststore).
 "@ | Set-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Encoding utf8
@@ -249,6 +257,7 @@ truststore (MIT, https://github.com/sethmlarson/truststore).
     Add-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Encoding utf8
 Copy-Item tesserawall.ico, tesserawall.png $app -Force          # window icons, loaded by set_icon() at run time
 Copy-Item probe.lua $app -Force                                 # mpv script used by probe.py (templates)
+Copy-Item vendor\hookdial (Join-Path $app 'hookdial') -Recurse -Force   # mpv script for looks (looks.py)
 Copy-Item LICENSE (Join-Path $app 'LICENSE.txt') -Force
 Copy-Item VERSION (Join-Path $app 'VERSION') -Force     # read by the update check (updates.current_version)
 Copy-Item README.md (Join-Path $app 'README.md') -Force
