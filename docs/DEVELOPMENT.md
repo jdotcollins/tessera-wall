@@ -700,6 +700,8 @@ python tests/start_test.py      # the start window: resume button, drop, Esc
 python tests/update_test.py     # update notice against a local fake server
 python tests/polish_test.py     # top-edge menu bar; "couldn't play" message
 python tests/settings_test.py   # settings window: slider, choice, checkbox, reset, S / Esc
+python tests/looks_test.py      # Look panel (V): pick a shader, slider reaches every player, crash restart keeps
+                                # the look, reset, None, Esc; reads glsl-shaders / glsl-shader-opts over IPC
 python tests/settings_scroll_test.py  # settings from the start window on a short screen: scroll, wheel
 python tests/recent_test.py     # menu bar's Recent list: pin with the star, pick by click and by Enter, Esc
 python tests/kill_test.py       # a killed wall takes its mpv players with it

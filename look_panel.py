@@ -29,6 +29,7 @@ def decimals_for(step: float) -> int:
 def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     m = ui.metrics_for(parent)
     u, f = m.u, m.f
+    log.info("look panel text unit %d", u)   # a slider's inner margin is u // 2 (tests click along it)
     win = tk.Toplevel(parent)
     win.withdraw()
     win.title("Tessera Wall look")
@@ -78,7 +79,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     foot.pack(fill="x", pady=(f(18), 0))
     status = tk.Label(foot, text="", bg=ui.BG, fg=ui.DIM, font=m.caption, anchor="w", justify="left",
                       wraplength=f(300))
-    ui.Button(foot, "Done", lambda: close(), m, kind="accent").pack(side="right", padx=(f(8), 0))
+    done_b = ui.Button(foot, "Done", lambda: close(), m, kind="accent")
+    done_b.pack(side="right", padx=(f(8), 0))
     reset_b = ui.Button(foot, "Reset values", lambda: reset(), m)
     reset_b.pack(side="right", padx=(f(8), 0))
     status.pack(side="left", fill="x", expand=True)
@@ -207,10 +209,12 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         cv.bind("<FocusIn>", lambda e: draw())
         cv.bind("<FocusOut>", lambda e: draw())
         draw()
+        return cv
 
     def build(ctrls, message):
         for w in body.winfo_children():
             w.destroy()
+        located = {"chooser": chooser, "reset": reset_b, "done": done_b}
         for c in ctrls:
             cv, inner = ui.card_frame(body, m, min_h=f(56))
             cv.pack(fill="x", pady=(0, f(4)))
@@ -223,7 +227,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
                          wraplength=panel_w - control_w - value_w - f(80)).pack(anchor="w")
             right = tk.Frame(inner, bg=ui.CARD)
             right.grid(row=0, column=1, sticky="e", padx=(f(12), 0))
-            slider(right, c)
+            located["slider:" + c["name"]] = slider(right, c)
             cv.wire()
         status.config(text=message or "", fg=ui.ERROR if message and ":" in message else ui.DIM)
         reset_b.set_enabled(bool(ctrls))
@@ -231,6 +235,14 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         win.update_idletasks()
         sync_view()
         view.yview_moveto(0)
+        def log_layout():                     # the end-to-end test clicks at these (tests/looks_test.py)
+            try:
+                log.info("look panel layout: %s", " ".join(
+                    f"{k}={w.winfo_rootx()},{w.winfo_rooty()},{w.winfo_width()},{w.winfo_height()}"
+                    for k, w in located.items()))
+            except tk.TclError:               # rebuilt or closed meanwhile
+                pass
+        win.after(200, log_layout)            # once the window is placed and drawn
 
     def poll():
         state["poll"] = None

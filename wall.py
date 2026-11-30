@@ -227,7 +227,7 @@ class Wall:
         self.topbar: tk.Toplevel | None = None
         self.settings: tk.Toplevel | None = None
         self.hookdial = looks.hookdial_dir()      # the shader script every player loads; None: no looks
-        self.look = looks.load(self.config_path)  # {"shader": path or "", "values": {path: {name: value}}}
+        self._look: dict | None = None            # read on first use: main sets config_path after this
         self.look_panel: tk.Toplevel | None = None
         self.look_ref: Tile | None = None         # the player publishing the shader's values to the panel
         self.look_save_due = None                 # after() id of a pending state.json write
@@ -1644,6 +1644,16 @@ class Wall:
             self.relayout(rearrange=True)
 
     # ---- looks: one shader on every video (looks.py; the panel is look_panel.py) ---------------------------
+    @property
+    def look(self) -> dict:
+        """{"shader": path or "", "values": {path: {name: value}}}, from state.json beside the settings file in
+        use. Read on first use, because main sets config_path (--config) after the wall is made."""
+        if self._look is None:
+            self._look = looks.load(self.config_path)
+            if self._look["shader"]:
+                log.info("look: %s", self._look["shader"])
+        return self._look
+
     def toggle_look(self):
         if self.look_panel:
             self.look_panel.close()      # calls look_closed
