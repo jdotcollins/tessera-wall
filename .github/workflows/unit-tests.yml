@@ -48,3 +48,5 @@ jobs:
         run: python test_contrast.py
       - name: One wall per user
         run: python test_instance.py
+      - name: Drawing helpers across Tk roots
+        run: python test_ui.py

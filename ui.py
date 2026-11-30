@@ -239,10 +239,13 @@ def _rgb(colour: str) -> tuple:
 
 def _aa_corners(master, r: int, fill: str, bg: str, stroke: str | None, sw: int) -> list:
     """The four r x r corner images of a rounded rectangle, smoothed (4 x 4 samples a pixel): tk's own ovals
-    have hard, stair-stepped edges. Cached per colour set; held by the Tk root so they outlive one window."""
-    key = (str(master), r, fill, bg, stroke, sw)
+    have hard, stair-stepped edges. Cached per colour set; held by the Tk root so they outlive one window.
+    Keyed by the Tk interpreter, not the root's name: every root is called ".", and the wall gets a new root
+    after the start window's is destroyed, whose images are gone with it. The entry holds the interpreter
+    object so its id cannot be reused by a later one."""
+    key = (id(master.tk), r, fill, bg, stroke, sw)
     if key in _AA_CACHE:
-        return _AA_CACHE[key]
+        return _AA_CACHE[key][1]
     import math
     F, B, S = _rgb(fill), _rgb(bg), _rgb(stroke or fill)
     n, rows = 4, []
@@ -266,7 +269,7 @@ def _aa_corners(master, r: int, fill: str, bg: str, stroke: str | None, sw: int)
         img.put(" ".join("{" + " ".join(rows[r - 1 - y if flip_y else y][::-1 if flip_x else 1]) + "}"
                          for y in range(r)))
         images.append(img)
-    _AA_CACHE[key] = images
+    _AA_CACHE[key] = (master.tk, images)
     return images
 
 

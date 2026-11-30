@@ -456,7 +456,10 @@ class Wall:
         name = self.title_of.get(t.path) if "://" in t.path else os.path.basename(t.path)
         if not name and "://" in t.path:
             from urllib.parse import urlparse
-            name = urlparse(t.path).netloc.removeprefix("www.") or t.path
+            try:
+                name = urlparse(t.path).netloc.removeprefix("www.") or t.path
+            except ValueError:      # e.g. "[" in an lavfi graph or a link reads as a broken IPv6 address
+                name = t.path
         name = name or t.path
         return name if len(name) <= 70 else name[:67] + "…"
 

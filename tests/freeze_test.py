@@ -49,7 +49,7 @@ def mpv_child_for_pipe(wall_pid, n):
                           "ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"],
                          capture_output=True, text=True, creationflags=subprocess.CREATE_NO_WINDOW).stdout
     for line in out.splitlines():
-        if f"tesserawall-{wall_pid}-{n} " in line + " ":
+        if re.search(rf"tesserawall-{wall_pid}-[0-9a-f]+-{n}( |$)", line):     # <pid>-<random>-<n>
             return int(line.split()[0])
     return None
 
@@ -77,6 +77,9 @@ def main():
         move_to(rects()[0])                               # focus the frozen video: seek bar, dimming...
         time.sleep(2.0)
         before = log_text().count("focus ->")
+        # The pointer may have started over any tile (wherever it was left), so check the focus the move
+        # gave, not the first one in the log.
+        r["focus_on_frozen"] = re.findall(r"focus -> (\d+)", log_text())[-1:] == ["0"]
         t0 = time.monotonic()
         move_to(rects()[3])                               # now another video
         while log_text().count("focus ->") == before and time.monotonic() - t0 < 8:
@@ -97,7 +100,7 @@ def main():
         print(f"{k:22} {v}")
     log = log_text()
     assert "callback error" not in log
-    assert r["focus_events"][:1] == ["0"], "pointing at the frozen video should still focus it"
+    assert r["focus_on_frozen"], "pointing at the frozen video should still focus it"
     assert r["second_focus_after_s"] < 1.0, "the wall must react within a second despite a frozen player"
     assert r["exit_code"] == 0
     print("FREEZE TEST PASSED")

@@ -49,7 +49,7 @@ def player_pid(wall_pid, pipe_suffix):
                           "ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"],
                          capture_output=True, text=True, creationflags=subprocess.CREATE_NO_WINDOW).stdout
     for line in out.splitlines():
-        if f"tesserawall-{wall_pid}-{pipe_suffix} " in line + " ":
+        if re.search(rf"tesserawall-{wall_pid}-[0-9a-f]+-{pipe_suffix}( |$)", line):     # <pid>-<random>-<n>
             return int(line.split()[0])
     return None
 
