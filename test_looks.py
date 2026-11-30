@@ -20,6 +20,25 @@ def test_shader_name_is_hookdials():
     assert looks.shader_name("/s/.hidden") == ".hidden"
 
 
+def test_norm_path_one_spelling_per_file():
+    assert looks.norm_path("") == ""
+    assert looks.norm_path("c:/Users/x/../x/shaders/./crt.glsl") == os.path.normpath("C:/Users/x/shaders/crt.glsl")
+    assert looks.norm_path(r"C:\s\crt.glsl") == looks.norm_path("c:/s/crt.glsl")
+
+
+def test_load_normalises_paths():
+    with tempfile.TemporaryDirectory() as root:
+        cfg = os.path.join(root, "config.toml")
+        shader = os.path.join(root, "crt.glsl")
+        touch(shader)
+        odd = shader.replace(os.sep, "/").replace("/crt.glsl", "/./crt.glsl")
+        from files import write_state
+        write_state(cfg, look={"shader": odd, "values": {odd: {"a": 1}}})
+        look = looks.load(cfg)
+        assert look["shader"] == looks.norm_path(shader)
+        assert look["values"] == {looks.norm_path(shader): {"a": 1}}
+
+
 def test_list_shaders_sorted_first_folder_wins():
     with tempfile.TemporaryDirectory() as root:
         own, mpv = os.path.join(root, "own"), os.path.join(root, "mpv")

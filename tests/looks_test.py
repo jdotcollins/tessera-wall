@@ -202,11 +202,15 @@ def main():
         r["none_clears"] = wait_until(lambda: all(not c.get("glsl-shaders") for c in ipc.values()))
         pick_from_list(gain_entry)                              # and back
         r["back_on"] = wait_until(lambda: all(c.get("glsl-shaders") for c in ipc.values()))
+        wait_for(r"look panel: gain, 1 slider\(s\)", 2)
+        time.sleep(0.6)
+        x, y, w, h = layout()["slider:gain"]
+        click_at(x + pad + round((w - 2 * pad) * 3 / 4), y + h // 2)   # 1.5, then quit at once: must be saved
 
-        key("esc")
+        key("esc", 0.15)
         r["esc_closes"] = bool(wait_for(r"look panel hidden")) and wall.poll() is None
         r["look_stays"] = all(c.get("glsl-shaders") for c in ipc.values())
-        key("q")
+        key("q", 0.1)                                           # well within the 500 ms the save waits
         code = wall.wait(30)
     finally:
         user32.SetCursorPos(orig.x, orig.y)
@@ -228,6 +232,8 @@ def main():
     assert r["reset_on_every_player"] and r["none_clears"] and r["back_on"]
     assert r["esc_closes"] and r["look_stays"]
     assert os.path.normcase(r["state_look"]["shader"]) == os.path.normcase(shader)
+    saved = next(iter(r["state_look"]["values"].values()), {}).get("gain")
+    assert saved is not None and abs(saved - 1.5) <= 0.04, "a value set just before quitting must be saved"
     print("LOOKS TEST PASSED")
 
 

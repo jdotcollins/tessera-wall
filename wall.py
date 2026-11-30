@@ -168,6 +168,7 @@ class Tile:
     failed: bool = False         # could not play: its player is gone and the note says why (see fail_in_place)
     gone_at: float | None = None  # a failed tile gives up its place then (None while a retry is on its way)
     look_synced: str | None = None   # the look shader whose values this player was sent (update_look)
+    look_drops: int = 0              # ipc.dropped then: more since means some of it may be lost
 
 
 def fmt_time(s: float) -> str:
@@ -1680,11 +1681,17 @@ class Wall:
             return
         shader = self.look["shader"]
         for t in self.tiles:
+            if t.ipc and t.ipc.alive and t.look_synced is not None and t.ipc.dropped != t.look_drops:
+                # Commands were thrown away while this player was frozen (MpvIpc.post): some of the look
+                # may be among them, so send it all again, the shader first.
+                log.info("look: resending to a player that missed commands: %s", t.path)
+                t.ipc.set_async("glsl-shaders", looks.shaders_value(shader))
+                t.look_synced = None
             if t.ipc and t.ipc.alive and t.look_synced != shader \
                     and t.ipc.value("user-data/hookdial/api_version") is not None:
                 for cmd in looks.replay_commands(self.look):
                     t.ipc.post(*cmd)
-                t.look_synced = shader
+                t.look_synced, t.look_drops = shader, t.ipc.dropped
         if self.look_panel and (self.look_ref is None or not (self.look_ref.ipc and self.look_ref.ipc.alive)):
             ref = next((t for t in self.tiles if t.ipc and t.ipc.alive
                         and t.ipc.value("user-data/hookdial/api_version") is not None), None)
@@ -1704,6 +1711,7 @@ class Wall:
 
     def set_look(self, shader: str):
         """Put `shader` (a path, or "" for none) on every video. Its values from last time come back with it."""
+        shader = looks.norm_path(shader)
         if shader == self.look["shader"]:
             return
         self.look["shader"] = shader
@@ -2507,6 +2515,12 @@ class Wall:
             return
         self.closing = True
         log.info("quit")
+        if self.look_panel:
+            self.look_panel.close()              # sends the values a slider still holds back
+        if self.look_save_due:                   # and writes them now, not 500 ms later
+            self.root.after_cancel(self.look_save_due)
+            self.look_save_due = None
+            looks.save(self.config_path, self.look)
         self.save_session()
         for t in self.tiles:                 # ask all at once, then wait on one shared deadline: a few frozen
             if t.ipc:                        # players must not hold the full-screen window up for seconds each

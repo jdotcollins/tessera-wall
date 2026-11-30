@@ -41,6 +41,15 @@ def shader_folders(config_path: str) -> list[str]:
     return folders
 
 
+def norm_path(path: str) -> str:
+    """One spelling per file, so the same shader picked from the list and through "Choose a file…" keeps one
+    set of values: separators, '.', '..' and the drive letter's case. "" stays "" (no look)."""
+    if not path:
+        return ""
+    path = os.path.normpath(path)
+    return path[0].upper() + path[1:] if len(path) > 1 and path[1] == ":" else path
+
+
 def shader_name(path: str) -> str:
     """The name hookdial (and mpv's glsl-shader-opts) know a shader by: its file name without the extension."""
     base = os.path.basename(path)
@@ -58,7 +67,7 @@ def list_shaders(folders: list[str]) -> list[tuple[str, str]]:
         except OSError:
             continue
         for e in sorted(entries, key=str.lower):
-            path = os.path.join(folder, e)
+            path = norm_path(os.path.join(folder, e))
             name = shader_name(path)
             if e.lower().endswith(SHADER_EXTS) and os.path.isfile(path) and name.lower() not in seen:
                 seen.add(name.lower())
@@ -75,11 +84,11 @@ def load(config_path: str) -> dict:
     look = {"shader": "", "values": {}}
     if isinstance(raw, dict):
         if isinstance(raw.get("values"), dict):
-            look["values"] = {p: dict(v) for p, v in raw["values"].items()
-                              if isinstance(p, str) and isinstance(v, dict)}
+            look["values"] = {norm_path(p): dict(v) for p, v in raw["values"].items()
+                              if isinstance(p, str) and p and isinstance(v, dict)}
         shader = raw.get("shader")
         if isinstance(shader, str) and shader and os.path.isfile(shader):
-            look["shader"] = shader
+            look["shader"] = norm_path(shader)
     return look
 
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import time
 import tkinter as tk
 from tkinter import filedialog
 
@@ -39,7 +40,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     panel_w = f(560)
     control_w, control_h = f(220), f(32)
     value_w = m.measure(win, "-0000.0000") + f(8)
-    state = {"sig": None, "closed": False, "poll": None}
+    state = {"sig": None, "closed": False, "poll": None, "defaults_due": None}
     pending: dict = {}             # control name -> value waiting to be sent
     send_timer = [None]
 
@@ -248,20 +249,28 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         state["poll"] = None
         if state["closed"]:
             return
-        published, error = wall.look_published()
+        # A failing shader shows through hookdial's per-shader status (controls() turns it into the message),
+        # which clears once the shader loads; its last_error is never cleared, so it is not used here.
+        published, _ = wall.look_published()
         shader = wall.look["shader"]
         ctrls, message = looks.controls(published, shader)
         if shader and not wall.look_ref:
             message = "Waiting for a video to play…"
+        if state["defaults_due"] is not None:
+            # After Reset: build once the players report the defaults (or after 2 s), not from values that
+            # are still the old ones, which would then stay on screen.
+            at_defaults = all(c["value"] == c["default"] for c in ctrls)
+            if not at_defaults and time.monotonic() < state["defaults_due"]:
+                state["poll"] = win.after(POLL_MS, poll)
+                return
+            state["defaults_due"] = None
         sig = (shader, tuple((c["name"], c["low"], c["high"], tuple(c["enum"] or ())) for c in ctrls))
         if sig != state["sig"]:
             state["sig"] = sig
             build(ctrls, message)
             log.info("look panel: %s, %d slider(s)%s", looks.shader_name(shader) if shader else "none",
                      len(ctrls), f" ({message})" if message else "")
-        elif shader and error and error.startswith(looks.shader_name(shader) + ":"):
-            status.config(text=error, fg=ui.ERROR)
-        elif not message:
+        elif not message and status.cget("text") != "Saved for next time.":
             status.config(text="Saved for next time.", fg=ui.DIM)
         state["poll"] = win.after(POLL_MS, poll)
 
@@ -269,6 +278,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         pending.clear()
         wall.reset_look()
         state["sig"] = None                      # rebuild from the defaults once hookdial has them
+        state["defaults_due"] = time.monotonic() + 2.0
 
     def close():
         if state["closed"]:
