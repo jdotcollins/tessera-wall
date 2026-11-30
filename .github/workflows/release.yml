@@ -66,13 +66,13 @@ jobs:
         run: powershell -ExecutionPolicy Bypass -File build.ps1 -SkipInstaller
       - name: Keep the app folder
         id: upload
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: app-unsigned
           path: build/dist/TesseraWall/
           if-no-files-found: error
       - name: Keep the mpv archive (attached to releases for the GPL notice)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: mpv-archive
           path: downloads/mpv-*.7z
@@ -96,7 +96,7 @@ jobs:
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600   # a person approves each request in SignPath
           output-artifact-directory: signed
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: app-signed
           path: signed/
@@ -128,7 +128,7 @@ jobs:
         run: powershell -ExecutionPolicy Bypass -File build.ps1 -InstallerOnly
       - name: Keep the installer
         id: upload
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: installer-unsigned
           path: build/installer/TesseraWall-setup-${{ needs.app.outputs.version }}.exe
@@ -152,7 +152,7 @@ jobs:
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: installer-signed
           path: signed/
