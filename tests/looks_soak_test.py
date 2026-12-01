@@ -98,7 +98,7 @@ CLIPS = (("1080p30-a", 1920, 1080, 30), ("1080p30-b", 1920, 1080, 30), ("1080p30
 # Seconds between events: the overnight schedule, and --dry-run's, which runs every part in about 8 minutes.
 FULL = {"look": 180, "first_hour": 1800, "hour": 3600, "none": 300, "heavy": 180, "kill": 3000, "shot": 7200}
 DRY = {"look": 50, "first_hour": 200, "hour": 150, "none": 60, "heavy": 60, "kill": 150, "shot": 300}
-COPY_RE = re.compile(r"\.hd\d+x\d+$")
+COPY_RE = re.compile(r"\.hd\d+x[0-9a-f]+$")       # hookdial copies: x<counter> before v0.1.1, x<hash> after
 
 
 # ---- the wall's log, read as it grows (it reaches tens of MB overnight) -------------------------------------
