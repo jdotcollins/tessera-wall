@@ -3,7 +3,7 @@
 local M = {}
 M.__index = M
 
-local COPY_PATTERN = "%.hd(%d+)x%d+$"
+local COPY_PATTERN = "%.hd(%d+)x%x+$"
 local MAX_AGE = 24 * 60 * 60
 local RECENT = 8
 
@@ -42,7 +42,6 @@ function M.new(config)
     self.session = tostring(config.session or 0)
     self.interval = config.interval or 0.5
     self.now = config.now or os.time
-    self.gen = 0
     self.copies = {} -- copy path -> source path
     self.recent = {} -- list keys of recent swaps, oldest first
     self.watched = nil
@@ -103,10 +102,38 @@ function M:read(path)
     return text
 end
 
--- Writes text to a new copy and returns its path, or nil and a message.
+-- 16 hex digits from two 32-bit rolling hashes. Plain arithmetic whose products stay under 2^53,
+-- so it is exact in doubles on Lua 5.1, 5.2 and LuaJIT alike (no bit library, no integers).
+local TWO32 = 4294967296
+local function hash(s)
+    local h1, h2 = 5381, 7919
+    local byte = string.byte
+    for at = 1, #s, 4096 do
+        local bytes = { byte(s, at, math.min(at + 4095, #s)) }
+        for k = 1, #bytes do
+            local b = bytes[k]
+            h1 = (h1 * 33 + b) % TWO32
+            h2 = (h2 * 65599 + b) % TWO32
+        end
+    end
+    -- In 16-bit halves: Lua 5.1 formats %x through a C long, 32 bits on Windows, so a value above
+    -- 2^31 would not print right.
+    local function hex(h)
+        return string.format("%04x%04x", math.floor(h / 65536), h % 65536)
+    end
+    return hex(h1) .. hex(h2)
+end
+M.hash = hash
+
+-- Writes text to a copy and returns its path, or nil and a message. The name comes from the
+-- source and the text, so the same values give the same file again. mpv on gpu-next keeps memory
+-- for every shader text and every shader path it has loaded, for as long as it runs; a name per
+-- change made a slider drag grow the player without end, while a text it has seen at a path it
+-- has seen costs nothing. The file is written even when it exists: that refreshes its time, so
+-- another player's cleanup never takes a copy in use for a stale one, and restores a copy
+-- deleted from outside.
 function M:copy(source, text)
-    self.gen = self.gen + 1
-    local path = join(self.dir, stem(source) .. ".hd" .. self.session .. "x" .. self.gen)
+    local path = join(self.dir, stem(source) .. ".hd" .. self.session .. "x" .. hash(source .. "\0" .. text))
     local f, err = io.open(path, "wb")
     if not f then
         return nil, err

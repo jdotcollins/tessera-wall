@@ -47,6 +47,7 @@ local state = {
     ours = {}, -- hookdial's own entries in that string
     opts_seen = nil, -- the property value the baseline was last computed from
     status = {}, -- source -> { status, message }, survives rebuilds
+    failed_text = {}, -- source -> { text -> message } for texts that failed (no error comes twice)
     selected = 1,
     selected_id = nil,
     footer_error = nil,
@@ -175,6 +176,24 @@ local function restore_status()
     end
 end
 
+-- Keeps a source's failing texts with their messages, a few per source: enough for an edit
+-- undone and redone, without holding every broken draft of a long session.
+local MAX_FAILED = 8
+local function remember_failure(source, text, message)
+    local known = state.failed_text[source]
+    if not known then
+        known = { order = {} }
+        state.failed_text[source] = known
+    end
+    if known[text] == nil then
+        known.order[#known.order + 1] = text
+        if #known.order > MAX_FAILED then
+            known[table.remove(known.order, 1)] = nil
+        end
+    end
+    known[text] = message
+end
+
 -- Writes a new copy of shader i with its current #define values and swaps it in.
 local function write_copy(i)
     local sh = state.shaders[i]
@@ -183,6 +202,9 @@ local function write_copy(i)
     end
     local dv = state.m:define_values(i)
     local text = dv and params.rewrite_defines(sh.text, dv) or sh.text
+    if text == sh.loaded then
+        return -- mpv has this text already; swapping to the same list would change nothing
+    end
     local path, err = r:copy(sh.source, text)
     if not path then
         mp.msg.error("cannot write a shader copy: " .. tostring(err))
@@ -191,8 +213,16 @@ local function write_copy(i)
     end
     if r:swap(i, path, sh.path) then
         sh.path, sh.loaded = path, text
-        state.status[sh.source] = nil
-        state.m:set_status(i, nil)
+        -- libplacebo reports a failing text once; the same text again fails without a word, so a
+        -- return to it (F5, or values set back) gets the failure it had.
+        local message = (state.failed_text[sh.source] or {})[text]
+        if message then
+            state.status[sh.source] = { status = "failed", message = message }
+            state.m:set_status(i, "failed", message)
+        else
+            state.status[sh.source] = nil
+            state.m:set_status(i, nil)
+        end
         collector:set_shaders(error_shaders())
     else
         r:prune() -- the copy never made it into the list
@@ -384,8 +414,11 @@ local function on_error_events(events)
             if e.source then
                 state.status[e.source] = { status = "failed", message = text }
                 for i, sh in ipairs(state.shaders) do
-                    if sh.source == e.source and state.m then
-                        state.m:set_status(i, "failed", text)
+                    if sh.source == e.source then
+                        remember_failure(e.source, sh.loaded or sh.text, text)
+                        if state.m then
+                            state.m:set_status(i, "failed", text)
+                        end
                     end
                 end
             else
@@ -801,6 +834,9 @@ mp.observe_property("current-vo", "string", function(_, vo)
         return
     end
     local want = vo == "gpu" and "gpu" or "gpu-next"
+    if want ~= state.m.config.vo then
+        state.failed_text = {} -- the other renderer compiles afresh and reports its own errors
+    end
     if want ~= state.m.config.vo and tracking() then
         rebuild()
         refresh()
