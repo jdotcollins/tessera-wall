@@ -33,6 +33,9 @@ folder on the development PC still has the old name; nothing depends on it.
 | `ytdlp.py` | Web links: which yt-dlp (shipped or updated copy), mpv's options and Deno for a link, links in pasted/dropped text, updates |
 | `layout.py` | Pure tiling maths: `arrange`, `layout`, `grid`, `panscan_for`, `Rect` |
 | `ipc.py` | mpv JSON-IPC client over a Windows named pipe: pushed property values, non-blocking sends |
+| `looks.py` | Looks (V): finding shaders, the saved look in state.json, player options and hookdial commands, sliders from hookdial's published values |
+| `look_panel.py` | The Look panel: shader list, sliders, Reset; talks only to `Wall.set_look` / `set_look_value` / `reset_look` / `look_published` |
+| `vendor/hookdial/` | hookdial v0.1.1 (MIT), the mpv script every player loads for looks; how to update it is in `vendor/README.md` |
 | `config.py` | Setting defaults (`SETTINGS` table), the user's TOML file, locating mpv |
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
 | `test_layout.py`, `test_config.py` | Unit tests; no display needed |
@@ -657,6 +660,7 @@ python test_ytdlp.py
 python test_sources.py
 python test_jobs.py           # Windows: players end with a killed app
 python test_files.py          # folders, subfolders, saved walls, state.json
+python test_looks.py          # looks: shader list, saved look, hookdial commands, sliders
 python test_resources.py      # memory guard
 python tests/smoke.py           # every test below takes over the screen, mouse and often keyboard
 python tests/controls2_test.py  # wheel, Up / Down, seek-bar drag, 0, X / Delete / middle-click (no pixels)
@@ -696,6 +700,11 @@ python tests/start_test.py      # the start window: resume button, drop, Esc
 python tests/update_test.py     # update notice against a local fake server
 python tests/polish_test.py     # top-edge menu bar; "couldn't play" message
 python tests/settings_test.py   # settings window: slider, choice, checkbox, reset, S / Esc
+python tests/looks_test.py      # Look panel (V): pick a shader, slider reaches every player, crash restart keeps
+                                # the look, reset, None, Esc; reads glsl-shaders / glsl-shader-opts over IPC
+python tests/looks_soak_test.py [--heavy SHADER]  # OVERNIGHT (default 420 min): 12 videos, a look changed and
+                                # tuned every 3 min; wall, player and GPU memory, hookdial copies, drops, driver
+                                # resets; --dry-run runs every part in ~8 min. Results in %TEMP%\tesserawall-looks-soak-*
 python tests/settings_scroll_test.py  # settings from the start window on a short screen: scroll, wheel
 python tests/recent_test.py     # menu bar's Recent list: pin with the star, pick by click and by Enter, Esc
 python tests/kill_test.py       # a killed wall takes its mpv players with it

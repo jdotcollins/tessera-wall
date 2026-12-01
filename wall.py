@@ -30,8 +30,10 @@ from files import expand, read_state, save_wall, write_state
 import probe
 import resources
 import sources
+import looks
 import templates
 import ytdlp
+from look_panel import look_window
 from ui import (ACCENT, BG, CTL, DIM, EDGE, FG, TITLE, Button, ask_text, fade, hover, icon_font, key_chip,
                 metrics_for, motion, paste_async, popup_list, round_corners, settings_window)
 from winapi import GA_ROOT, end_with_app, pictures_folder, user32
@@ -92,6 +94,7 @@ HELP_SECTIONS = [
     ("App", [
         (["H", "?", "F1"], "Show or hide this list"),
         (["S"], "Settings"),
+        (["V"], "Look: one shader on every video, with sliders"),
         (["Ctrl+S"], "Save this wall, to open it again from the start window"),
         (["Ctrl+V"], "Open the links (YouTube, Twitch...) or files on the clipboard"),
         (["Ctrl+B"], "Black out: hide, pause and mute everything (again or Esc to return)"),
@@ -164,6 +167,8 @@ class Tile:
     note: object = None          # tk.Frame over the tile: "Loading…" (a link on its way) or why it failed
     failed: bool = False         # could not play: its player is gone and the note says why (see fail_in_place)
     gone_at: float | None = None  # a failed tile gives up its place then (None while a retry is on its way)
+    look_synced: str | None = None   # the look shader whose values this player was sent (update_look)
+    look_drops: int = 0              # ipc.dropped then: more since means some of it may be lost
 
 
 def fmt_time(s: float) -> str:
@@ -194,6 +199,7 @@ class Wall:
         self.anim_start: float | None = None
         self.need_layout = False
         self.closing = False
+        self.leaving: list[Tile] = []            # closed videos whose players are given a moment to quit
         self.pin: Tile | None = None      # clicked tile: hover cannot take focus away from it
         self.audio_lock: Tile | None = None   # K: this tile keeps the sound while focus moves elsewhere
         self.zoom = False                 # pinned tile takes most of the screen
@@ -222,7 +228,12 @@ class Wall:
         self.hint_shown = False
         self.topbar: tk.Toplevel | None = None
         self.settings: tk.Toplevel | None = None
-        self.sync = False             # G: every video follows the focused one
+        self.hookdial = looks.hookdial_dir()      # the shader script every player loads; None: no looks
+        self._look: dict | None = None            # read on first use: main sets config_path after this
+        self.look_panel: tk.Toplevel | None = None
+        self.look_ref: Tile | None = None         # the player publishing the shader's values to the panel
+        self.look_save_due = None                 # after() id of a pending state.json write
+        self.sync = False            # G: every video follows the focused one
         self.sync_checked = 0.0
         self.sync_offsets: dict | None = None   # Ctrl+G: each tile's position when sync began (kept apart)
         self.blanked: dict | None = None        # Ctrl+B: each tile's pause state before the blackout
@@ -394,6 +405,7 @@ class Wall:
             log.info("link uses yt-dlp %s, up to %dp", exe, height)
             args += ytdlp.mpv_args(path, exe, height)
             ytdlp.warm_in_background(path)        # Windows fetches any missing root certificate meanwhile
+        args += looks.player_args(self.look, self.hookdial)
         args += list(C.EXTRA_MPV_ARGS) + ["--", path]
         try:
             proc = subprocess.Popen(args, creationflags=subprocess.CREATE_NO_WINDOW, env=ytdlp.mpv_env(path))
@@ -421,19 +433,29 @@ class Wall:
         t.ipc, t.born, t.restarts, t.opened_at = None, now, t.restarts + [now], pos
         t.swap_seq, t.lost_at = 0, None                # the new connection counts its messages from 0
         t.panscan = t.dim = t.skip = t.osd = None      # resend to the new player
+        t.look_synced = None                           # and the look's values
+        if self.look_ref is t:
+            self.look_ref = None
         t.gain = 0.0                                   # starts muted; the crossfade brings sound back
         self.need_layout = True
         log.info("tile restarted (mpv exited with %s) at %.1fs pipe=%s: %s", code, pos, t.pipe, t.path)
         return True
 
+    QUIT_GRACE_S = 1.5           # a closed video's player gets this long to quit on its own before it is killed
+
     def remove(self, tile: Tile, why: str):
         log.info("tile removed (%s): %s", why, tile.path)
         self.tiles.remove(tile)
-        if tile.ipc:
-            tile.ipc.close()
-        if tile.proc.poll() is None:
-            tile.proc.kill()
-        tile.frame.destroy()
+        if tile.ipc and tile.ipc.alive and tile.proc.poll() is None:
+            # Asked, not killed: a player that quits runs its scripts' shutdown, so hookdial deletes the
+            # shader copies it wrote to %TEMP%. The tile is hidden now; the rest waits for the player.
+            tile.ipc.post("quit")
+            tile.frame.place_forget()
+            tile.placed = None
+            self.leaving.append(tile)
+            self.root.after(int(self.QUIT_GRACE_S * 1000), lambda: self.finish_removal(tile))
+        else:
+            self.finish_removal(tile)
         if self.focus is tile:
             self.focus = None
         if self.candidate is tile:
@@ -447,7 +469,22 @@ class Wall:
             del self.retry_tile[tile.path]
         if self.bar_tile is tile:
             self.bar_tile = None
+        if self.look_ref is tile:
+            self.look_ref = None                 # update_look picks another player to publish
         self.need_layout = True
+
+    def finish_removal(self, tile: Tile):
+        """The end of remove: close the connection, kill the player if it is still there, drop its window."""
+        if tile in self.leaving:
+            self.leaving.remove(tile)
+        if tile.ipc:
+            tile.ipc.close()
+        if tile.proc.poll() is None:
+            tile.proc.kill()
+        try:
+            tile.frame.destroy()
+        except tk.TclError:
+            pass                                 # the wall's window went first
 
     # ---- a tile's own note: loading, or why it could not play ------------------------------------------
     FAILED_SHOW_S = 5.0          # a failed tile keeps its place this long, saying why, before the wall closes up
@@ -1213,6 +1250,8 @@ class Wall:
             button("recent", "Recent ▾", lambda: self.recent_menu(rects["recent"]))
         button("controls", "Controls", lambda: (self.hide_topbar(), self.toggle_help()), shortcut="H")
         button("save", "Save wall\u2026", lambda: (self.hide_topbar(), self.save_wall_as()), shortcut="Ctrl+S")
+        if self.hookdial:
+            button("look", "Look", lambda: (self.hide_topbar(), self.toggle_look()), shortcut="V")
         button("settings", "Settings", lambda: (self.hide_topbar(), self.toggle_settings()), shortcut="S")
         button("close", "Close  ✕", self.quit, side="right", danger=True)
         bar.update_idletasks()
@@ -1626,11 +1665,126 @@ class Wall:
             self.crop_mode = C.CROP_MODE if C.CROP_MODE in CROP_MODES else self.crop_mode
             self.relayout(rearrange=True)
 
+    # ---- looks: one shader on every video (looks.py; the panel is look_panel.py) ---------------------------
+    @property
+    def look(self) -> dict:
+        """{"shader": path or "", "values": {path: {name: value}}}, from state.json beside the settings file in
+        use. Read on first use, because main sets config_path (--config) after the wall is made."""
+        if self._look is None:
+            self._look = looks.load(self.config_path)
+            if self._look["shader"]:
+                log.info("look: %s", self._look["shader"])
+        return self._look
+
+    def toggle_look(self):
+        if self.look_panel:
+            self.look_panel.close()      # calls look_closed
+            return
+        if not self.hookdial:
+            self.announce("Looks need hookdial, which this copy of Tessera Wall does not have", 4000, problem=True)
+            return
+        self.look_panel = look_window(self.root, self, topmost=True)
+        log.info("look panel shown")
+
+    def look_closed(self):
+        self.look_panel = None
+        if self.look_ref and self.look_ref.ipc:
+            self.look_ref.ipc.post("script-message-to", "hookdial", "publish", "off")
+        self.look_ref = None
+        self.root.focus_set()
+        log.info("look panel hidden")
+
+    def update_look(self):
+        """Every tick. A player whose hookdial has started is sent the look's values once (and again after a
+        new look or a crash restart), so every video matches. While the panel is open, one player publishes
+        the shader's values for it; when that player goes, another takes over."""
+        if not self.hookdial:
+            return
+        shader = self.look["shader"]
+        for t in self.tiles:
+            if t.ipc and t.ipc.alive and t.look_synced is not None and t.ipc.dropped != t.look_drops:
+                # Commands were thrown away while this player was frozen (MpvIpc.post): some of the look
+                # may be among them, so send it all again, the shader first.
+                log.info("look: resending to a player that missed commands: %s", t.path)
+                t.ipc.set_async("glsl-shaders", looks.shaders_value(shader))
+                t.look_synced = None
+            if t.ipc and t.ipc.alive and t.look_synced != shader \
+                    and t.ipc.value("user-data/hookdial/api_version") is not None:
+                for cmd in looks.replay_commands(self.look):
+                    t.ipc.post(*cmd)
+                t.look_synced, t.look_drops = shader, t.ipc.dropped
+        if self.look_panel and (self.look_ref is None or not (self.look_ref.ipc and self.look_ref.ipc.alive)):
+            ref = next((t for t in self.tiles if t.ipc and t.ipc.alive
+                        and t.ipc.value("user-data/hookdial/api_version") is not None), None)
+            if ref is not None:
+                ref.ipc.post("script-message-to", "hookdial", "publish", "on")
+                log.info("look: values published by %s", ref.path)
+            self.look_ref = ref
+
+    def look_published(self):
+        """For the panel: hookdial's list of shaders and values (None until it arrives), and the text of the
+        latest shader error (None if there was none)."""
+        ref = self.look_ref
+        if not (ref and ref.ipc):
+            return None, None
+        err = ref.ipc.value("user-data/hookdial/last_error")
+        return ref.ipc.value("user-data/hookdial/shaders"), err.get("text") if isinstance(err, dict) else None
+
+    def set_look(self, shader: str):
+        """Put `shader` (a path, or "" for none) on every video. Its values from last time come back with it."""
+        shader = looks.norm_path(shader)
+        if shader == self.look["shader"]:
+            return
+        self.look["shader"] = shader
+        looks.save(self.config_path, self.look)
+        for t in self.tiles:
+            if t.ipc and t.ipc.alive:
+                t.ipc.set_async("glsl-shaders", looks.shaders_value(shader))
+                # hookdial leaves its values for a shader that left the list on players it is not tracking
+                # (all but the one publishing), so players would differ; the new look's values follow.
+                t.ipc.set_async("glsl-shader-opts", "")
+        log.info("look: %s", shader or "none")
+        self.update_look()                       # the values follow in the same queue, after the shader
+
+    def set_look_value(self, name: str, value):
+        shader = self.look["shader"]
+        if not shader:
+            return
+        self.look["values"].setdefault(shader, {})[name] = value
+        cmd = looks.set_command(shader, name, value)
+        for t in self.tiles:
+            if t.ipc and t.ipc.alive and t.look_synced == shader:   # others get it with the rest (update_look)
+                t.ipc.post(*cmd)
+        self.save_look_later()
+
+    def reset_look(self):
+        shader = self.look["shader"]
+        if not shader:
+            return
+        self.look["values"].pop(shader, None)
+        for t in self.tiles:
+            if t.ipc and t.ipc.alive and t.look_synced == shader:
+                t.ipc.post(*looks.reset_command(shader))
+        looks.save(self.config_path, self.look)
+        log.info("look: values reset")
+
+    def save_look_later(self):
+        """A slider sends many values a second; state.json is written once it has rested."""
+        if self.look_save_due:
+            self.root.after_cancel(self.look_save_due)
+
+        def save():
+            self.look_save_due = None
+            looks.save(self.config_path, self.look)
+        self.look_save_due = self.root.after(500, save)
+
     def on_escape(self):
         if self.blanked is not None:
             self.toggle_blackout()
         elif self.settings:
             self.toggle_settings()
+        elif self.look_panel:
+            self.toggle_look()
         elif self.help:
             self.toggle_help()
         elif self.pin:
@@ -1802,6 +1956,8 @@ class Wall:
                     t.ipc = MpvIpc(t.pipe, timeout=0, handshake=False)
                     t.ipc.observe("idle-active", "dwidth", "dheight", "video-params", "percent-pos",
                                   "time-pos", "duration", "pause", "eof-reached", "media-title")
+                    if self.hookdial:
+                        t.ipc.observe(*looks.PROPS)
                     if t.mag:                # a restarted player starts at normal size
                         self.send_magnify(t)
                     t.osd = self.osd_level()
@@ -1897,6 +2053,7 @@ class Wall:
         self.update_topbar(pos, now)
         self.show_update_notice()
         self.keep_in_sync(now)
+        self.update_look()
         self.report_refused()
         fading =self.update_audio(min(0.05, now - self.last_tick))
         self.last_tick = now
@@ -2360,6 +2517,7 @@ class Wall:
             bind_all(seq, lambda e: from_bar(self.search_from_dialog))
         b("<F5>", lambda e: self.reload_config())
         b("<s>", lambda e: self.toggle_settings())
+        b("<v>", lambda e: self.toggle_look())
         b("<u>", lambda e: self.open_update())
         for seq in ("<h>", "<question>", "<F1>"):
             b(seq, lambda e: self.toggle_help())
@@ -2381,12 +2539,18 @@ class Wall:
             return
         self.closing = True
         log.info("quit")
+        if self.look_panel:
+            self.look_panel.close()              # sends the values a slider still holds back
+        if self.look_save_due:                   # and writes them now, not 500 ms later
+            self.root.after_cancel(self.look_save_due)
+            self.look_save_due = None
+            looks.save(self.config_path, self.look)
         self.save_session()
         for t in self.tiles:                 # ask all at once, then wait on one shared deadline: a few frozen
             if t.ipc:                        # players must not hold the full-screen window up for seconds each
                 t.ipc.post("quit")
         deadline = time.monotonic() + 1.5
-        for t in self.tiles:
+        for t in self.tiles + self.leaving:      # and players of closed videos still quitting
             try:
                 t.proc.wait(max(0.0, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
@@ -2394,6 +2558,6 @@ class Wall:
         self.root.destroy()
 
     def kill_all(self):
-        for t in self.tiles:
+        for t in self.tiles + self.leaving:
             if t.proc.poll() is None:
                 t.proc.kill()
