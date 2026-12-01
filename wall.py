@@ -199,6 +199,7 @@ class Wall:
         self.anim_start: float | None = None
         self.need_layout = False
         self.closing = False
+        self.leaving: list[Tile] = []            # closed videos whose players are given a moment to quit
         self.pin: Tile | None = None      # clicked tile: hover cannot take focus away from it
         self.audio_lock: Tile | None = None   # K: this tile keeps the sound while focus moves elsewhere
         self.zoom = False                 # pinned tile takes most of the screen
@@ -440,14 +441,21 @@ class Wall:
         log.info("tile restarted (mpv exited with %s) at %.1fs pipe=%s: %s", code, pos, t.pipe, t.path)
         return True
 
+    QUIT_GRACE_S = 1.5           # a closed video's player gets this long to quit on its own before it is killed
+
     def remove(self, tile: Tile, why: str):
         log.info("tile removed (%s): %s", why, tile.path)
         self.tiles.remove(tile)
-        if tile.ipc:
-            tile.ipc.close()
-        if tile.proc.poll() is None:
-            tile.proc.kill()
-        tile.frame.destroy()
+        if tile.ipc and tile.ipc.alive and tile.proc.poll() is None:
+            # Asked, not killed: a player that quits runs its scripts' shutdown, so hookdial deletes the
+            # shader copies it wrote to %TEMP%. The tile is hidden now; the rest waits for the player.
+            tile.ipc.post("quit")
+            tile.frame.place_forget()
+            tile.placed = None
+            self.leaving.append(tile)
+            self.root.after(int(self.QUIT_GRACE_S * 1000), lambda: self.finish_removal(tile))
+        else:
+            self.finish_removal(tile)
         if self.focus is tile:
             self.focus = None
         if self.candidate is tile:
@@ -464,6 +472,19 @@ class Wall:
         if self.look_ref is tile:
             self.look_ref = None                 # update_look picks another player to publish
         self.need_layout = True
+
+    def finish_removal(self, tile: Tile):
+        """The end of remove: close the connection, kill the player if it is still there, drop its window."""
+        if tile in self.leaving:
+            self.leaving.remove(tile)
+        if tile.ipc:
+            tile.ipc.close()
+        if tile.proc.poll() is None:
+            tile.proc.kill()
+        try:
+            tile.frame.destroy()
+        except tk.TclError:
+            pass                                 # the wall's window went first
 
     # ---- a tile's own note: loading, or why it could not play ------------------------------------------
     FAILED_SHOW_S = 5.0          # a failed tile keeps its place this long, saying why, before the wall closes up
@@ -1719,6 +1740,9 @@ class Wall:
         for t in self.tiles:
             if t.ipc and t.ipc.alive:
                 t.ipc.set_async("glsl-shaders", looks.shaders_value(shader))
+                # hookdial leaves its values for a shader that left the list on players it is not tracking
+                # (all but the one publishing), so players would differ; the new look's values follow.
+                t.ipc.set_async("glsl-shader-opts", "")
         log.info("look: %s", shader or "none")
         self.update_look()                       # the values follow in the same queue, after the shader
 
@@ -2526,7 +2550,7 @@ class Wall:
             if t.ipc:                        # players must not hold the full-screen window up for seconds each
                 t.ipc.post("quit")
         deadline = time.monotonic() + 1.5
-        for t in self.tiles:
+        for t in self.tiles + self.leaving:      # and players of closed videos still quitting
             try:
                 t.proc.wait(max(0.0, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
@@ -2534,6 +2558,6 @@ class Wall:
         self.root.destroy()
 
     def kill_all(self):
-        for t in self.tiles:
+        for t in self.tiles + self.leaving:
             if t.proc.poll() is None:
                 t.proc.kill()

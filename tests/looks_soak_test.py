@@ -91,7 +91,10 @@ vec4 hook() {
 FROM_MPV = ("crt-hyllian.glsl", "CAS.glsl", "adaptive-sharpen.glsl", "gizmo-crt.glsl")
 CLIPS = (("1080p30-a", 1920, 1080, 30), ("1080p30-b", 1920, 1080, 30), ("1080p30-c", 1920, 1080, 30),
          ("1080p60-a", 1920, 1080, 60), ("1080p60-b", 1920, 1080, 60), ("720p30-a", 1280, 720, 30),
-         ("720p30-b", 1280, 720, 30), ("360p30-a", 640, 360, 30), ("360p30-b", 640, 360, 30))
+         ("720p30-b", 1280, 720, 30), ("360p30-a", 640, 360, 30), ("360p30-b", 640, 360, 30),
+         # More files than tiles, so + always has one to add and "when finished: next" one to move on to.
+         ("1080p30-d", 1920, 1080, 30), ("1080p60-c", 1920, 1080, 60), ("720p30-c", 1280, 720, 30),
+         ("720p30-d", 1280, 720, 30), ("360p30-c", 640, 360, 30), ("360p30-d", 640, 360, 30))
 # Seconds between events: the overnight schedule, and --dry-run's, which runs every part in about 8 minutes.
 FULL = {"look": 180, "first_hour": 1800, "hour": 3600, "none": 300, "heavy": 180, "kill": 3000, "shot": 7200}
 DRY = {"look": 50, "first_hour": 200, "hour": 150, "none": 60, "heavy": 60, "kill": 150, "shot": 300}
@@ -255,9 +258,12 @@ def driver_resets(since_epoch):
         return -1
 
 
-def temp_copies():
+def temp_copies(since):
+    """hookdial shader copies in %TEMP% written since the run began (older ones are other runs' and hookdial
+    deletes them on its own once a day old, which would move the count for no reason of this run's)."""
     try:
-        return sum(1 for f in os.listdir(tempfile.gettempdir()) if COPY_RE.search(f))
+        with os.scandir(tempfile.gettempdir()) as it:
+            return sum(1 for e in it if COPY_RE.search(e.name) and e.stat().st_mtime >= since)
     except OSError:
         return -1
 
@@ -328,7 +334,7 @@ class Players:
         if len(set(names)) > 1:
             return "MISMATCH shaders " + "; ".join(f"{n}x{names.count(n)}" for n in set(names))
         if len(set(opts)) > 1:
-            return f"MISMATCH values on {names[0]}"
+            return f"MISMATCH values on {names[0] or 'no shader'}"
         return names[0][0] if names[0] else "none"
 
 
@@ -530,7 +536,7 @@ class Run:
                 "mpv_private_mb": round(sum(m[1] for m in mpvs.values()) / 2**20, 1),
                 "mpv_private_max_mb": round(max((m[1] for m in mpvs.values()), default=0) / 2**20, 1),
                 "mpv_handles": sum(m[2] for m in mpvs.values()), "gpu_3d": load, "gpu_mem_mb": gmem,
-                "temp_copies": temp_copies(), "dropped": dropped, "delayed": delayed, "players_agree": state,
+                "temp_copies": temp_copies(self.wall_clock_start), "dropped": dropped, "delayed": delayed, "players_agree": state,
                 "restarts": self.tail.counts["tile restarted"], "resends": self.tail.counts["resend"],
                 "log_kb": self.tail.pos // 1024}
 
@@ -572,6 +578,7 @@ class Run:
         self.wall = subprocess.Popen([sys.executable, APP, "--exit-after", str(int(minutes * 60 + 600)),
                                       "--config", conf, *files], env=dict(os.environ, TESSERAWALL_NO_DIALOGS="1"))
         self.start = time.monotonic()
+        self.wall_clock_start = time.time()
         self.epoch = time.time()
         actions = ["point", "N", "pagedown", "plusminus", "clean", "help", "menu"]
         step = cyc = 0
