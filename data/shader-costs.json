@@ -12,6 +12,7 @@
   }
  },
  "note": "GPU time per frame measured on one GPU. Other GPUs and drivers differ; use these to compare shaders with each other, not as a promise.",
+ "sha256_of": "the file's text with CRLF line endings as LF",
  "thresholds_us": {
   "light_below": 250,
   "heavy_from": 1000,
@@ -21,7 +22,7 @@
   {
    "name": "Anime4K_Deblur_DoG",
    "file": "Anime4K/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
-   "sha256": "d24499348ed515a9abd3efd6afd4849d3c952aac69e3bf4c03b6dc0559d5471f",
+   "sha256": "480367048caca7520b6f66d4db731c96103677d0e5bad69d72adf46f58a59532",
    "class": "light",
    "down": {
     "status": "ok",
@@ -43,7 +44,7 @@
   {
    "name": "Anime4K_Deblur_Original",
    "file": "Anime4K/glsl/Deblur/Anime4K_Deblur_Original.glsl",
-   "sha256": "8fd49d93f2079617fcf121b30877bd49094a4e1b0609c1c3038873b80752fb03",
+   "sha256": "37e96b3225546ea4f2a6ec81cd6fac8f8f1774c62ba62b51ec5f93937d8f9f3d",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -65,7 +66,7 @@
   {
    "name": "Anime4K_Denoise_Bilateral_Mean",
    "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl",
-   "sha256": "48ec0cb087afaf0d2b92b848f45841aa152476f31cd3cf116f1381a087fcc70f",
+   "sha256": "bdcbc73cecdbc2fda879824cad822c70cc89c9e93d747fa740c1301c3d270dee",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -87,7 +88,7 @@
   {
    "name": "Anime4K_Denoise_Bilateral_Median",
    "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Median.glsl",
-   "sha256": "836d8ea1635088435f56db7837f000481afe185ca5955adc6ea5641679a2d69e",
+   "sha256": "5f9667ae9c2dbbcc460da5a12c5adfae72e7c72c595fa1cec13aa09cb5bd6f52",
    "class": "light",
    "down": {
     "status": "ok",
@@ -109,7 +110,7 @@
   {
    "name": "Anime4K_Denoise_Bilateral_Mode",
    "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mode.glsl",
-   "sha256": "9067c543a5bd2220c28a05022085ef511402ccc114a76112eabe4e3f7d350285",
+   "sha256": "1f20a48ff19bf50181ee1ad608defbcb9e5ad3c0d8d6760fd8e1834c194efcb4",
    "class": "light",
    "down": {
     "status": "ok",
@@ -131,7 +132,7 @@
   {
    "name": "Anime4K_Darken_Fast",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_Fast.glsl",
-   "sha256": "e48e560a2dd7fc3267e0494bbedb540600378eabaf8da74da605b0bdf5899a93",
+   "sha256": "d3adffc7249d6fb9c8474f5ac473f97e1d27501e130fd6d91425af6256be4a20",
    "class": "light",
    "down": {
     "status": "ok",
@@ -153,7 +154,7 @@
   {
    "name": "Anime4K_Darken_HQ",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_HQ.glsl",
-   "sha256": "e50a89ce7c4c8e8c2487faa3a0a5950af0384c51a440482e5f2540c0fa39c7bd",
+   "sha256": "7506e41f3c2b031574897a74fc98a7fa478289747e6131b21d25fbc221460e13",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -175,7 +176,7 @@
   {
    "name": "Anime4K_Darken_VeryFast",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_VeryFast.glsl",
-   "sha256": "1d8ea6bdc53b733f5be293b3177069e7be16f4bdc8b182854d2b344cc8f19339",
+   "sha256": "a6046bd461026c02d01028c7678b3eee2a74426277dfafcc31b95fa89910c7ca",
    "class": "light",
    "down": {
     "status": "ok",
@@ -197,7 +198,7 @@
   {
    "name": "Anime4K_Thin_Fast",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_Fast.glsl",
-   "sha256": "d725d210e3fbcc9c85202ef8df7e3ae405969ccde53454035dd927cde19ccf9b",
+   "sha256": "6a77b7930b84b2fea7bdb4249f7fcdd1b8799803931c0c98f5994fd01f4390ff",
    "class": "light",
    "down": {
     "status": "ok",
@@ -219,7 +220,7 @@
   {
    "name": "Anime4K_Thin_HQ",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_HQ.glsl",
-   "sha256": "4decfd6626cf5830630fa7b08dfc96df0f199b600937df7de8c6cbda059e7ab6",
+   "sha256": "026e245fb49b1d7ab549043d75fcfe9c1b6a5e3170323861fa9abfdbad5abe61",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -241,7 +242,7 @@
   {
    "name": "Anime4K_Thin_VeryFast",
    "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_VeryFast.glsl",
-   "sha256": "5dbdefeb7254daee261391dde8a5e5bea0c94bc9fa017444be89dbe79da2bdb4",
+   "sha256": "c7b82480644a1b71b0f519186c58ecffc8cbb629fd87ab952f7e2665a58f810c",
    "class": "light",
    "down": {
     "status": "ok",
@@ -263,7 +264,7 @@
   {
    "name": "Anime4K_Clamp_Highlights",
    "file": "Anime4K/glsl/Restore/Anime4K_Clamp_Highlights.glsl",
-   "sha256": "8c5fb67c76bed3021f8a27b050c3b97a6ac1b284f9ce91c04189015c354c0217",
+   "sha256": "a2a9bf7fbc1d75d09660ca2e701e4d7fb0cf5457b94da47e1825032fa2b3671a",
    "class": "light",
    "down": {
     "status": "ok",
@@ -285,7 +286,7 @@
   {
    "name": "Anime4K_Restore_CNN_L",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_L.glsl",
-   "sha256": "bead2fca3a75eef0b8949d203ee3fcbcf8dfdb2bf3239580ec4c8eae80891f8b",
+   "sha256": "d6efe215e6ee8af1ec560478a91afc1df83fac4ba43b2c806ee61ca2267ed674",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -307,7 +308,7 @@
   {
    "name": "Anime4K_Restore_CNN_M",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
-   "sha256": "dd515c307d97d8e5c809f263dd94174cc5667b8c1299082cdff14e6ddfc8d4bc",
+   "sha256": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -329,7 +330,7 @@
   {
    "name": "Anime4K_Restore_CNN_S",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_S.glsl",
-   "sha256": "fca48f8322be4c7c5b14393a6eb6d733bbefffea0ca29694cb6c4b0335dad5ce",
+   "sha256": "97c24dc370ab300c108bfaa09db7f175aeff343674842c299cf3940a3d330427",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -351,7 +352,7 @@
   {
    "name": "Anime4K_Restore_CNN_Soft_L",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_L.glsl",
-   "sha256": "9551ef8042de7636bf0eb8ffd2867b7f9d9a36a23c17eb117750bec9d9ba5317",
+   "sha256": "8f2a5c73b526c6e4c67bce0366f7dcd7410bfa4a31e718240d86f53660788e63",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -373,7 +374,7 @@
   {
    "name": "Anime4K_Restore_CNN_Soft_M",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_M.glsl",
-   "sha256": "df1cdc360d6fbfd51b6d6deec99aefb747d0de72cc1c0ff271cd48758a6a0c5a",
+   "sha256": "a78a2c76898e08e09e442a9628c64208c26e8e15789649b8755223f009794c02",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -395,7 +396,7 @@
   {
    "name": "Anime4K_Restore_CNN_Soft_S",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_S.glsl",
-   "sha256": "17fe08df911bd7ae67235da8076701d51647a5fcacab8f1f1f042a1a85f0bb50",
+   "sha256": "9f6867f2ef42786729522d86fe24147cb4ea145418e3974df70496acf52dc392",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -417,7 +418,7 @@
   {
    "name": "Anime4K_Restore_CNN_Soft_UL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_UL.glsl",
-   "sha256": "0b928787b80ef86aaf86cd416a309baf98d0f5d61c9a58217d8381e74ce3e533",
+   "sha256": "41d71cad7b2f3af9086852fca70046f763272d2cb49dd83de9647d942866cac8",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -439,7 +440,7 @@
   {
    "name": "Anime4K_Restore_CNN_Soft_VL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_VL.glsl",
-   "sha256": "05a5063819673f68a9359450d560b05dee005067bde76f2daf10544a7c059f4e",
+   "sha256": "094334b0e20c1a201fe4941c7c68de72451e5aee9efb5524d7fb82b12dca64b9",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -461,7 +462,7 @@
   {
    "name": "Anime4K_Restore_CNN_UL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_UL.glsl",
-   "sha256": "bb7587a4f97706613986db9b6e0f369d712145f61704eef407dfaa91e6f24a44",
+   "sha256": "81ec48ff700108c8e1571ed82d4527006ee200c05e94f8b7f836c02179169b40",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -483,7 +484,7 @@
   {
    "name": "Anime4K_Restore_CNN_VL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_VL.glsl",
-   "sha256": "da18324507c31947943a4401ddcaea669a027705c5d8f4675aeca8a671c2eea7",
+   "sha256": "35036722733305cd4d4e57660b883bbe2569ba2914033c254327107d7b77e35e",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -505,7 +506,7 @@
   {
    "name": "Anime4K_Restore_GAN_UL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_GAN_UL.glsl",
-   "sha256": "620f4783d70c76fe7b618f4ed1fd5ce93535a1f88212c83b7c86ad0c216128a6",
+   "sha256": "d7a2146b9b1b5a7cfbe3ee0cf9437fbb0761eb999d4b0f284d3489e0a0ff1002",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -527,7 +528,7 @@
   {
    "name": "Anime4K_Restore_GAN_UUL",
    "file": "Anime4K/glsl/Restore/Anime4K_Restore_GAN_UUL.glsl",
-   "sha256": "ec20712dc42521ce64021205ac9ad323d5fe991462f926dc737500459e5d737c",
+   "sha256": "b0f36492734277f4c7cf180047ca827d0af89dafed231aa0ee3d6ca3593d4cc9",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -549,7 +550,7 @@
   {
    "name": "Anime4K_Upscale_Denoise_CNN_x2_L",
    "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_L.glsl",
-   "sha256": "6639874f2a5d81b8b64eaaf94b717c4dafd98ce24cf73534714f7442dad73b78",
+   "sha256": "6cc4604c9544fd4fd9e3a75fd797511bf5fe1e626e9e1dbcee03302823a63207",
    "class": "light",
    "down": {
     "status": "ok",
@@ -571,7 +572,7 @@
   {
    "name": "Anime4K_Upscale_Denoise_CNN_x2_M",
    "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_M.glsl",
-   "sha256": "ca51390eabca94ed3e1d9b40dc15b34045cc966f232ba9490ae0b4c1834d94f6",
+   "sha256": "8c72b042e2301fe66a45c3089720459148e2504cd72af16f9c0d5017ff14181e",
    "class": "light",
    "down": {
     "status": "ok",
@@ -593,7 +594,7 @@
   {
    "name": "Anime4K_Upscale_Denoise_CNN_x2_S",
    "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_S.glsl",
-   "sha256": "c0ee64fe63588c706ca8ac5a426836a269dc4d8f9d78ec8fde68463406b19c11",
+   "sha256": "1a45ad3aa20d8368399f2fd46791deed957c2fd0a4afd131cc92516827abab93",
    "class": "light",
    "down": {
     "status": "ok",
@@ -615,7 +616,7 @@
   {
    "name": "Anime4K_Upscale_Denoise_CNN_x2_UL",
    "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_UL.glsl",
-   "sha256": "b509f8ec8932427c95b370ff0a8135b25308522a5ef127ce563714914a32f531",
+   "sha256": "38bd11e7e92ff1a615a274be912d6f2cfe67f5b43771f0383a91c6ab3d0f8cb6",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -637,7 +638,7 @@
   {
    "name": "Anime4K_Upscale_Denoise_CNN_x2_VL",
    "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl",
-   "sha256": "a0d50717724cd5c0ad5130d2a8fec6a837ba250190039f71b933f61d953cad04",
+   "sha256": "359c48fe5a317fbc6b706ce368401eef496e84ed98abac7a43efebca2b65d79b",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -659,7 +660,7 @@
   {
    "name": "Anime4K_3DGraphics_AA_Upscale_x2_US",
    "file": "Anime4K/glsl/Upscale/Anime4K_3DGraphics_AA_Upscale_x2_US.glsl",
-   "sha256": "c9a56a9744706bbe4a55380832a226152fe67e70923d4dacf5be427ba6acd544",
+   "sha256": "e2de24efdb7dc75e1f48d3fd62c50d24a434b129857237c8d3bd24eba1665d75",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -681,7 +682,7 @@
   {
    "name": "Anime4K_3DGraphics_Upscale_x2_US",
    "file": "Anime4K/glsl/Upscale/Anime4K_3DGraphics_Upscale_x2_US.glsl",
-   "sha256": "7a2d63079532a16a89b11e5e16ed65c490c5e75dc020a2e4e85cc769cac8d322",
+   "sha256": "ccfd16fa65908fbafe27114cf65ddc043bc746d4086716c2a85e97a283d9fe5e",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -703,7 +704,7 @@
   {
    "name": "Anime4K_AutoDownscalePre_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_AutoDownscalePre_x2.glsl",
-   "sha256": "9141668ced0b26512253e6396e805820716f35b57c92950d9da489f8b96a7ba4",
+   "sha256": "8c58291740146bd766a4d73f132775a797fe80f7d07919b5d767e27a5dc85656",
    "class": "light",
    "down": {
     "status": "ok",
@@ -725,7 +726,7 @@
   {
    "name": "Anime4K_AutoDownscalePre_x4",
    "file": "Anime4K/glsl/Upscale/Anime4K_AutoDownscalePre_x4.glsl",
-   "sha256": "dadb7b713cfa1d810c55b5deff616072f3390e546fed1e6a54f80ea555f7b95d",
+   "sha256": "5af62d8cd844916dc1126613e13bad3beab195787f93a71200b47c6ec78f2e41",
    "class": "light",
    "down": {
     "status": "ok",
@@ -747,7 +748,7 @@
   {
    "name": "Anime4K_Upscale_CNN_x2_L",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_L.glsl",
-   "sha256": "120f62fd293bb949c746d0c9986b6b6a8eecebfd49b0db8e139103b5f459234a",
+   "sha256": "db1fedf7be82f6fd9034e6bf39b64daf2b7576988bb584ec38f24f5236b1cd97",
    "class": "light",
    "down": {
     "status": "ok",
@@ -769,7 +770,7 @@
   {
    "name": "Anime4K_Upscale_CNN_x2_M",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
-   "sha256": "249dc3be467f556ed3361deea79f42bac1ae57456c22588c2cc3c2ee8808909c",
+   "sha256": "716e02098a68f0d648761f2b96b4dd139e1cb09b174bb369fca3aa34328fff7e",
    "class": "light",
    "down": {
     "status": "ok",
@@ -791,7 +792,7 @@
   {
    "name": "Anime4K_Upscale_CNN_x2_S",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_S.glsl",
-   "sha256": "90b65a4f36950852a34e5f12beb179fafed59fa8d911887e0f5f184337998edf",
+   "sha256": "4c53ec2e287908f7ee7bcb266b0170421626d663576468b7d7dafc62962649a4",
    "class": "light",
    "down": {
     "status": "ok",
@@ -813,7 +814,7 @@
   {
    "name": "Anime4K_Upscale_CNN_x2_UL",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_UL.glsl",
-   "sha256": "f6ff0c7ba1c6e586a51ba1f8b0aa5cfe5cbee3de7d34aea22a3106809c45ec01",
+   "sha256": "fa7cf0ecc1cca84d8291bbff5a42b60f5816d57b4e97d42bc377235ac8db02e8",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -835,7 +836,7 @@
   {
    "name": "Anime4K_Upscale_CNN_x2_VL",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_VL.glsl",
-   "sha256": "ff9028a58aac9ad470ecbe379c1accf72443b348fa59eac7af1f091e333c733e",
+   "sha256": "5638fe31c37c151a3443fea3451a3ef91af073f4dbb9615f6c0d1e29db11493d",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -857,7 +858,7 @@
   {
    "name": "Anime4K_Upscale_DTD_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_DTD_x2.glsl",
-   "sha256": "3affea16ff7700d42c25f27fba4e85015ed4d985c7f773f968837e6ad4748d4c",
+   "sha256": "b6597cace43fc9a6be57a8eebc540fe20caa8389fae0aad1157a9c15fc410ef3",
    "class": "light",
    "down": {
     "status": "ok",
@@ -879,7 +880,7 @@
   {
    "name": "Anime4K_Upscale_Deblur_DoG_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Deblur_DoG_x2.glsl",
-   "sha256": "5646f119f497f4c2c91267794f8b807823dc5833c233694e3c0a13916264066f",
+   "sha256": "2408b7d334803bae2e463f75d4e293146715609ed576dddfd22e2a76189eb161",
    "class": "light",
    "down": {
     "status": "ok",
@@ -901,7 +902,7 @@
   {
    "name": "Anime4K_Upscale_Deblur_Original_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Deblur_Original_x2.glsl",
-   "sha256": "8eeea23f935d525ab3dced29c9a44e47c702d0c56c9258d3cda701285213b15b",
+   "sha256": "4a88f9a4437aa5cca1e2055a45db533b58cf9c955763fb64cf38033f0f63904f",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -923,7 +924,7 @@
   {
    "name": "Anime4K_Upscale_DoG_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_DoG_x2.glsl",
-   "sha256": "13e204278f400c850e7a9f4df8bc9956e979ae01bf7a3d55d86c3f9debecb39d",
+   "sha256": "33dbf76d855575b7a99885885c2c7c692444cf776f22048b4a611dab178e66e3",
    "class": "light",
    "down": {
     "status": "ok",
@@ -945,7 +946,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x2_M",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x2_M.glsl",
-   "sha256": "27243da5e47f86a4c37ffc4b40a0da9c8f5eeec4b6d8c0dfc43067bb4c6813de",
+   "sha256": "8a1d33fddc8939c1e0eb4d6ad6a7baf653dd420d6b713e385b7c73be90d9affe",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -967,7 +968,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x2_S",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x2_S.glsl",
-   "sha256": "e72efda76dd1c67d14e55d895be3380f00472d112f2208f886ea825c69b0cccd",
+   "sha256": "ec252b694675ce8e3b3959bd53530a9e94e360ce8a7de95be9a848ac0826649f",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -989,7 +990,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x3_L",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x3_L.glsl",
-   "sha256": "d9bce02d6f1f44a9cfacc8cbcd246f4e2e9bb32a2d5d7e63bcfdb8e73a4d332b",
+   "sha256": "fecde271daf90df63d03f9999da57080b268d085cce1b60c0fbfe4589688da21",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1011,7 +1012,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x3_VL",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x3_VL.glsl",
-   "sha256": "6c9b600ce4569fd1cae5214460d515a8d947a5fa71b902eb99a9fb925f4b016b",
+   "sha256": "66d201713e43c74fdfb75cde9732d1b42f3eb30ecdda68f2a6a5caf647c1f76a",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1033,7 +1034,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x4_UL",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x4_UL.glsl",
-   "sha256": "7213b61006923f25179a1badbfea339b9f2ef03a9e4ffa29792c1db9b8f4b79e",
+   "sha256": "b1ed2bb1065f84e2cb986d7c5022dc0a926814f37891e6a88b69c9e79c120ae0",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1055,7 +1056,7 @@
   {
    "name": "Anime4K_Upscale_GAN_x4_UUL",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x4_UUL.glsl",
-   "sha256": "079fe30470cc2ffb2c4d0d663533c589e23a283d7d02b313d44d769155ad6726",
+   "sha256": "f4740658e3b8a15f3eb2e34d73a7b05d130bb2af11f3e71685636e4809e917ee",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1077,7 +1078,7 @@
   {
    "name": "Anime4K_Upscale_Original_x2",
    "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Original_x2.glsl",
-   "sha256": "5f126010bc7c67924dcc2f590b794f9afb7cf4d1fd3ecfb38eeb17542bb236e4",
+   "sha256": "ffb1a4a28c5ce80a3e932e9454917ea48a4ba31dadcf274714048693ce387919",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -1099,7 +1100,7 @@
   {
    "name": "Upscale_Shader",
    "file": "Anime4K/tensorflow/Upscale_Shader.glsl",
-   "sha256": "6953a81270e2c5797f4c3d356be3ab9c1eb34a2b7c4a161e4cc2701256afd56f",
+   "sha256": "aa0369e6d677df6efe563bd2b9e188c2bcb05198359b2036bd36f0ca80a231f9",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1121,7 +1122,7 @@
   {
    "name": "ArtCNN_C4F16",
    "file": "ArtCNN/GLSL/ArtCNN_C4F16.glsl",
-   "sha256": "33d06265dcc83f0e521aa7343571022b3d76c9c4b05f98b61f75a5efd67bd921",
+   "sha256": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -1139,7 +1140,7 @@
   {
    "name": "ArtCNN_C4F16_DN",
    "file": "ArtCNN/GLSL/ArtCNN_C4F16_DN.glsl",
-   "sha256": "7f6c52dc8da0b01b219824b6e11f7d61ac70674b7f2fd9ebfbce1eee260dc1b2",
+   "sha256": "047f33cd43ca3751b00c7c81206e076ac921c1fbc06d49f23010a0b428271acf",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -1157,7 +1158,7 @@
   {
    "name": "ArtCNN_C4F16_DS",
    "file": "ArtCNN/GLSL/ArtCNN_C4F16_DS.glsl",
-   "sha256": "b708e618b48e1b8f99b3ddc83a9cd2be264bac2e5249d7f68c54b47c09540869",
+   "sha256": "57df650fddec3969e17799f5522c9b03dd2d33b1aeace237fef216bf3858125a",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -1175,7 +1176,7 @@
   {
    "name": "ArtCNN_C4F32",
    "file": "ArtCNN/GLSL/ArtCNN_C4F32.glsl",
-   "sha256": "45352b79e53b06378a47d82201f65609ae66f698000d3f1710d42ea5bef90288",
+   "sha256": "f773bce6cf5fe7e5e5d599a695edd40df5cd7a20c3d08c4d164d07591d5bead3",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -1193,7 +1194,7 @@
   {
    "name": "ArtCNN_C4F32_DN",
    "file": "ArtCNN/GLSL/ArtCNN_C4F32_DN.glsl",
-   "sha256": "9eb5fe4d4448bfeaa3752c733b6a17f815dce612809a55df5ee64aa670871d83",
+   "sha256": "6b51a6f7d75826c9492c3f78b5e60acffa24a71928e2d47c4a329423922a143c",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -1211,7 +1212,7 @@
   {
    "name": "ArtCNN_C4F32_DS",
    "file": "ArtCNN/GLSL/ArtCNN_C4F32_DS.glsl",
-   "sha256": "e7e7adbec118c8f5547dbadac25b0ab96e7944c57f7022324985ca415dc84bd0",
+   "sha256": "a04c9cba6fbb8e6db9239d61848390208aedf8e348ef116e12174c803d22077e",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -1229,7 +1230,7 @@
   {
    "name": "ArtCNN_R4F32_YCbCr",
    "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr.glsl",
-   "sha256": "c4771903b54fe2b69c3aeaeb668c9067d22b6594f720f06033f89198b6674c96",
+   "sha256": "4cf31491ca5fa4831dc88aa085ae2de5e1edf3cd1bf592c327764bed54895ab2",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1251,7 +1252,7 @@
   {
    "name": "ArtCNN_R4F32_YCbCr_DN",
    "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr_DN.glsl",
-   "sha256": "775fe00b0bad0a894b15b0c25b4aa3ec8653a5417f8a3e5cde63dae601ca26a6",
+   "sha256": "52e38f7d222ce392bdd5ea839f588cd4e84b28776110defd9e28b4603d4a0a0c",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1273,7 +1274,7 @@
   {
    "name": "ArtCNN_R4F32_YCbCr_DS",
    "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr_DS.glsl",
-   "sha256": "f94fef946fd0989b1591514de7f229f84e87b70e05ddfbe529cacad8d220e951",
+   "sha256": "cee674d86950d84a96bd4832efb6c5ae8dac686f538d2855aea7cfc7301f90c1",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -1661,7 +1662,7 @@
   {
    "name": "bDim-35",
    "file": "bShaders/A-pack/mpv/bDim-35.hook",
-   "sha256": "e42728c9011c8f8b8f292a1628cf614b5f1f576291adc2562f6148301afb39ae",
+   "sha256": "4e0961ebecee59720c8bfa91f67144f81191e7797172b59e0fef90d87ee677cb",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1683,7 +1684,7 @@
   {
    "name": "bLift",
    "file": "bShaders/A-pack/mpv/bLift.hook",
-   "sha256": "e8a2281b199d44309ddd64c670f8dd6217bd1dae5a1f256e8436626288caab3f",
+   "sha256": "39851a43f40a290714996dd1753314c99db0c94cbb0e32901c451e10322219ba",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1705,7 +1706,7 @@
   {
    "name": "deContrast",
    "file": "bShaders/A-pack/mpv/deContrast.glsl",
-   "sha256": "3bb7ce5e02e9c4a9c8c99ae2ee5841dd2325c0935cc6fcb3b5fe0116764f3b2d",
+   "sha256": "adba5aa7433261f4f7597055feef0affed37848ce71a4441b9b474454691dd83",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1727,7 +1728,7 @@
   {
    "name": "sCurve.hk",
    "file": "bShaders/A-pack/mpv/sCurve.hk.glsl",
-   "sha256": "861531af124afbdf4d1e8a6529e255fa06f1b6c632b018c081331907602c178e",
+   "sha256": "06ffc9bf348409db292976b4da45a98ea7167f1d2a2b95ccbe200761256369f4",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1749,7 +1750,7 @@
   {
    "name": "vibrance-15",
    "file": "bShaders/A-pack/mpv/vibrance-15.hook",
-   "sha256": "429e282c7301d06df357072e69ff5cc8b745e78042239db1525a7d906667cea6",
+   "sha256": "5094bd735356909c9f7ab80627d19fdb2bc77909bf6f6cf9f5b4053a33eff03f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1771,7 +1772,7 @@
   {
    "name": "CrossHatch.hook",
    "file": "bShaders/Effects/CrossHatch.hook.glsl",
-   "sha256": "3ed7ef681a92105482f18c3a09952c3ed3cd38d36db4a3555e600625d55b6707",
+   "sha256": "b9eac046d042bbc499c7844d008a85123d098b13d82af59f582fff5803af9d7c",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1793,7 +1794,7 @@
   {
    "name": "dots.hook",
    "file": "bShaders/Effects/dots.hook.glsl",
-   "sha256": "3cba73b363755bf9231b1a52fc81fc24c151739c05a3d81ab647a48a0f86d563",
+   "sha256": "8a5a79ef795e7cf0dc9fcd56505c5e9f7f606b84d6814899d0978f7337e90a09",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1815,7 +1816,7 @@
   {
    "name": "grain",
    "file": "bShaders/FilmGrain_Noise/mpv/grain.glsl",
-   "sha256": "38ad9cfa8f02f8aaec9632125b1c987fe881869547a7c22b492ab45af53f6da9",
+   "sha256": "15c67c275c5aa2aaffbb197c8dd8a1fb46ef5d19ead9a546de498adbd80c1302",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1837,7 +1838,7 @@
   {
    "name": "grain_luma",
    "file": "bShaders/FilmGrain_Noise/mpv/grain_luma.glsl",
-   "sha256": "e0a56c3fe1d014590519056fe51af180d1e6f47038c1e5fdf6db9efe242cdc3a",
+   "sha256": "73184567daa18e6a2152c4ed7f4c58e523b422503a5a1610a0cdb567556762d5",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1859,7 +1860,7 @@
   {
    "name": "blurGauss.hook",
    "file": "bShaders/blur/blurGauss.hook.glsl",
-   "sha256": "219cbb0dd6b5b8e8c8a6aa50b838c905ecc2878982e6d1d20cef02d30502f99d",
+   "sha256": "9d5b4a904e173a26d8ceb5512168892c488677b7db421f7b0c6a09a094db5181",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1881,7 +1882,7 @@
   {
    "name": "blurGaussR.hook",
    "file": "bShaders/blur/blurGaussR.hook.glsl",
-   "sha256": "d35371dc39cdddbd032fa3a5153efd733d51e3c2f21e7630344c71aefc9cd00c",
+   "sha256": "c961d297ff557435d755c1482ee792488a03638ba0e0f950c3c04e58e5004885",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1903,7 +1904,7 @@
   {
    "name": "gSmooth.hook",
    "file": "bShaders/blur/gSmooth.hook.glsl",
-   "sha256": "9be8b4e2fa37d3bf40b9c2fd127c5bc2ceebb1cc59f6550efbad091647b95fad",
+   "sha256": "c4f7b4a87d304c91088ef78da8feb18d57992c24d625b47c41e389e59c3c6b68",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1925,7 +1926,7 @@
   {
    "name": "Sobel_Edge.hook",
    "file": "bShaders/edge/Sobel_Edge.hook.glsl",
-   "sha256": "09f821a97e6ee60357134a5f959efdb22ea39a91aecf883f01c3c87f1d0b899a",
+   "sha256": "880bee6da4247011d15daa8678213811ffc638b22b92cc3a7019598d03e97633",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1947,7 +1948,7 @@
   {
    "name": "Ex_texture.hook",
    "file": "bShaders/mpv/Ex_texture.hook.glsl",
-   "sha256": "192c4d7c969a6608f93093edb1fe8b3f5ce9ca1753cbe75d085c32a5b1d2c5af",
+   "sha256": "3038f57453e1cbc160e3b17937e6d2be11d7a220528d5e83a33c869f9ab141fe",
    "class": null,
    "down": {
     "status": "failed",
@@ -1963,7 +1964,7 @@
   {
    "name": "NoChroma",
    "file": "bShaders/mpv/NoChroma.hook",
-   "sha256": "80486bcba16ddfab21d974af6d3a71ce997d336c0c280403d9e2a8afb5f0564f",
+   "sha256": "64262c4fbf69e27b309d5e048eba611ee597e3bd97044dfc9a931532b18b542a",
    "class": "light",
    "down": {
     "status": "ok",
@@ -1985,7 +1986,7 @@
   {
    "name": "bSat.hook",
    "file": "bShaders/mpv/bSat.hook.glsl",
-   "sha256": "e3ae484a204190b0be7b6125b8020a8dc17ccdf409ed1b16dd5eb829b57f7a68",
+   "sha256": "960d3c4c507b6d355a4ae72eaabdf80969e67cc89044d900943daa87778aa76e",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2007,7 +2008,7 @@
   {
    "name": "bShadows_next",
    "file": "bShaders/mpv/bShadows_next.hook",
-   "sha256": "ae560e162fec899a9fac6d437cd9fb1eb078488359a12f6ea0c07f850060278c",
+   "sha256": "73f95b5a940bca1873769c7e1e513a39a4f69808cd061dcb784b2e6da8f84d6d",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2029,7 +2030,7 @@
   {
    "name": "bSide.hook",
    "file": "bShaders/mpv/bSide.hook.glsl",
-   "sha256": "73935290eb4505080f57404ebbb812dbfcb009ce4b83c6919e70970eca6e495f",
+   "sha256": "931d2dc781757d3200dda323f5bdc67b879f159d1b9a0f72f815160ca475f438",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2051,7 +2052,7 @@
   {
    "name": "bw.hook",
    "file": "bShaders/mpv/bw.hook.glsl",
-   "sha256": "89bc9615419679449882ced53dc3117bdf05294ea8581a0bc699d05f96d22782",
+   "sha256": "93b4dc4d2e8ad878fb373a31139ee610f3f108fcb3403b06f3389bfd42f8f2d0",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2073,7 +2074,7 @@
   {
    "name": "cs_wkgroups.hook",
    "file": "bShaders/mpv/cs_wkgroups.hook.glsl",
-   "sha256": "b218222513bc411cfa8c0adf2a540aba42a0d87cf79ad939dd5a4df22c05aa11",
+   "sha256": "b4bc7e5ae15afb89bab895c8b9ce83fe4d400a6be60bcbf4ada4c5be584db4e8",
    "class": null,
    "down": {
     "status": "failed",
@@ -2089,7 +2090,7 @@
   {
    "name": "bw-4.hook",
    "file": "bShaders/mpv/lut/bw-4.hook.glsl",
-   "sha256": "4c0afb94a27099fb467808cdb0a152e16a694e3fba4f1798f2d28c12bf065c5c",
+   "sha256": "6203a47240cc5682c98db93708b5e5ba68800ec7efa8898fd8ca22fabd972eb6",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2111,7 +2112,7 @@
   {
    "name": "clut_id4",
    "file": "bShaders/mpv/lut/clut_id4.hook",
-   "sha256": "ad3eb6cbda419ef8402f5947fee69aea8b72c92b790586578f5d72d25abe8ba9",
+   "sha256": "1b80d8e32b02825075454920c277e045ecbd8119bd728e3c8d50bc8e351d3791",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2133,7 +2134,7 @@
   {
    "name": "kodachrome-9.hook",
    "file": "bShaders/mpv/lut/kodachrome-9.hook.glsl",
-   "sha256": "757a82c0984e4fb864d796551f9a473f7934675680357e38752c431cad755c0b",
+   "sha256": "c8910ec9ea1eb23e55e5a1936a5e861aa0b65327207a46cbdf0d075d4527a1a9",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2155,7 +2156,7 @@
   {
    "name": "sepia_paint-4.hook",
    "file": "bShaders/mpv/lut/sepia_paint-4.hook.glsl",
-   "sha256": "5a988830e85e636a9cb61b3e87f636669e7bcbaa9c099ed70418cd519677182c",
+   "sha256": "3b4623d59f28fd9bc24b99052ca29577cdf1b7c53457baa04df1566efb65ef52",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2177,7 +2178,7 @@
   {
    "name": "Test_HW_Linear_Sampling",
    "file": "bShaders/test_linearSampling/Test_HW_Linear_Sampling.hook",
-   "sha256": "d27fd926f813c4bd23f97feb77809b82128d1e5c660178b269b1783ff6e68bb3",
+   "sha256": "b346a6de4d10b832aad66ab50a134a79e39d8e832e63b49ac35206d713d19d1f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2199,7 +2200,7 @@
   {
    "name": "SSimSuperRes",
    "file": "gist-2364ffa6e81540f29cb7ab4c9bc05b6b/SSimSuperRes.glsl",
-   "sha256": "f44eb3cf7d7335658a64c087bbbba6c6f870dad2f017b44ce000d1be89ae6480",
+   "sha256": "a8b27115840c60045250411b375e0188000217258ad776eeb51724c97815460f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2221,7 +2222,7 @@
   {
    "name": "SSimDownscaler",
    "file": "gist-36508af3ffc84410fe39761d6969be10/SSimDownscaler.glsl",
-   "sha256": "883a0acfa0f478d93b401b07999c2c9e5bf0cef285787b42e727a4a8b594559c",
+   "sha256": "f46f4710a162d17058b9d82ed8610588b0c04d7be07cef6bf2a8c4077828f804",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2243,7 +2244,7 @@
   {
    "name": "FSR",
    "file": "gist-82219c545228d70c5604f865ce0b0ce5/FSR.glsl",
-   "sha256": "da0ef900341515d35993d90f5f5f01e3df45f9148615e725a783488198ede675",
+   "sha256": "56d8597fc6b7bf6d13f8c3b2bdf1cdc43b06175d51746aab44cf1dca16929b9e",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2261,7 +2262,7 @@
   {
    "name": "adaptive-sharpen",
    "file": "gist-8a77e4eb8276753b54bb94c1c50c317e/adaptive-sharpen.glsl",
-   "sha256": "126e0027f738c3e1032bcc7e7ae3b31744cb45b022dd48061acacd2dd891d397",
+   "sha256": "827fb3d662ac9a91b4075e9117fe6e1dbc1c06d85959ba719cdb954dfb7fb8e4",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2283,7 +2284,7 @@
   {
    "name": "KrigBilateral",
    "file": "gist-a015fc885d5c22e6891820ad89555637/KrigBilateral.glsl",
-   "sha256": "362e3c5dfebc40f1cc0b741a7f156660c9a9e87dacd9b449d816cca6a8e03632",
+   "sha256": "8a4798abb77b83646fce0d71985ddfd14c9806e3be486e8fc7f5a5a8bd940cb0",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -2305,7 +2306,7 @@
   {
    "name": "CAS-scaled",
    "file": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS-scaled.glsl",
-   "sha256": "d3aeef03c2016359a85438a79de3d371537048e7304843f59d40856f53291b6b",
+   "sha256": "877eb3df4830fb8eada52706792e9abca9e658d5647d27a29aa589fac8f3a42b",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2323,7 +2324,7 @@
   {
    "name": "CAS",
    "file": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS.glsl",
-   "sha256": "eb7329c99138217ae2dc51401f9215ade28465f0324516307a7454642fc57bc6",
+   "sha256": "e57728f44280244f0f4ff8e83d75f565da0dd3172de08aa611206bb72cfc9119",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2345,7 +2346,7 @@
   {
    "name": "nnedi3-nns128-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns128-win8x4.hook",
-   "sha256": "e8be269ac41c0344e169b4e36309a7cc949be12f11c38fb7f74c4c58c3b4ed94",
+   "sha256": "f43be07ef4250f1ee246950130cd0152b9dd6e24e5007e3b70e1367290c897b0",
    "class": "heavy",
    "down": {
     "status": "ambiguous",
@@ -2367,7 +2368,7 @@
   {
    "name": "nnedi3-nns128-win8x6",
    "file": "mpv-prescalers/compute/nnedi3-nns128-win8x6.hook",
-   "sha256": "61bb55c4bde5c480592cb1ead6a7f5c7958024197f4540830926b2fd25454834",
+   "sha256": "a3c4f2aaf4062e1d61be5c19cb9c9e680c093442b8204a0fbf24e88cb3db7fbe",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -2385,7 +2386,7 @@
   {
    "name": "nnedi3-nns16-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns16-win8x4.hook",
-   "sha256": "6e79a13826abdccb40ecd6e34548e56fc38f4974cb8aafb09d65309a9b961ca9",
+   "sha256": "78ad1e8e4586be8f74136e84e95b7dd5bff0b439f5643e2584db01324c60abd5",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2403,7 +2404,7 @@
   {
    "name": "nnedi3-nns16-win8x6",
    "file": "mpv-prescalers/compute/nnedi3-nns16-win8x6.hook",
-   "sha256": "e6b2ba9b3d60b418fd8f4c67201091a2baa1d5c333387576efe727afa63f26ff",
+   "sha256": "a468d2eb6b74f3811e8a46ec060864840cc1a85b44282c9b20786ae16037629d",
    "class": "light",
    "down": {
     "status": "ambiguous",
@@ -2425,7 +2426,7 @@
   {
    "name": "nnedi3-nns256-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns256-win8x4.hook",
-   "sha256": "8577e3dc99d76e34579dd3f0b4a68c32a1ee56be1756c8453b950e88d1d2fdaf",
+   "sha256": "f21e1181da87ff256ba6b5e538096751a85e4a87dd9789a1e56b383f8032d17b",
    "class": "heavy",
    "down": {
     "status": "ambiguous",
@@ -2447,7 +2448,7 @@
   {
    "name": "nnedi3-nns256-win8x6",
    "file": "mpv-prescalers/compute/nnedi3-nns256-win8x6.hook",
-   "sha256": "cfebc1cc1f26cff9917753b376ac2766267bd95656684660323fc60964fb8c2e",
+   "sha256": "1d6741e810549563716c694219cd55662017eae960ed0dec9bd5eb04c9fa0ec5",
    "class": "heavy",
    "down": {
     "status": "ambiguous",
@@ -2469,7 +2470,7 @@
   {
    "name": "nnedi3-nns32-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns32-win8x4.hook",
-   "sha256": "3293bc7be87efc705ba6863a3decefa568ede88c49c9bec1bedbc43eb03370aa",
+   "sha256": "f84cd21c3b7d2f2fa17f0a5e5175c8763412ac6204c0b44a4b61c6f935b50b5a",
    "class": "light",
    "down": {
     "status": "ambiguous",
@@ -2491,7 +2492,7 @@
   {
    "name": "nnedi3-nns32-win8x6",
    "file": "mpv-prescalers/compute/nnedi3-nns32-win8x6.hook",
-   "sha256": "2c6e33747ff795f5b350769856a46ab0a2b9c0f8f89553b34ed0dd36563b0d2a",
+   "sha256": "6ac27a9a8009140532f602681c7a6b718471cada494823fa09a7cd33abd93f86",
    "class": "medium",
    "down": {
     "status": "ambiguous",
@@ -2513,7 +2514,7 @@
   {
    "name": "nnedi3-nns64-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns64-win8x4.hook",
-   "sha256": "c4171e33b75709ae4c13f5013e89c213ee8a7e34604eea55cfce67c7a08946e1",
+   "sha256": "463b9ca50424aa9eae8e30e740b7348bc43d2a00adae3124ac369a772dda8713",
    "class": "medium",
    "down": {
     "status": "ambiguous",
@@ -2535,7 +2536,7 @@
   {
    "name": "nnedi3-nns64-win8x6",
    "file": "mpv-prescalers/compute/nnedi3-nns64-win8x6.hook",
-   "sha256": "3dcc9161285d90528849068088e2b39445004a5944cdaa4420db2898fbf10275",
+   "sha256": "daa782437bbd314ade01905015d40a9576c0646759877a36506ffe46b70e302d",
    "class": "medium",
    "down": {
     "status": "ambiguous",
@@ -2557,7 +2558,7 @@
   {
    "name": "ravu-3x-r2-rgb",
    "file": "mpv-prescalers/compute/ravu-3x-r2-rgb.hook",
-   "sha256": "541e5e8e35ebca3a93cccbcf40bfef235ce136a711a458a5dd6d6fead5e6686f",
+   "sha256": "7d58f9f2997e0e194e51a5538aed0217e2d505d6259ae48ea3202f3b28f5953c",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2575,7 +2576,7 @@
   {
    "name": "ravu-3x-r2-yuv",
    "file": "mpv-prescalers/compute/ravu-3x-r2-yuv.hook",
-   "sha256": "2d6b25d1ebb983cc717640ff08141e5551678f0bea63193a1331ac6d5a5c7397",
+   "sha256": "d0246614a7ee25c81d0e9595087e8ac877c91888eb06f863f3fea985b484af26",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2597,7 +2598,7 @@
   {
    "name": "ravu-3x-r2",
    "file": "mpv-prescalers/compute/ravu-3x-r2.hook",
-   "sha256": "69232362b69f33b4ae64c79d8230d5f52b10b8a3565f10e5750e1d8755e36d28",
+   "sha256": "98b8a082f744d66450f00b4bae10909daa91229044e5163f12e5d043d05af335",
    "class": "none",
    "down": {
     "status": "notrun",
@@ -2611,7 +2612,7 @@
   {
    "name": "ravu-3x-r3-rgb",
    "file": "mpv-prescalers/compute/ravu-3x-r3-rgb.hook",
-   "sha256": "1872cde6185ba0f9921ec1ece22f1c6af3cee4b371aa6becaaa33cd53b02625e",
+   "sha256": "89c7940b779a4cd067f8716ddd0b33b8475a34a060a411bf199bc20998af307d",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2629,7 +2630,7 @@
   {
    "name": "ravu-3x-r3-yuv",
    "file": "mpv-prescalers/compute/ravu-3x-r3-yuv.hook",
-   "sha256": "33a4ad34cdfef1b91da75ab62926887fa1755f69415e74a29213ba7b3877b3f5",
+   "sha256": "b3575a149f2f8a4af0e50f3ee30669675366c51d11a702b2d6014d449c66722a",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2651,7 +2652,7 @@
   {
    "name": "ravu-3x-r3",
    "file": "mpv-prescalers/compute/ravu-3x-r3.hook",
-   "sha256": "b16cb90e1b14463e31cf027f6fc5999017aa4e518e679064422ca22aed62c7d8",
+   "sha256": "8e6a4cd8d826584b00a74f0f2be256d7ad6ceb33712fb84779d4d7e525d1d913",
    "class": "none",
    "down": {
     "status": "notrun",
@@ -2665,7 +2666,7 @@
   {
    "name": "ravu-3x-r4-rgb",
    "file": "mpv-prescalers/compute/ravu-3x-r4-rgb.hook",
-   "sha256": "7a1747f3b5f36992ab45fc943d578d5534d14b87cbadf48def187e3ef4a70754",
+   "sha256": "394b0051071260ca5e512c36627f0eb4296fe3e428bbe607703e9ec8c18ceff4",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2683,7 +2684,7 @@
   {
    "name": "ravu-3x-r4-yuv",
    "file": "mpv-prescalers/compute/ravu-3x-r4-yuv.hook",
-   "sha256": "5951366ebf134d335082c56688bc29114e21e8a5c34e6a7b780f32ea4346592d",
+   "sha256": "910543cde3f737b7b8ad7ae388a600834d49f4b8efe61930fadbcf799afe8423",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2705,7 +2706,7 @@
   {
    "name": "ravu-3x-r4",
    "file": "mpv-prescalers/compute/ravu-3x-r4.hook",
-   "sha256": "43726fe6b88d45bd37f07f993de6dbcf9f99e4aa2b3c10c372cce9b24dd3753d",
+   "sha256": "91f611ec155e798cf8d5ac7afe186459e4cc6a6a68bf096ccf1a17349fc0f1c2",
    "class": "none",
    "down": {
     "status": "notrun",
@@ -2719,7 +2720,7 @@
   {
    "name": "ravu-lite-ar-r2",
    "file": "mpv-prescalers/compute/ravu-lite-ar-r2.hook",
-   "sha256": "6656b8e91dc25143eec9ec234dbcfc479e5e7da7e4caf06e5d8983f21ca8df8b",
+   "sha256": "11fbccf2c59298aae5900a2919ec525b8e04f288b538f0907670adfb81025650",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2737,7 +2738,7 @@
   {
    "name": "ravu-lite-ar-r3",
    "file": "mpv-prescalers/compute/ravu-lite-ar-r3.hook",
-   "sha256": "3192ea61662a96b98ef3bd1fd0b420db322944ff9a0b9bedbd341dd8a359035d",
+   "sha256": "faed94c4ff3834033a7ed3ad60b623f6fd5d1241a5c133a8d02f3c614316e09d",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2755,7 +2756,7 @@
   {
    "name": "ravu-lite-ar-r4",
    "file": "mpv-prescalers/compute/ravu-lite-ar-r4.hook",
-   "sha256": "8f5deaa035ebc3c8a4e1c5ed725785a30858c00ac42474ac1a760714164f8f09",
+   "sha256": "832040bff49fef90a86d552e81e4ce872e7807dcfc888a094898272e8a5f32c6",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2773,7 +2774,7 @@
   {
    "name": "ravu-lite-r2",
    "file": "mpv-prescalers/compute/ravu-lite-r2.hook",
-   "sha256": "c62b9fba5b111793852f9e025204c86341d95a1f1eb1d3ecd22262afcfc67fbb",
+   "sha256": "7cc7048901c0b5244edf355dbabe176dac3004d74d9ab92651f28e0061ce74fe",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2791,7 +2792,7 @@
   {
    "name": "ravu-lite-r3",
    "file": "mpv-prescalers/compute/ravu-lite-r3.hook",
-   "sha256": "9714ccef71375bc5bc316644eeb8dcaed3fdfc9b65581316ae19146cd5169fbc",
+   "sha256": "42e238019e71646d60fc0ecf999573888e7a452dfc3d4241a0e04fc303ea8b1d",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2809,7 +2810,7 @@
   {
    "name": "ravu-lite-r4",
    "file": "mpv-prescalers/compute/ravu-lite-r4.hook",
-   "sha256": "b22bda67c826c9aa14eb019ea9c5632ee9a94e71c5f0929f9cf48066d088643b",
+   "sha256": "e12506824a410a9d90436c5535ba3a543e27406577dbc26fa0c4aa352aaf8ce5",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2827,7 +2828,7 @@
   {
    "name": "ravu-r2-rgb",
    "file": "mpv-prescalers/compute/ravu-r2-rgb.hook",
-   "sha256": "a59b4373f41be920d85b660cab9a1ceba3ca29d18fb1afef26c354254ae7b0e1",
+   "sha256": "4e049b0fe9f7add56ec476c059195f74f8e4827e246ecc82e0bdef79df6c8004",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2849,7 +2850,7 @@
   {
    "name": "ravu-r2-yuv",
    "file": "mpv-prescalers/compute/ravu-r2-yuv.hook",
-   "sha256": "784ae9f6e6773f604cff1db436de83c123ae4b319f1fb60f93eb62026bb438a9",
+   "sha256": "e2031f9331ebd3770a7de95f612e7b9622c26331c2aef3295675f62dd50f8eb3",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2871,7 +2872,7 @@
   {
    "name": "ravu-r2",
    "file": "mpv-prescalers/compute/ravu-r2.hook",
-   "sha256": "0399b3ff06e90dd95afad5fd82b9f891d515a8cd261934b6e57942e9fdf224d4",
+   "sha256": "1d3707e4c4e1908c5dcc47aa24c0a609d41a8da5ed981216e4e06d10a7245922",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2889,7 +2890,7 @@
   {
    "name": "ravu-r3-rgb",
    "file": "mpv-prescalers/compute/ravu-r3-rgb.hook",
-   "sha256": "11c4a981fb844bc34c133b55d279809699e77300ec0ad1c53fa75069beccd350",
+   "sha256": "c6cedbe099257971a69c93d4cc11ff7acd529ad19727e4159af348a4475d1c98",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2911,7 +2912,7 @@
   {
    "name": "ravu-r3-yuv",
    "file": "mpv-prescalers/compute/ravu-r3-yuv.hook",
-   "sha256": "c6090bf5ff40b299e16898b6728d9a73da640e612d814a7c9cada1a2bb7da357",
+   "sha256": "d214db72e7e43d13fce29cb3d15dcfbc9490726999f1bc3d238dce1bac29fd52",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2933,7 +2934,7 @@
   {
    "name": "ravu-r3",
    "file": "mpv-prescalers/compute/ravu-r3.hook",
-   "sha256": "18c04ad217a52a8bc27e12a42299158568959111b589fb7750a0521193cfcf1b",
+   "sha256": "49db92a51d91d12dd574ad448bb65669d8cfe684901998bb6d4c7fd8556109e7",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -2951,7 +2952,7 @@
   {
    "name": "ravu-r4-rgb",
    "file": "mpv-prescalers/compute/ravu-r4-rgb.hook",
-   "sha256": "9815672ac1e874d13ccb3e49b750aa31558042d11b089b44931e3209286771cd",
+   "sha256": "a36170586bf8e0d0df561e8011bda55fbf0abcd9be404163d67fa32f25e34da5",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2973,7 +2974,7 @@
   {
    "name": "ravu-r4-yuv",
    "file": "mpv-prescalers/compute/ravu-r4-yuv.hook",
-   "sha256": "1ed48d1b618ecc0fba64a4322ca870bc788078f0ab5b0ec3eac1ea01b57c8fd9",
+   "sha256": "55e972e953d40cf40c974afb81f1b9dde96998a8501a119d632182d45a9671ec",
    "class": "light",
    "down": {
     "status": "ok",
@@ -2995,7 +2996,7 @@
   {
    "name": "ravu-r4",
    "file": "mpv-prescalers/compute/ravu-r4.hook",
-   "sha256": "f934889273ad6d1d5c721e46980c1261a3a2efdcec6179b81f13eb2d82e64f98",
+   "sha256": "9b6543ccb7461bf7c91ba91cca7b14f754d6b1041d1c2e75d39fb0220d355119",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3013,7 +3014,7 @@
   {
    "name": "ravu-zoom-ar-r2-rgb",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r2-rgb.hook",
-   "sha256": "8f1d023281e64176535c485f37042688f25125aff91d9c558c2aac09629469ab",
+   "sha256": "1cdb5ebafe3c57b38358279990ad2cd7907167987b5d75818b46612d5a6ac0e0",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3035,7 +3036,7 @@
   {
    "name": "ravu-zoom-ar-r2-yuv",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r2-yuv.hook",
-   "sha256": "85eb7ebf1c29d91854676d1d67fc10efd3578c3e6c9a5e219fd0d3cbf05dcc7e",
+   "sha256": "f2a5ed3e823b1516b3466b595e43298b4167ac8a3611ac010a2b1fd2651cf143",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3057,7 +3058,7 @@
   {
    "name": "ravu-zoom-ar-r2",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r2.hook",
-   "sha256": "de58d5ee1148c541b786221a3bc36f5bdf2c2d399029ecac6f4df6fbd08d40ea",
+   "sha256": "2a577b00274f90df2dc2258daf59fbd62d27c733680bec1ddaf567baaf651dbb",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3075,7 +3076,7 @@
   {
    "name": "ravu-zoom-ar-r3-rgb",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r3-rgb.hook",
-   "sha256": "bd1f4bddd2055445afedbd4e2290cfe6facbd4471f8ebe9356cc139af074aad7",
+   "sha256": "feb13e6796805bfca1fd2e78faedf435d2929756e16f66eb1b6617270078a2be",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3097,7 +3098,7 @@
   {
    "name": "ravu-zoom-ar-r3-yuv",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r3-yuv.hook",
-   "sha256": "07010746ebf993add5c1b79c123d20601f37e6c66c1eb2dc41f8a4e14bdb54d2",
+   "sha256": "780516ce1b2f2e03e20005ef4ee0d87172a75853f12bcb9cf93a625595c9104d",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3119,7 +3120,7 @@
   {
    "name": "ravu-zoom-ar-r3",
    "file": "mpv-prescalers/compute/ravu-zoom-ar-r3.hook",
-   "sha256": "d55fe4337689cf48640bbcb0b08d992d5519eb90a4ea6dbd338a4e1d3bdb51e5",
+   "sha256": "7195348a92101cc85dc8374482d9b991fe916892ddc75e353b3e5de842067201",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3137,7 +3138,7 @@
   {
    "name": "ravu-zoom-r2-rgb",
    "file": "mpv-prescalers/compute/ravu-zoom-r2-rgb.hook",
-   "sha256": "206125488a7554239761de4bc3af46c9357b9ac6709f0a5dce7587fa2b54152b",
+   "sha256": "6f694b4ca1b385f7db6d1105ec96c3b823f462332429e6d26f552bc1326c2031",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3159,7 +3160,7 @@
   {
    "name": "ravu-zoom-r2-yuv",
    "file": "mpv-prescalers/compute/ravu-zoom-r2-yuv.hook",
-   "sha256": "c3f5aa4e75964fb0f1bad6eaf0c5ccf4b02dc996e65ccc841c2cd7d57f9bb8f4",
+   "sha256": "48107459b6ad086ea11f91120bdc2bf9d99cc146c94abdc81260ee6b8906597f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3181,7 +3182,7 @@
   {
    "name": "ravu-zoom-r2",
    "file": "mpv-prescalers/compute/ravu-zoom-r2.hook",
-   "sha256": "6a47b5f79f4063c2be134a443e0b22e0fe674b39baf34370951928c561fac531",
+   "sha256": "4405e66fd066c5b621a53af8e7068f71c424246f55ae7ee838694ed9a1e519fa",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3199,7 +3200,7 @@
   {
    "name": "ravu-zoom-r3-rgb",
    "file": "mpv-prescalers/compute/ravu-zoom-r3-rgb.hook",
-   "sha256": "a836d2b7aecfef0ecb98131fb6218d9a7766cb522570fa4d53b3307bf533ad32",
+   "sha256": "a3c76ea0d8e75415449878e54b187dc41e2ea7834b77681555ea42edc995f29d",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3221,7 +3222,7 @@
   {
    "name": "ravu-zoom-r3-yuv",
    "file": "mpv-prescalers/compute/ravu-zoom-r3-yuv.hook",
-   "sha256": "bec3bf6c8349c9e4390605f4122ee2ec9469d86123d0dcdf6fc468fa40cf1e2a",
+   "sha256": "e72e486bcedc97bcff7e9c4fc72969b52289ee2a7f7dab7e9ea0331753ce4209",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3243,7 +3244,7 @@
   {
    "name": "ravu-zoom-r3",
    "file": "mpv-prescalers/compute/ravu-zoom-r3.hook",
-   "sha256": "3cd68d32a660b044177b9a82bb361ebc10a46b62b30ec713052aaf0a6a9a4433",
+   "sha256": "99a6998206efac026c573c86ce92f115388c19051cff1b19f7375998bda53037",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3261,7 +3262,7 @@
   {
    "name": "nnedi3-nns128-win8x4",
    "file": "mpv-prescalers/gather/nnedi3-nns128-win8x4.hook",
-   "sha256": "363ecbfe6073d9efd8772132f0eec26e553a9a42d4ec479f84978210d3b52c03",
+   "sha256": "7f30e9ffbe0529ab3191566c018caf7e42d125f595be0412efe9f45e9a3d285e",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3279,7 +3280,7 @@
   {
    "name": "nnedi3-nns128-win8x6",
    "file": "mpv-prescalers/gather/nnedi3-nns128-win8x6.hook",
-   "sha256": "7c195453d53475122aed5a75e779afb2b659ea16e3ffc5ac5bc39e31d2c77658",
+   "sha256": "c86d29da4013754ed5b064cebee0e05a5304c1cd764af35b38f7fd7adf2107f7",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3297,7 +3298,7 @@
   {
    "name": "nnedi3-nns16-win8x4",
    "file": "mpv-prescalers/gather/nnedi3-nns16-win8x4.hook",
-   "sha256": "f1c3486a53f8687f6910b873b2948b96969a3624bad743284a18e6ba16aa352d",
+   "sha256": "311da142b5c8f6fed6f5c10b3fa8331701f62ad46b32bd3032dcdd78e8bb8f0d",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3315,7 +3316,7 @@
   {
    "name": "nnedi3-nns16-win8x6",
    "file": "mpv-prescalers/gather/nnedi3-nns16-win8x6.hook",
-   "sha256": "bcb70a49f0de792b78bdcff0b5aad5c085330897bc7a69f88980f9ef8d6f0cc5",
+   "sha256": "43523accbd49f47bf1bec4c60ec7b46f2fa158a3e839be18901daa0b09338d1a",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3333,7 +3334,7 @@
   {
    "name": "nnedi3-nns256-win8x4",
    "file": "mpv-prescalers/gather/nnedi3-nns256-win8x4.hook",
-   "sha256": "0293923ccf3e6df03aa580626df30080a718c0ee8c83ad17e91a48addfb716b5",
+   "sha256": "2be3b3b1548e37dc1d8540e36e4d62be53d3b0f551410e508e140f05c74b349f",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3351,7 +3352,7 @@
   {
    "name": "nnedi3-nns256-win8x6",
    "file": "mpv-prescalers/gather/nnedi3-nns256-win8x6.hook",
-   "sha256": "ca6232dccc4fc63ab825af9032d4c0c9d4b5a1ce5cb02d5f722af27f7c1adac8",
+   "sha256": "3a89ad78d45a5e265d982b22553beeb03b783844031846cb6eea3567d0ddbd60",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3369,7 +3370,7 @@
   {
    "name": "nnedi3-nns32-win8x4",
    "file": "mpv-prescalers/gather/nnedi3-nns32-win8x4.hook",
-   "sha256": "1091fe7b5f2c27402c149215fd91031908f435813ad2421fb92bfe3c27f677b7",
+   "sha256": "2646da3cf79ff289f5dc60edd7dfd88f0b5eccb4f7ff11a5dfb7531f49336e50",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3387,7 +3388,7 @@
   {
    "name": "nnedi3-nns32-win8x6",
    "file": "mpv-prescalers/gather/nnedi3-nns32-win8x6.hook",
-   "sha256": "068a652deb5f26f0873876dfd12fc87c8b5c352537a788fd49ec786855f6c1c9",
+   "sha256": "68c8d144feb0261e857487a960b38a9812786b7ec8b32bab6c03b67a2f59c252",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3405,7 +3406,7 @@
   {
    "name": "nnedi3-nns64-win8x4",
    "file": "mpv-prescalers/gather/nnedi3-nns64-win8x4.hook",
-   "sha256": "1df4d55eb8205d0588aae78f240801af296fd6e9c7bdbc9355709879be72cb34",
+   "sha256": "713ba88762ce87210c4594e67fc41d0d1a944dc24ab6a8a44c4c5a5d2d40df4a",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3423,7 +3424,7 @@
   {
    "name": "nnedi3-nns64-win8x6",
    "file": "mpv-prescalers/gather/nnedi3-nns64-win8x6.hook",
-   "sha256": "b78bd5b7e3a4ce7d86f44e85f352c3395f60a201329afc27f8bb5ab96d300902",
+   "sha256": "2c5fb64598645e73348fc6a5cdbf18ef0aacde2cc1bb3b9cca3f62c7966324f4",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3441,7 +3442,7 @@
   {
    "name": "ravu-lite-ar-r2",
    "file": "mpv-prescalers/gather/ravu-lite-ar-r2.hook",
-   "sha256": "9c9f20abc1fdece36ae7d5bcc50cec4006495a86b4a1edd3455a66f9bbba3590",
+   "sha256": "cc7c73a0556fc5939b5788e24f9abdee60fe153861f5fabcabaabc6de3be3a26",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3459,7 +3460,7 @@
   {
    "name": "ravu-lite-ar-r3",
    "file": "mpv-prescalers/gather/ravu-lite-ar-r3.hook",
-   "sha256": "d966a9a4c80159622ba72abc318b3da7d5cf82d36bd35f96611323debc301f0b",
+   "sha256": "59c7a71f24f1dc666f5a3865f180616fac564cc20f2223b0fb74db98bab0136d",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3477,7 +3478,7 @@
   {
    "name": "ravu-lite-ar-r4",
    "file": "mpv-prescalers/gather/ravu-lite-ar-r4.hook",
-   "sha256": "c079709e54092b5aa7b30a8a440a356b2eb1277d1ae8d1232cd4e9f4439cca16",
+   "sha256": "193fd848c68b2ff8dc41f5c6111e080a0b2b89414b8c77006f56a6d7ec981c4d",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3495,7 +3496,7 @@
   {
    "name": "ravu-lite-r2",
    "file": "mpv-prescalers/gather/ravu-lite-r2.hook",
-   "sha256": "6f0af83e8039a3a5a8356c7e679434ce3e918d01ef10da9fb9fc77290e01bcca",
+   "sha256": "bb37fc46b755d8c77b8844c66203944fde19af779c615e2d56f2afe2bb6e1a0f",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3513,7 +3514,7 @@
   {
    "name": "ravu-lite-r3",
    "file": "mpv-prescalers/gather/ravu-lite-r3.hook",
-   "sha256": "347d26ff8550f5d685b9bd963b8de1312947dd7895c6e1ca0193351cd6af014a",
+   "sha256": "fc6b03f4e416e2a2e54f6198c66edece9c954130e9875e052415628df2945411",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3531,7 +3532,7 @@
   {
    "name": "ravu-lite-r4",
    "file": "mpv-prescalers/gather/ravu-lite-r4.hook",
-   "sha256": "2c00f66bc1d2978fa9ffc38e19f518bb86a61b30388c50a411bb993e86ec38ef",
+   "sha256": "9b4a9885c765f1e9bfafa6a318e4a509048882630ac22ee4c3369390a9a54a95",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3549,7 +3550,7 @@
   {
    "name": "ravu-r2",
    "file": "mpv-prescalers/gather/ravu-r2.hook",
-   "sha256": "b61511046fc7c33e0bb7d3a3d3fedcf5b0c03661960e6de030cc658553d05e7a",
+   "sha256": "16ff7af840a625f218393358fc5dc09d66f31eb36c04193665dd04d999910967",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3567,7 +3568,7 @@
   {
    "name": "ravu-r3",
    "file": "mpv-prescalers/gather/ravu-r3.hook",
-   "sha256": "f6420406c1b9c5095a0080935f5588e9986353e5afc2737821068b688a89013a",
+   "sha256": "851f04d62e25fb7b1bf32d682bcf73327cd2c17a7588092cba3032c6fc7629e1",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3585,7 +3586,7 @@
   {
    "name": "ravu-r4",
    "file": "mpv-prescalers/gather/ravu-r4.hook",
-   "sha256": "fe3bc19893822573b1f157c1330d97456b8d5061e57205667f496225f7348504",
+   "sha256": "437e0dd59f33997f3f0c4a40c82adbd3d8a2d71602732e3ed3d7ecc89a602a80",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3603,7 +3604,7 @@
   {
    "name": "ravu-zoom-ar-r2",
    "file": "mpv-prescalers/gather/ravu-zoom-ar-r2.hook",
-   "sha256": "9916759decb1962cc3c9595df4fbc16a1960747d24f4bf72c17bb1d6a13daeae",
+   "sha256": "265bc80ed08937c995b4406c36b8d80dd0fa3364ad2d2c3d9d519a8e09a4b5ed",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3621,7 +3622,7 @@
   {
    "name": "ravu-zoom-ar-r3",
    "file": "mpv-prescalers/gather/ravu-zoom-ar-r3.hook",
-   "sha256": "726e322cb1a554b66744371957b8f484e358a7c163eff2c8fa5e14811567fbc8",
+   "sha256": "02efb7750b6ec36d596f87aa4faadd79761eb188aa017ffa6886c9e3ad3ff66b",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3639,7 +3640,7 @@
   {
    "name": "ravu-zoom-r2",
    "file": "mpv-prescalers/gather/ravu-zoom-r2.hook",
-   "sha256": "ad8942e5a4a771697a61bcafa3164fec252e17eea93e77d98368b1db5200616b",
+   "sha256": "69541115b9f1f6799609859300876c48c85b8299252cda8fa9d545af3bed3551",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3657,7 +3658,7 @@
   {
    "name": "ravu-zoom-r3",
    "file": "mpv-prescalers/gather/ravu-zoom-r3.hook",
-   "sha256": "1eaa9b2960b7af2d569c053c1e66d780cb3520a9a93954eef89121c28d59c1cb",
+   "sha256": "cb38f9ad6ced32fe5aa63c635450744110273e950f890bc87b064196f9967293",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3675,7 +3676,7 @@
   {
    "name": "nnedi3-nns128-win8x4",
    "file": "mpv-prescalers/nnedi3-nns128-win8x4.hook",
-   "sha256": "77c8032fb845422bef21e31a55c764385bfae1eff71991d7af4f3b8652abe16d",
+   "sha256": "aecaf97f3546208beef703be6d659c78160bf88d02d55991548c3f236889f24e",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3693,7 +3694,7 @@
   {
    "name": "nnedi3-nns128-win8x6",
    "file": "mpv-prescalers/nnedi3-nns128-win8x6.hook",
-   "sha256": "136d67f554c31b4b622723996c6e360db9d1c16e990d82f46bb5afaf1fb5f34c",
+   "sha256": "8997ce2e9a6be381e6865233a81c97ef4fdb741818f8258283ee78ffa371eec6",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3711,7 +3712,7 @@
   {
    "name": "nnedi3-nns16-win8x4",
    "file": "mpv-prescalers/nnedi3-nns16-win8x4.hook",
-   "sha256": "94bf2e854c2074714af19bd05406edf64007b23481410b6f6457cd98413e0d2d",
+   "sha256": "f50a3f6acc4957bedca9fb1f7d58823e9f4ff149245e29d8013f3223e0830ebd",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3729,7 +3730,7 @@
   {
    "name": "nnedi3-nns16-win8x6",
    "file": "mpv-prescalers/nnedi3-nns16-win8x6.hook",
-   "sha256": "4f559b905c2ffa5ca5ea90da09a2545caf20693d91a56937b09a47c2b9ea3d95",
+   "sha256": "cf0b9febc11d172b4db97a5159c4dc7d4316f4bca64e028516e951e07f5b9ae8",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3747,7 +3748,7 @@
   {
    "name": "nnedi3-nns256-win8x4",
    "file": "mpv-prescalers/nnedi3-nns256-win8x4.hook",
-   "sha256": "6ae78cee26bd8aff46b9222dcccbf3dca9979e2c22bbae5738955c922920e235",
+   "sha256": "3e06e3bed88f3f2f6fd99135387a3c146365c841858c6416a6a0a90fa4f84326",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3765,7 +3766,7 @@
   {
    "name": "nnedi3-nns256-win8x6",
    "file": "mpv-prescalers/nnedi3-nns256-win8x6.hook",
-   "sha256": "7d4f33a06a43d46aa1bea109fd431352e15fe9f1aa134bd816ed10a268d23efb",
+   "sha256": "08bf2f82a83d33191134bd25cebc288b2b966daf13e239889c7f426e41823344",
    "class": "heavy",
    "down": {
     "status": "notrun",
@@ -3783,7 +3784,7 @@
   {
    "name": "nnedi3-nns32-win8x4",
    "file": "mpv-prescalers/nnedi3-nns32-win8x4.hook",
-   "sha256": "1886d45d3eb7a7ce8ba58e1a1ec88051fbddcc9ee2cb735678bd58db94389c6f",
+   "sha256": "a0d5e3a82394715c3961598ea90f62518959ec3f836e7ba62558a3196ef1bb0b",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3801,7 +3802,7 @@
   {
    "name": "nnedi3-nns32-win8x6",
    "file": "mpv-prescalers/nnedi3-nns32-win8x6.hook",
-   "sha256": "22c8cd2d6fd01d74939153d7f1d5b9280080c57502dff6a7c4200c8cd220e763",
+   "sha256": "889217f49cb388e6c1314df2fd1a5d8c1d64c8f00f2402742b632b9dcf05646b",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3819,7 +3820,7 @@
   {
    "name": "nnedi3-nns64-win8x4",
    "file": "mpv-prescalers/nnedi3-nns64-win8x4.hook",
-   "sha256": "99d156cb81ee17fc04a33c81e32a44c7caea7094a8752d1f18daa40baf306b88",
+   "sha256": "ad6b260942aef9489a389ae19ba8067930e8d26c63a82fb6e23901f570da9329",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3837,7 +3838,7 @@
   {
    "name": "nnedi3-nns64-win8x6",
    "file": "mpv-prescalers/nnedi3-nns64-win8x6.hook",
-   "sha256": "e543f37a31880fb55b1d388b176d7501d17cc60f871c72b8717701da5a060f5a",
+   "sha256": "d015128cca7efaf408748bae282f024bb21a902542704a9eab4773a7dcc1b364",
    "class": "medium",
    "down": {
     "status": "notrun",
@@ -3855,7 +3856,7 @@
   {
    "name": "ravu-lite-ar-r2",
    "file": "mpv-prescalers/ravu-lite-ar-r2.hook",
-   "sha256": "e331a56aec0a304be65e7c5909c58f9b28149c2bb556db13005efe0fbe4b4151",
+   "sha256": "cbbabe0a5544c3bd832c7a0ec949a364242643cc834c2840dd25f732a2f13634",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3873,7 +3874,7 @@
   {
    "name": "ravu-lite-ar-r3",
    "file": "mpv-prescalers/ravu-lite-ar-r3.hook",
-   "sha256": "d0e03b2187d4325f7f013f9f5c6bb9ac9a3aea2e2d77e12c508de74677faf003",
+   "sha256": "6225c2362567f818cf6e67e66cd7125a32ec0ea727285643b1e5a377387c5b5f",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3891,7 +3892,7 @@
   {
    "name": "ravu-lite-ar-r4",
    "file": "mpv-prescalers/ravu-lite-ar-r4.hook",
-   "sha256": "62c175a24cc1015478d3eb7baf5fc8f74f593a68eb4f05b482cd91d45bf5fc18",
+   "sha256": "2e7c9beb79be10c57c85eede7a4b6ba1f031a97a26170d88450fc4330a5e8408",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3909,7 +3910,7 @@
   {
    "name": "ravu-lite-r2",
    "file": "mpv-prescalers/ravu-lite-r2.hook",
-   "sha256": "74a7c0d6f13d6a5a0ef3e8ccc65562fa92eddf069ce20387fef511a837e27ecf",
+   "sha256": "1e76048329c64eed47103f6f5e9f7c943e0f28f1779d65fc815b267f6ac5d760",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3927,7 +3928,7 @@
   {
    "name": "ravu-lite-r3",
    "file": "mpv-prescalers/ravu-lite-r3.hook",
-   "sha256": "38cfe8e3c6e5d1c0d021234c42d1bbb4ee120be35d511dfc787d876ff9a1bba3",
+   "sha256": "59e77e138444f23db718988b015b9f496b1517f79efeb75806066d7e7ba8e928",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3945,7 +3946,7 @@
   {
    "name": "ravu-lite-r4",
    "file": "mpv-prescalers/ravu-lite-r4.hook",
-   "sha256": "9104a7e449d31c6c23a6a8d756aa9946ba39e1f9858d8be88dbd8057ffc2093b",
+   "sha256": "46905b8a09a41867b351431ae1cb828e371ae1b64c4abe247e3f4acdc22c9704",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -3963,7 +3964,7 @@
   {
    "name": "ravu-r2-rgb",
    "file": "mpv-prescalers/ravu-r2-rgb.hook",
-   "sha256": "adb248adbfc996d73894dbfc5890349c10985d832a6ca7b86acd30df9c60fa11",
+   "sha256": "a8c7827ccd88605f70c127bc9df540fba792aecd21739bb4c7089f0cf0b5bd10",
    "class": "light",
    "down": {
     "status": "ok",
@@ -3985,7 +3986,7 @@
   {
    "name": "ravu-r2-yuv",
    "file": "mpv-prescalers/ravu-r2-yuv.hook",
-   "sha256": "dd311acb386776a0a1bf6f7a0180419d3643fd7a8cdc3be10f9faf4e567bbee0",
+   "sha256": "14590b8f38e90c3dfe9f8946723e6d1989f5fa1469fd4de33cbc7c2c59afb71b",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4007,7 +4008,7 @@
   {
    "name": "ravu-r2",
    "file": "mpv-prescalers/ravu-r2.hook",
-   "sha256": "35f68288a051d891ad93a75165ef44c939dfd04b348ab02b9551650bc284724c",
+   "sha256": "4ba053ad4dba0cc341bf55c01e1608c83389453533b3d4bf24b0344c95a6869a",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4025,7 +4026,7 @@
   {
    "name": "ravu-r3-rgb",
    "file": "mpv-prescalers/ravu-r3-rgb.hook",
-   "sha256": "fe221f2090c0bf0f750d6f883f521159393c403ea0a496f2a3aabf449b0413cc",
+   "sha256": "26dc862d30a2cbbc8661ff31d8152d5585d4f977b9adc93e2b91fb243c7f217d",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4047,7 +4048,7 @@
   {
    "name": "ravu-r3-yuv",
    "file": "mpv-prescalers/ravu-r3-yuv.hook",
-   "sha256": "ecbb6996a6986d8f9eca75496b1e1e44cd135aa325002f7d24eecdbfa1b527dc",
+   "sha256": "1e2c9171eeb4470dee6e5911728345cfeb18c3ba59e26417938d1a6e7eb0e269",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4069,7 +4070,7 @@
   {
    "name": "ravu-r3",
    "file": "mpv-prescalers/ravu-r3.hook",
-   "sha256": "f0044c76fb2522deb0196cf496436a8a3fe726e23d804d2093f5d5a7071192e9",
+   "sha256": "f3a6992ecdcb5f1d8afce96791f4a980b8a02f5ad6d6f3b2bdd0b85c2bdfad46",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4087,7 +4088,7 @@
   {
    "name": "ravu-r4-rgb",
    "file": "mpv-prescalers/ravu-r4-rgb.hook",
-   "sha256": "d93c3d1d9b1de79280492eb27078fde586771ff7f36b4128133c0d6f9cd3fa33",
+   "sha256": "a71ac7b9308e0ce83471d9ed7c995af4919edb08729115dc2b6ab312d90dcaa3",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4109,7 +4110,7 @@
   {
    "name": "ravu-r4-yuv",
    "file": "mpv-prescalers/ravu-r4-yuv.hook",
-   "sha256": "347ea4be0d5bdca90cf6cd075cb079d83e136ee6dbe8dcf306a51749359e3112",
+   "sha256": "8c4222153e62153a86eec6d1f17479accd1c3d2306057ff8c262fad8defc3189",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4131,7 +4132,7 @@
   {
    "name": "ravu-r4",
    "file": "mpv-prescalers/ravu-r4.hook",
-   "sha256": "5d04b9b3d7210ac0fb6b1add4d220b99899b60e45fc3964da495b242d77138e6",
+   "sha256": "2d43adc126f349043a7f4b5e11f62f04131b269f7dc18966b45049392217abc7",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4149,7 +4150,7 @@
   {
    "name": "ravu-zoom-ar-r2-rgb",
    "file": "mpv-prescalers/ravu-zoom-ar-r2-rgb.hook",
-   "sha256": "a6c4aa5095f196575cb366ec3f2d67b94535ecb165fb5f69cb88c40dedc9f8b1",
+   "sha256": "8ed4b3c647c3e4eb521615a7f767c482f6df5559a5c31bc92f22b8bac8323e8e",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4171,7 +4172,7 @@
   {
    "name": "ravu-zoom-ar-r2-yuv",
    "file": "mpv-prescalers/ravu-zoom-ar-r2-yuv.hook",
-   "sha256": "eb543880f721ac47f3412e440cbb251f4407bcfa593601a833277566aa91fdf1",
+   "sha256": "59c16de44df688466be59b20689f6ae110e5888bd9700105e5ee95a12774b5c5",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4193,7 +4194,7 @@
   {
    "name": "ravu-zoom-ar-r2",
    "file": "mpv-prescalers/ravu-zoom-ar-r2.hook",
-   "sha256": "fa6ae740607d14bee05b4e12ee945e62ddba5a63effb6863736742399a6aae55",
+   "sha256": "201aa9139251c7dcbe2f0416b9780e4879732733bbae0b1056ece8a2e3b9d86f",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4211,7 +4212,7 @@
   {
    "name": "ravu-zoom-ar-r3-rgb",
    "file": "mpv-prescalers/ravu-zoom-ar-r3-rgb.hook",
-   "sha256": "9d57a2e32a22dfa3da45c1c2ac3907a21707b55bf37e5a46fb5e4ffaac20f612",
+   "sha256": "3262afa5a27ff7ee7c95c34f86ffeea69de8526c70de593bcb8d4bb09e0e919f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4233,7 +4234,7 @@
   {
    "name": "ravu-zoom-ar-r3-yuv",
    "file": "mpv-prescalers/ravu-zoom-ar-r3-yuv.hook",
-   "sha256": "09466eac2bb5fb3c803fcf1a746c628b759597657785b82a1d5fadfbfb094f35",
+   "sha256": "3f80a1a4dc6c1ff1d958c482d5d41717067adff3aa6dffc3bb155637acf344c1",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4255,7 +4256,7 @@
   {
    "name": "ravu-zoom-ar-r3",
    "file": "mpv-prescalers/ravu-zoom-ar-r3.hook",
-   "sha256": "e2d63d2cf2ae822e41bd972273d8f8bd8ba4e6d4a1bfa0ef6d98021fa9a0538d",
+   "sha256": "eb0c3744af3615c99281a6ff74d1276a5cc7527a30a0bd54984aeb43d0cb2eea",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4273,7 +4274,7 @@
   {
    "name": "ravu-zoom-r2-rgb",
    "file": "mpv-prescalers/ravu-zoom-r2-rgb.hook",
-   "sha256": "2e69fa7c26ef6c4602390fb618b7aca7837512b530585a31a3ece813cab574b9",
+   "sha256": "8e99a637920db9d22f16d8650c50a25b661e404366837e4561dab58742d9223f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4295,7 +4296,7 @@
   {
    "name": "ravu-zoom-r2-yuv",
    "file": "mpv-prescalers/ravu-zoom-r2-yuv.hook",
-   "sha256": "990fc1dce8111115d49c30dfeeb82cba9ac0928666876e326a8ffb37a2a49893",
+   "sha256": "0292912d780032fb2eee529681559a2088d05be3f3f7ff4f8e746d15d039cbf6",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4317,7 +4318,7 @@
   {
    "name": "ravu-zoom-r2",
    "file": "mpv-prescalers/ravu-zoom-r2.hook",
-   "sha256": "6dd0e133aae7a840d9f0634f802917275a936ead39a1c57420191a39ab7f40b1",
+   "sha256": "a9393ca9d0caf836ebedbb755e9044d5b5de5e23ecc98f8e2c4bc7b0785c433c",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4335,7 +4336,7 @@
   {
    "name": "ravu-zoom-r3-rgb",
    "file": "mpv-prescalers/ravu-zoom-r3-rgb.hook",
-   "sha256": "245c2d40f7a9e8f4dee6454ac0fb9c13295409b379015051cf4d4fd558fdd7cc",
+   "sha256": "96dd294aa7657ee8ca36f45a2682e27c8aabd3f2b53722ba1013aab96ebcdec5",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4357,7 +4358,7 @@
   {
    "name": "ravu-zoom-r3-yuv",
    "file": "mpv-prescalers/ravu-zoom-r3-yuv.hook",
-   "sha256": "7ec491fed071af6a32f664e4c34e781a79d2f8e101cea24fa57895d39664df07",
+   "sha256": "eb52def524a0315bc84e35572e59018de2b9396362d637a25eb3c7dc6924ecb5",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4379,7 +4380,7 @@
   {
    "name": "ravu-zoom-r3",
    "file": "mpv-prescalers/ravu-zoom-r3.hook",
-   "sha256": "c8742fa824b25cd7aa1b62291a2091d0a91a9097a88e07ea6276801686df8c6d",
+   "sha256": "8d398c8e8e4c454bdcb34797dd1d02d7b9a2764ba6997d47dadb50d5f692fddb",
    "class": "light",
    "down": {
     "status": "notrun",
@@ -4397,7 +4398,7 @@
   {
    "name": "crt-aperture",
    "file": "mpv-retro-shaders/crt-aperture.glsl",
-   "sha256": "e8933d4384f16ae3bcdd715c0f7807145a750b5776c1f983dddf8ef7e73160d4",
+   "sha256": "7f079a56908e1ff4496d919492585dfda7f272cb55d10d5722acb28386f153e8",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4419,7 +4420,7 @@
   {
    "name": "crt-gdv-mini-ultra-trinitron",
    "file": "mpv-retro-shaders/crt-gdv-mini-ultra-trinitron.glsl",
-   "sha256": "f5d810b21b8716387b3122b9110f4b6bdafd2eab95d6a8ea26db049bf1061eb9",
+   "sha256": "6cced032ae190687b1b23f32d55046299b8f15d72f68ead9f7ed360ec2b491c1",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4441,7 +4442,7 @@
   {
    "name": "crt-gdv-mini",
    "file": "mpv-retro-shaders/crt-gdv-mini.glsl",
-   "sha256": "9c18b39e8816941bfd912db181912157141eefa4ba257821b1167ef7ca625140",
+   "sha256": "2a8cf6ba1a260e9fb126c5740bb18b3ef399c362593cbe1c10feb66969a06e1c",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4463,7 +4464,7 @@
   {
    "name": "crt-guest-advanced-ntsc-textures",
    "file": "mpv-retro-shaders/crt-guest-advanced-ntsc-textures.glsl",
-   "sha256": "e53865d9fbc2604d191e65fe058a42512b34034aaa79fa80be3d4d9e697ba9c2",
+   "sha256": "6bffafcd356d393f49d7bc6184662554c1cf2711dfa6ef717bd1cb4a939540cc",
    "class": "none",
    "down": {
     "status": "notrun",
@@ -4477,7 +4478,7 @@
   {
    "name": "crt-guest-advanced-ntsc",
    "file": "mpv-retro-shaders/crt-guest-advanced-ntsc.glsl",
-   "sha256": "247d8f2e53d0b238b29dfa295e885ebb20ea1e540165cd469bcf4711b13535aa",
+   "sha256": "58ccee1670463f48fbcf4078e98f8d8cc0cbcc327d2a2bfeef4e284b8ff5e035",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4499,7 +4500,7 @@
   {
    "name": "crt-hyllian",
    "file": "mpv-retro-shaders/crt-hyllian.glsl",
-   "sha256": "0245dc090ccfe134523644df4b7b31855c7ca993d43d7154501920507c01b5ea",
+   "sha256": "d714220be1456d496d8e7f9f0ad60c2b49aaaec9162e941cec3c2d4a955d9292",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4521,7 +4522,7 @@
   {
    "name": "crt-lottes",
    "file": "mpv-retro-shaders/crt-lottes.glsl",
-   "sha256": "f8191e58c13b4b64c083a017eba3e236a393aefff60400c9fe185cab7f8ca3b5",
+   "sha256": "5359bb5efd7a650e268784a2a2f4da26900ff84ad22ab0323ca1daaf7ed244f8",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4543,7 +4544,7 @@
   {
    "name": "crt-royale-fb-intel",
    "file": "mpv-retro-shaders/crt-royale-fb-intel.glsl",
-   "sha256": "1c347545b210446df50f1419dbb7f0199eeb1d2fc965383d98790c808ee65898",
+   "sha256": "4600d189d033baf1b3da99c8282ce781243fbfe4e4a6dadaad73be9bb5e1806f",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4565,7 +4566,7 @@
   {
    "name": "crt-royale-kurozumi-intel",
    "file": "mpv-retro-shaders/crt-royale-kurozumi-intel.glsl",
-   "sha256": "f8148669111a1ee45fbc36843c8a901fdad66a06ac873d89497a4e434a69556e",
+   "sha256": "f51df0af499e158143869cad7be8a4bdc72ea371b504dc3a5203ea9e5d5ce99a",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -4587,7 +4588,7 @@
   {
    "name": "crt-royale-kurozumi",
    "file": "mpv-retro-shaders/crt-royale-kurozumi.glsl",
-   "sha256": "0fe133f090de91094ea42e170e9e9e210ec8e7d5c18bae17f67a8425ea2982bc",
+   "sha256": "a52e3de30c75a63092e26e0984284bacc1dfa52ab128491ef324615c2cfa3fc0",
    "class": "medium",
    "down": {
     "status": "ok",
@@ -4609,7 +4610,7 @@
   {
    "name": "crt-royale-ntsc-composite-intel",
    "file": "mpv-retro-shaders/crt-royale-ntsc-composite-intel.glsl",
-   "sha256": "8064c21966859fceca2851d9e11efdf8f33888699df7e8fdb06792b4ba116076",
+   "sha256": "fdcd45bfcb9a408fa0fa883aa55f70db13568ab6670a4e6aebdaf85de99ad8bc",
    "class": "heavy",
    "down": {
     "status": "ok",
@@ -4631,7 +4632,7 @@
   {
    "name": "dot",
    "file": "mpv-retro-shaders/dot.glsl",
-   "sha256": "5e385d5c00e94c7d47d9fff40abac658324feba5a7c90b421a1272f2fb51f48d",
+   "sha256": "2c7d8644915ccf9604ec95d7be0fe76f2f30b620be646d6ea460219fec404d5c",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4653,7 +4654,7 @@
   {
    "name": "gba",
    "file": "mpv-retro-shaders/gba.glsl",
-   "sha256": "45a2f1bd54fba15974e3ffb786a4052541b3bd0eac925836a1393ec3d6344c69",
+   "sha256": "b8d0432251b924852c7759a7714b1486541b463068a011f9d87ee8bb4db6a232",
    "class": "light",
    "down": {
     "status": "ok",
@@ -4675,7 +4676,7 @@
   {
    "name": "gizmo-crt",
    "file": "mpv-retro-shaders/gizmo-crt.glsl",
-   "sha256": "3d40732eaa816469db47b6a8dfedec20daf40ab2a050d807772ea658b65f1c84",
+   "sha256": "9d609970fdbb33c7a41d8d9bb1f8c290cad866b9b847896e3879351550efe408",
    "class": "light",
    "down": {
     "status": "ok",

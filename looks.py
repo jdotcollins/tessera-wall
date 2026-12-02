@@ -12,6 +12,8 @@ folders and reading the state file; the wall and the panel do the talking to pla
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 
 import config as C
@@ -147,8 +149,8 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
 
     Each control: name, desc, low, high, step, whole, enum (names, or None), value, default. As in hookdial's
     own menu, a shader's //!PARAMs are shown, or its #defines when it has none. A value without a range gets
-    one around its default. #defines are treated as decimals: hookdial's list does not say which are whole
-    (hookdial rounds a whole one itself)."""
+    one around its default. A whole-number value (an int or uint //!PARAM, or a #define written as a whole
+    number, which hookdial 0.1.2 publishes as type "int") moves in whole steps."""
     if not shader:
         return [], None
     entry = None
@@ -193,3 +195,135 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
 
 def _number(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+# ---- GPU cost --------------------------------------------------------------------------------------------
+# data/shader-costs.json (tools/shader_costs.py): GPU time per frame of common shaders, measured on one PC in
+# two cases: a 1080p video shrunk into a small tile ("down") and a 360p video enlarged ("up"). A shader is
+# found by its file's sha256, so an edited or different version is "not measured" rather than wrong.
+
+FRAME_BUDGET_US = 16667               # one frame at 60 Hz
+_costs: dict | None = None
+_hashes: dict = {}                    # path -> ((size, mtime), sha256)
+
+
+def costs_path() -> str:
+    return os.path.join(C.app_dir(), "data", "shader-costs.json")
+
+
+def load_costs(path: str | None = None) -> dict:
+    """{"measured": {...} or None, "by_hash": {sha256: entry}}; empty when the file is missing or damaged
+    (no cost line then, nothing else changes). Read once."""
+    global _costs
+    if _costs is not None and path is None:
+        return _costs
+    out = {"measured": None, "by_hash": {}}
+    try:
+        with open(path or costs_path(), encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and data.get("schema") == 1:
+            out["measured"] = data.get("measured") if isinstance(data.get("measured"), dict) else None
+            out["by_hash"] = {e["sha256"]: e for e in data.get("shaders") or []
+                              if isinstance(e, dict) and isinstance(e.get("sha256"), str)}
+    except (OSError, ValueError):
+        pass
+    if path is None:
+        _costs = out
+    return out
+
+
+def file_sha256(path: str) -> str | None:
+    """sha256 of the file's text with CRLF line endings as LF, as data/shader-costs.json records it (a git checkout
+    on Windows turns a shader's LF into CRLF). Remembered while its size and time stay the same (the panel asks
+    often)."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    key = (st.st_size, st.st_mtime_ns)
+    known = _hashes.get(path)
+    if known and known[0] == key:
+        return known[1]
+    try:
+        with open(path, "rb") as f:
+            digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()   # as tools/shader_costs.py
+    except OSError:
+        return None
+    _hashes[path] = (key, digest)
+    return digest
+
+
+def cost_entry(path: str, costs: dict | None = None) -> dict | None:
+    """The measured entry for this shader file, or None."""
+    digest = file_sha256(path) if path else None
+    return (costs or load_costs())["by_hash"].get(digest) if digest else None
+
+
+def _case_us(entry: dict, case: str):
+    """GPU time per frame in one case: a number, 0 when the shader does no work there, None if unknown."""
+    c = entry.get(case)
+    if not isinstance(c, dict):
+        return None
+    if c.get("status") == "notrun":
+        return 0.0
+    t = c.get("total_us")
+    return float(t) if _number(t) else None
+
+
+def estimate_us(entry: dict, enlarged: list) -> float | None:
+    """Total GPU time per frame for one shader on every video: `enlarged` has one item per video, True when
+    its picture is shown larger than the video (the "up" case), False when shrunk or the same ("down"),
+    None when not known yet (the dearer case is assumed). None if a needed case was not measured."""
+    total = 0.0
+    for e in enlarged:
+        cases = ["up"] if e else ["down"] if e is False else ["down", "up"]
+        values = [_case_us(entry, c) for c in cases]
+        known = [v for v in values if v is not None]
+        if not known:
+            return None
+        total += max(known)
+    return total
+
+
+def _ms(us: float) -> str:
+    ms = us / 1000
+    if ms < 0.1:
+        return "under 0.1 ms"
+    return f"{ms:.1f} ms" if ms < 10 else f"{ms:.0f} ms"
+
+
+def cost_line(path: str, enlarged: list, costs: dict | None = None) -> tuple[str, str] | None:
+    """The panel's line about the look's GPU cost and how serious it is ("info", "near" or "over"), or None
+    when there is no look or no cost data at all."""
+    costs = costs or load_costs()
+    if not path or not costs["by_hash"]:
+        return None
+    entry = cost_entry(path, costs)
+    if entry is None:
+        return "GPU cost: not measured for this file.", "info"
+    gpu = (costs.get("measured") or {}).get("gpu") or "one graphics card"
+    where = f"Measured on a PC with {gpu}; slower graphics cards take longer."
+    cls = entry.get("class")
+    if cls == "none":
+        return f"GPU cost: none in the measured cases. {where}", "info"
+    if cls not in ("light", "medium", "heavy"):
+        return "GPU cost: could not be measured (the shader failed).", "info"
+    total = estimate_us(entry, enlarged) if enlarged else None
+    if total is None:
+        return f"GPU cost: {cls}. {where}", "info"
+    n = len(enlarged)
+    videos = "1 video" if n == 1 else f"{n} videos"
+    text = f"GPU cost: {cls}, about {_ms(total)} per frame for {videos}"
+    if total > FRAME_BUDGET_US:
+        return (f"{text}, more than the 16.7 ms a frame has at 60 Hz: expect stutter. "
+                f"Fewer videos or a lighter shader help. {where}"), "over"
+    if total > FRAME_BUDGET_US / 2:
+        return f"{text}, over half of a 60 Hz frame. {where}", "near"
+    return f"{text}. {where}", "info"
+
+
+def cost_class(path: str, costs: dict | None = None) -> str | None:
+    """light / medium / heavy for the shader list, or None if not measured or no work."""
+    entry = cost_entry(path, costs)
+    cls = entry.get("class") if entry else None
+    return cls if cls in ("light", "medium", "heavy") else None

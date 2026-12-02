@@ -169,6 +169,10 @@ class Tile:
     gone_at: float | None = None  # a failed tile gives up its place then (None while a retry is on its way)
     look_synced: str | None = None   # the look shader whose values this player was sent (update_look)
     look_drops: int = 0              # ipc.dropped then: more since means some of it may be lost
+    pos_seen: float | None = None    # look_stalls: time-pos when last looked at (None: start again)
+    pos_moved_at: float = 0.0        # ... when it last moved
+    look_from: float | None = None   # ... time-pos when this player got the current look
+    look_ran: bool = False           # ... it has played a second with it since (so it has been compiled)
 
 
 def fmt_time(s: float) -> str:
@@ -233,6 +237,8 @@ class Wall:
         self.look_panel: tk.Toplevel | None = None
         self.look_ref: Tile | None = None         # the player publishing the shader's values to the panel
         self.look_save_due = None                 # after() id of a pending state.json write
+        self.look_since = time.monotonic()        # when the look was chosen (or the wall started with it)
+        self.look_crashes: list[float] = []       # recent player crashes while a look was on (look_crashed)
         self.sync = False            # G: every video follows the focused one
         self.sync_checked = 0.0
         self.sync_offsets: dict | None = None   # Ctrl+G: each tile's position when sync began (kept apart)
@@ -434,6 +440,7 @@ class Wall:
         t.swap_seq, t.lost_at = 0, None                # the new connection counts its messages from 0
         t.panscan = t.dim = t.skip = t.osd = None      # resend to the new player
         t.look_synced = None                           # and the look's values
+        t.pos_seen, t.look_from, t.look_ran = None, None, False
         if self.look_ref is t:
             self.look_ref = None
         t.gain = 0.0                                   # starts muted; the crossfade brings sound back
@@ -1672,6 +1679,7 @@ class Wall:
         use. Read on first use, because main sets config_path (--config) after the wall is made."""
         if self._look is None:
             self._look = looks.load(self.config_path)
+            self.look_since = time.monotonic()   # a crash soon after starting with a saved look counts as fresh
             if self._look["shader"]:
                 log.info("look: %s", self._look["shader"])
         return self._look
@@ -1730,11 +1738,106 @@ class Wall:
         err = ref.ipc.value("user-data/hookdial/last_error")
         return ref.ipc.value("user-data/hookdial/shaders"), err.get("text") if isinstance(err, dict) else None
 
+    LOOK_BURST_S = 10            # two player crashes this close together while a look is on: switch it off
+    LOOK_FRESH_S = 30            # ... or one crash this soon after the look was chosen
+
+    def look_crashed(self, now: float, showed_picture: bool = True):
+        """A player exited with an error while a look was on. A shader too heavy for the graphics card can make
+        the driver reset (Windows' timeout detection), which takes every player down; restarting them with the
+        same shader would do it again. So after a burst of crashes, or a crash right after the look was chosen,
+        the look is switched off (and saved so), and the players come back without it. A player that never
+        showed a picture does not count: that is a file that could not be played, not the shader. Players that
+        hang instead of exiting are look_stalls' part."""
+        if not showed_picture:
+            return
+        self.look_crashes = [x for x in self.look_crashes if now - x < self.LOOK_BURST_S] + [now]
+        if len(self.look_crashes) < 2 and now - self.look_since >= self.LOOK_FRESH_S:
+            return
+        self.look_off(f"{len(self.look_crashes)} crash(es) in {now - self.look_crashes[0]:.0f}s "
+                      f"({now - self.look_since:.0f}s after it was chosen)", "crashed")
+
+    def look_off(self, why: str, what: str):
+        name = looks.shader_name(self.look["shader"])
+        log.warning("look switched off after %s: %s", why, name)
+        self.set_look("")
+        self.announce(f"Look {name} switched off: videos {what}, which a shader too heavy for the graphics "
+                      "card can cause. Choose it again in the Look panel (V) if it was something else.",
+                      8000, problem=True)
+
+    LOOK_STALL_S = 60            # a playing video whose position has not moved for this long is stuck: well
+                                 # past a large shader's compile (ArtCNN: about 15 s per pass, several passes can
+                                 # compile one after another, also after playback has started)
+
+    def renderer_lost(self):
+        """Every tick. After a graphics driver reset mpv neither exits nor stops: it logs that its device was
+        lost and keeps playing to a dead window, black, while its position moves on (so look_stalls cannot see
+        it). Such players are ended and come back through the crash restart with a new device. A look that was
+        on is switched off first, since a shader too heavy for the card is a common cause of the reset."""
+        lost = [t for t in self.tiles if not t.failed and t.ipc and t.ipc.alive and t.ipc.gpu_lost]
+        if not lost:
+            return
+        if self.look["shader"]:
+            self.look_off(f"a graphics driver reset ({len(lost)} player(s) lost the graphics card)", "went black")
+        for t in lost:
+            log.warning("restarting a player that lost the graphics card (%s): %s", t.ipc.gpu_lost, t.path)
+            t.ipc.gpu_lost = None                # once per player, even if the kill takes a moment
+            t.proc.kill()                        # the crash restart brings it back
+
+    def look_stalls(self, now: float):
+        """Every tick while a look is on. After a driver reset a player may hang instead of exiting: its
+        connection still answers but its picture and position stop. A player counts as stuck when mpv says it
+        is playing (core-idle false: not paused, buffering or at the end) yet time-pos has not moved for
+        LOOK_STALL_S, and only once it has played a second with the look (its first compile is over). Two stuck
+        players, or every player on the wall, switch the look off; the stuck ones are ended and come back
+        without it through the crash restart. The values are the last ones mpv pushed: a player that has sent
+        no new position for a minute while it says it is playing cannot be steered (sound, seeking, dimming)
+        whatever the reason, and ending it is what the wall already does when a connection is lost."""
+        shader = self.look["shader"]
+        live = [t for t in self.tiles if not t.failed and t.aspect_known and t.ipc and t.ipc.alive]
+        stuck = []
+        for t in live:
+            pos, idle = t.ipc.value("time-pos"), t.ipc.value("core-idle")
+            if not shader or t.look_synced != shader:
+                t.pos_seen, t.look_from, t.look_ran = None, None, False      # wait for the look to arrive
+                continue
+            if idle is not False or not isinstance(pos, (int, float)) or t.pos_seen is None:
+                t.pos_seen, t.pos_moved_at = pos if isinstance(pos, (int, float)) else None, now
+                continue
+            if t.look_from is None:
+                t.look_from = pos
+            if pos != t.pos_seen:
+                t.pos_seen, t.pos_moved_at = pos, now
+                t.look_ran = t.look_ran or abs(pos - t.look_from) >= 1.0
+            elif t.look_ran and now - t.pos_moved_at >= self.LOOK_STALL_S:
+                stuck.append(t)
+        if stuck and (len(stuck) >= 2 or len(stuck) == len(live)):
+            self.look_off(f"{len(stuck)} of {len(live)} player(s) stuck for {self.LOOK_STALL_S}s", "froze")
+            for t in stuck:
+                log.warning("ending a stuck player: %s", t.path)
+                t.proc.kill()                    # the crash restart brings it back, now without the look
+
+    def look_enlarged(self) -> list:
+        """For the cost estimate: per video, whether its picture is shown larger than the video (True), not
+        larger (False), or not known yet (None)."""
+        out = []
+        for t in self.tiles:
+            if t.failed:
+                continue
+            r = t.target or t.rect
+            if not (t.size and r and t.size[0] and t.size[1]):
+                out.append(None)
+                continue
+            half = max(0, int(C.TILE_GAP)) // 2           # the player's window is inset by half the gap (layout)
+            fit = min(max(1, r.w - 2 * half) / t.size[0], max(1, r.h - 2 * half) / t.size[1])
+            out.append(fit * 2 ** t.mag > 1.0)             # Ctrl+wheel magnification enlarges the picture too
+        return out
+
     def set_look(self, shader: str):
         """Put `shader` (a path, or "" for none) on every video. Its values from last time come back with it."""
         shader = looks.norm_path(shader)
         if shader == self.look["shader"]:
             return
+        self.look_since, self.look_crashes = time.monotonic(), []
         self.look["shader"] = shader
         looks.save(self.config_path, self.look)
         for t in self.tiles:
@@ -1943,6 +2046,9 @@ class Wall:
                 self.clear_note(t)             # "Loading…" on a link whose size never came: it plays now
             if t.proc.poll() is not None:
                 code = t.proc.returncode
+                if code != 0 and self.look["shader"]:
+                    # before the restart, so a look switched off stays off for it
+                    self.look_crashed(now, showed_picture=t.aspect_known)
                 if code != 0 and not t.aspect_known:   # never showed a picture
                     self.fail_in_place(t, f"mpv exited with {code}")
                     continue
@@ -1955,7 +2061,8 @@ class Wall:
                     # wall needs are pushed by mpv instead of asked for (see ipc.MpvIpc).
                     t.ipc = MpvIpc(t.pipe, timeout=0, handshake=False)
                     t.ipc.observe("idle-active", "dwidth", "dheight", "video-params", "percent-pos",
-                                  "time-pos", "duration", "pause", "eof-reached", "media-title")
+                                  "time-pos", "duration", "pause", "eof-reached", "media-title", "core-idle")
+                    t.ipc.watch_gpu()
                     if self.hookdial:
                         t.ipc.observe(*looks.PROPS)
                     if t.mag:                # a restarted player starts at normal size
@@ -2054,6 +2161,8 @@ class Wall:
         self.show_update_notice()
         self.keep_in_sync(now)
         self.update_look()
+        self.renderer_lost()
+        self.look_stalls(now)
         self.report_refused()
         fading =self.update_audio(min(0.05, now - self.last_tick))
         self.last_tick = now

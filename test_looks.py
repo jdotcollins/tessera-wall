@@ -170,6 +170,286 @@ def test_controls_skip_fixed_values():
     assert [c["name"] for c in ctrls] == ["scan"] and msg is None
 
 
+def test_controls_whole_define_from_hookdial_type():
+    # hookdial 0.1.2 publishes a #define written as a whole number with type "int".
+    pub = [{"name": "sharp", "values": [
+        {"kind": "define", "name": "TAPS", "type": "int", "value": 2, "default": 2, "min": 1, "max": 4},
+        {"kind": "define", "name": "AMOUNT", "type": "float", "value": 0.5, "default": 0.5, "min": 0, "max": 1}]}]
+    ctrls, _ = looks.controls(pub, "C:/s/sharp.glsl")
+    assert [(c["name"], c["whole"], c["step"]) for c in ctrls] == [("TAPS", True, 1), ("AMOUNT", False, 0.01)]
+
+
+def costs_fixture(d, shaders):
+    """A shader-costs.json with the given (file text, class, down, up) and the shader files; returns
+    (costs, {text: path})."""
+    import hashlib
+    import json
+    entries, paths = [], {}
+    for i, (text, cls, down, up) in enumerate(shaders):
+        path = os.path.join(d, f"s{i}.glsl")
+        touch(path, text)
+        paths[text] = path
+        entries.append({"name": f"s{i}", "file": f"s{i}.glsl", "class": cls, "down": down, "up": up,
+                        "sha256": hashlib.sha256(text.encode()).hexdigest()})
+    data = os.path.join(d, "costs.json")
+    with open(data, "w", encoding="utf-8") as f:
+        json.dump({"schema": 1, "measured": {"gpu": "Test GPU"}, "shaders": entries}, f)
+    return looks.load_costs(data), paths
+
+
+def ok(us, cls):
+    return {"status": "ok", "total_us": us, "class": cls}
+
+
+def test_cost_line():
+    with tempfile.TemporaryDirectory() as d:
+        costs, p = costs_fixture(d, [
+            ("light;", "light", ok(100.0, "light"), ok(80.0, "light")),
+            ("heavy;", "heavy", ok(5000.0, "heavy"), ok(1200.0, "heavy")),
+            ("prescaler;", "heavy", {"status": "notrun", "class": "none"}, ok(2000.0, "heavy")),
+            ("idle;", "none", {"status": "notrun", "class": "none"}, {"status": "notrun", "class": "none"}),
+            ("broken;", None, {"status": "failed", "class": None, "error": "x"}, None)])
+        other = os.path.join(d, "other.glsl")
+        touch(other, "not measured;")
+        assert looks.cost_line("", [False], costs) is None
+        assert looks.cost_line(other, [False], costs) == ("GPU cost: not measured for this file.", "info")
+        text, level = looks.cost_line(p["light;"], [False, False], costs)
+        assert level == "info" and "about 0.2 ms per frame for 2 videos" in text and "Test GPU" in text
+        text, level = looks.cost_line(p["heavy;"], [False] * 4, costs)        # 4 x 5 ms = 20 ms
+        assert level == "over" and "about 20 ms" in text and "16.7 ms" in text
+        assert looks.cost_line(p["heavy;"], [False, False], costs)[1] == "near"   # 10 ms
+        assert looks.cost_line(p["heavy;"], [True], costs)[1] == "info"            # 1.2 ms enlarged
+        # A prescaler costs nothing on shrunk videos and its "up" figure on enlarged ones.
+        assert "under 0.1 ms" in looks.cost_line(p["prescaler;"], [False, False], costs)[0]
+        assert "about 4.0 ms" in looks.cost_line(p["prescaler;"], [True, True], costs)[0]
+        assert "about 2.0 ms" in looks.cost_line(p["prescaler;"], [None], costs)[0]   # unknown: dearer case
+        assert looks.cost_line(p["idle;"], [False], costs)[0].startswith("GPU cost: none")
+        assert "failed" in looks.cost_line(p["broken;"], [False], costs)[0]
+        text, level = looks.cost_line(p["light;"], [], costs)                      # no videos yet
+        assert text.startswith("GPU cost: light.") and level == "info"
+        assert looks.cost_class(p["heavy;"], costs) == "heavy" and looks.cost_class(p["idle;"], costs) is None
+        assert looks.cost_class(other, costs) is None
+
+
+def test_cost_found_for_a_crlf_copy():
+    # The cost data hashes text with LF line endings; a CRLF copy (git on Windows) is the same shader.
+    with tempfile.TemporaryDirectory() as d:
+        costs, p = costs_fixture(d, [("line one\nline two\n", "light", ok(100.0, "light"), ok(80.0, "light"))])
+        crlf = os.path.join(d, "copy.glsl")
+        with open(crlf, "wb") as f:
+            f.write(b"line one\r\nline two\r\n")
+        assert looks.cost_class(crlf, costs) == "light"
+        assert looks.file_sha256(crlf) == looks.file_sha256(p["line one\nline two\n"])
+
+
+def test_cost_data_missing_or_damaged():
+    with tempfile.TemporaryDirectory() as d:
+        bad = os.path.join(d, "bad.json")
+        touch(bad, "{not json")
+        costs = looks.load_costs(bad)
+        assert costs["by_hash"] == {}
+        touch(os.path.join(d, "s.glsl"))
+        assert looks.cost_line(os.path.join(d, "s.glsl"), [False], costs) is None
+        assert looks.load_costs(os.path.join(d, "missing.json"))["by_hash"] == {}
+
+
+def test_shipped_cost_data_loads():
+    costs = looks.load_costs(looks.costs_path())
+    assert costs["measured"]["gpu"] and len(costs["by_hash"]) > 100
+
+
+class FakeWall:
+    """Just what Wall.look_crashed uses."""
+    LOOK_BURST_S, LOOK_FRESH_S = 10, 30
+
+    def __init__(self, since):
+        self.look = {"shader": "C:/s/heavy.glsl", "values": {}}
+        self.look_since, self.look_crashes, self.said = since, [], []
+
+    def set_look(self, shader):
+        self.look["shader"] = shader
+
+    def announce(self, text, ms=2000, problem=False):
+        self.said.append(text)
+
+    def look_off(self, why, what):
+        import wall
+        wall.Wall.look_off(self, why, what)
+
+
+def test_look_switched_off_after_a_burst_of_crashes():
+    import wall
+    w = FakeWall(since=0.0)
+    wall.Wall.look_crashed(w, 100.0)                # one crash long after choosing: an ordinary restart
+    assert w.look["shader"] and not w.said
+    wall.Wall.look_crashed(w, 115.0)                # the next one 15 s later: still not a burst
+    assert w.look["shader"]
+    wall.Wall.look_crashed(w, 118.0)                # two within 10 s: the look goes
+    assert w.look["shader"] == "" and "heavy" in w.said[0] and "(V)" in w.said[0]
+
+
+def test_look_switched_off_after_a_crash_soon_after_choosing():
+    import wall
+    w = FakeWall(since=50.0)
+    wall.Wall.look_crashed(w, 70.0)                 # 20 s after choosing it
+    assert w.look["shader"] == ""
+
+
+def test_a_file_that_never_played_does_not_switch_the_look_off():
+    import wall
+    w = FakeWall(since=50.0)
+    wall.Wall.look_crashed(w, 55.0, showed_picture=False)   # a bad file failing at once, right after choosing
+    wall.Wall.look_crashed(w, 56.0, showed_picture=False)
+    assert w.look["shader"] and not w.said
+
+
+def test_look_enlarged_counts_the_inset_and_magnification():
+    import types
+    import wall
+    from layout import Rect
+    gap = wall.C.TILE_GAP
+    half = max(0, int(gap)) // 2
+
+    def tile(w, h, vw, vh, mag=0.0):
+        return types.SimpleNamespace(failed=False, target=Rect(0, 0, w + 2 * half, h + 2 * half), rect=None,
+                                     size=(vw, vh), mag=mag)
+    fake = types.SimpleNamespace(tiles=[
+        tile(640, 360, 1920, 1080),              # shrunk
+        tile(1280, 720, 640, 360),               # enlarged
+        tile(1920, 1080, 1920, 1080),            # same size: not enlarged
+        tile(640, 360, 1920, 1080, mag=2.0),     # shrunk to a third, magnified x4: enlarged
+        types.SimpleNamespace(failed=False, target=None, rect=None, size=None, mag=0.0),   # not known yet
+        types.SimpleNamespace(failed=True)])     # a failed tile has no player
+    assert wall.Wall.look_enlarged(fake) == [False, True, False, True, None]
+
+
+class FakeIpc:
+    alive = True
+
+    def __init__(self):
+        self.props = {"time-pos": 10.0, "core-idle": False}
+        self.gpu_lost = None
+
+    def value(self, name):
+        return self.props.get(name)
+
+
+class FakeProc:
+    killed = False
+
+    def kill(self):
+        self.killed = True
+
+
+def stall_wall(n, shader="C:/s/heavy.glsl"):
+    import types
+    import wall
+    w = FakeWall(since=0.0)
+    w.look["shader"] = shader
+    w.LOOK_STALL_S = wall.Wall.LOOK_STALL_S
+    w.tiles = [wall.Tile(f"v{i}", None, FakeProc(), "pipe", 0.0, ipc=FakeIpc(), aspect_known=True,
+                         look_synced=shader) for i in range(n)]
+    w.look_stalls = types.MethodType(wall.Wall.look_stalls, w)
+    return w
+
+
+S = 60     # Wall.LOOK_STALL_S, checked in test_stall_threshold
+
+
+def test_stall_threshold():
+    import wall
+    assert wall.Wall.LOOK_STALL_S == S
+
+
+def play(w, start, end, moving):
+    """Ticks every 0.5 s from start to end; tiles in `moving` advance 0.5 s each tick."""
+    t = start
+    while t <= end:
+        for i, tile in enumerate(w.tiles):
+            if i in moving:
+                tile.ipc.props["time-pos"] += 0.5
+        w.look_stalls(t)
+        t += 0.5
+
+
+def test_stuck_players_switch_the_look_off_and_are_ended():
+    w = stall_wall(3)
+    play(w, 0, 5, moving={0, 1, 2})                  # all play a few seconds with the look
+    play(w, 5.5, 5 + S + 1, moving={2})              # two stop moving while mpv says they play
+    assert w.look["shader"] == "" and "froze" in w.said[0]
+    assert [t.proc.killed for t in w.tiles] == [True, True, False]
+
+
+def test_one_stuck_player_of_several_is_left_alone():
+    w = stall_wall(3)
+    play(w, 0, 5, moving={0, 1, 2})
+    play(w, 5.5, 5 + 2 * S, moving={1, 2})
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def test_the_only_player_stuck_counts():
+    w = stall_wall(1)
+    play(w, 0, 5, moving={0})
+    play(w, 5.5, 5 + S + 1, moving=set())
+    assert w.look["shader"] == "" and w.tiles[0].proc.killed
+
+
+def test_a_later_compile_shorter_than_the_threshold_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 5, moving={0, 1})
+    play(w, 5.5, 5 + S - 5, moving=set())            # both blocked by a long later compile
+    play(w, S + 0.5, S + 5, moving={0, 1})
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def test_a_long_first_compile_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 2 * S, moving=set())                 # frozen from the start: compiling, never played with it
+    assert w.look["shader"]
+    play(w, 2 * S + 0.5, 2 * S + 3, moving={0, 1})   # then plays normally
+    assert w.look["shader"]
+
+
+def test_paused_or_buffering_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 5, moving={0, 1})
+    for t in w.tiles:
+        t.ipc.props["core-idle"] = True              # paused, buffering a link, or at the end
+    play(w, 5.5, 5 + 2 * S, moving=set())
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def lost_wall(n, shader):
+    import types
+    import wall
+    w = stall_wall(n, shader)
+    w.renderer_lost = types.MethodType(wall.Wall.renderer_lost, w)
+    return w
+
+
+def test_players_that_lost_the_graphics_card_are_restarted_and_the_look_switched_off():
+    # a driver reset: mpv keeps playing (the position moves) to a black window, so only its message tells
+    w = lost_wall(3, "C:/s/heavy.glsl")
+    w.renderer_lost()
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+    for t in w.tiles[:2]:
+        t.ipc.gpu_lost = "Couldn't resize swapchain: ... (0x887a0005)"
+    w.renderer_lost()
+    assert w.look["shader"] == "" and "went black" in w.said[0]
+    assert [t.proc.killed for t in w.tiles] == [True, True, False]
+    assert all(t.ipc.gpu_lost is None for t in w.tiles)
+    w.tiles[2].ipc.gpu_lost = "(0x887a0005)"         # a later one: restarted, nothing more to switch off
+    w.renderer_lost()
+    assert w.tiles[2].proc.killed and len(w.said) == 1
+
+
+def test_without_a_look_the_players_are_still_restarted():
+    w = lost_wall(2, "")
+    w.tiles[0].ipc.gpu_lost = "(0x887a0005)"
+    w.renderer_lost()
+    assert [t.proc.killed for t in w.tiles] == [True, False] and not w.said
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

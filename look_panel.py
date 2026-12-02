@@ -59,6 +59,11 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     chooser = ui.Button(row, current_name() + "  ▾", lambda: open_list(), m, width=control_w + value_w)
     chooser.pack(side="right")
 
+    # What the look costs the graphics card on this wall (looks.cost_line); empty without a look or cost data.
+    cost = tk.Label(win, text="", bg=ui.BG, fg=ui.DIM, font=m.caption, anchor="w", justify="left",
+                    wraplength=panel_w)
+    cost.pack(anchor="w", fill="x", pady=(0, f(10)))
+
     # The sliders, in a view that scrolls when a shader has more than the screen holds.
     middle = tk.Frame(win, bg=ui.BG)
     middle.pack(fill="x")
@@ -121,7 +126,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         current = wall.look["shader"]
         found = looks.list_shaders(looks.shader_folders(wall.config_path))
         entries = [("None", "✓" if not current else "", lambda: choose(""))]
-        entries += [(name, "✓" if os.path.normcase(path) == os.path.normcase(current or "") else "",
+        entries += [(name + (f"  ·  {cls}" if (cls := looks.cost_class(path)) else ""),
+                     "✓" if os.path.normcase(path) == os.path.normcase(current or "") else "",
                      lambda p=path: choose(p)) for name, path in found]
         if current and all(os.path.normcase(p) != os.path.normcase(current) for _, p in found):
             entries.append((looks.shader_name(current), "✓", lambda: None))
@@ -245,10 +251,23 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
                 pass
         win.after(200, log_layout)            # once the window is placed and drawn
 
+    def show_cost():
+        line = looks.cost_line(wall.look["shader"], wall.look_enlarged())
+        text, level = line if line else ("", "info")
+        colour = ui.ERROR if level == "over" else ui.FG if level == "near" else ui.DIM
+        if cost.cget("text") != text or str(cost.cget("fg")) != str(colour):
+            cost.config(text=text, fg=colour)
+            if text:
+                log.info("look cost (%s): %s", level, text)
+
     def poll():
         state["poll"] = None
         if state["closed"]:
             return
+        if chooser.text != current_name() + "  ▾":    # the wall switched the look off (Wall.look_crashed)
+            chooser.set_text(current_name() + "  ▾")
+            state["sig"] = None
+        show_cost()
         # A failing shader shows through hookdial's per-shader status (controls() turns it into the message),
         # which clears once the shader loads; its last_error is never cleared, so it is not used here.
         published, _ = wall.look_published()
