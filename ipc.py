@@ -34,6 +34,23 @@ def literal_osd(args: tuple) -> tuple:
     return args
 
 
+# mpv's renderer does not recover from a graphics driver reset: it logs one of these and keeps playing to a
+# dead swapchain, so the picture stays black while the position keeps moving (seen with mpv 0.42, d3d11).
+GPU_LOST = ("0x887a0005",   # DXGI_ERROR_DEVICE_REMOVED ("The GPU device instance has been suspended")
+            "0x887a0006",   # DXGI_ERROR_DEVICE_HUNG
+            "0x887a0007",   # DXGI_ERROR_DEVICE_RESET
+            "0x887a0020",   # DXGI_ERROR_DRIVER_INTERNAL_ERROR
+            "VK_ERROR_DEVICE_LOST")
+
+
+def gpu_lost_text(msg: dict):
+    """The text of an mpv log-message event that says the graphics device was lost, else None."""
+    if msg.get("event") != "log-message" or msg.get("level") not in ("fatal", "error"):
+        return None
+    text = str(msg.get("text", ""))
+    return text.strip() if any(m in text for m in GPU_LOST) else None
+
+
 class MpvIpc:
     """Two ways to talk to mpv:
 
@@ -70,6 +87,7 @@ class MpvIpc:
         self._observe_ids = itertools.count(1)
         self.dropped = 0                                    # posts thrown away because mpv stopped reading
         self.bad_lines = 0                                  # lines from mpv that were not JSON objects
+        self.gpu_lost = None                                # mpv's message once its graphics device is lost
         self.alive = True
         threading.Thread(target=self._reader, daemon=True).start()
         threading.Thread(target=self._writer, daemon=True).start()
@@ -114,6 +132,8 @@ class MpvIpc:
                     if event == "property-change":
                         self._values[msg.get("name")] = (msg.get("data"), self._seq)
                     elif event:
+                        if self.gpu_lost is None and event == "log-message":
+                            self.gpu_lost = gpu_lost_text(msg)
                         count, _ = self._events.get(event, (0, 0))
                         self._events[event] = (count + 1, self._seq)
                     else:
@@ -190,6 +210,11 @@ class MpvIpc:
         """Ask mpv to push the current value of each property now and on every change."""
         for p in props:
             self.post("observe_property", next(self._observe_ids), p)
+
+    def watch_gpu(self) -> None:
+        """Ask mpv for its error messages (none in normal playback), so gpu_lost is set when the graphics
+        device is lost."""
+        self.post("request_log_messages", "error")
 
     def value(self, prop: str, default=None):
         """Latest pushed value of an observed property (never waits). None/default until known."""

@@ -1768,6 +1768,21 @@ class Wall:
                                  # past a large shader's compile (ArtCNN: about 15 s per pass, several passes can
                                  # compile one after another, also after playback has started)
 
+    def renderer_lost(self):
+        """Every tick. After a graphics driver reset mpv neither exits nor stops: it logs that its device was
+        lost and keeps playing to a dead window, black, while its position moves on (so look_stalls cannot see
+        it). Such players are ended and come back through the crash restart with a new device. A look that was
+        on is switched off first, since a shader too heavy for the card is a common cause of the reset."""
+        lost = [t for t in self.tiles if not t.failed and t.ipc and t.ipc.alive and t.ipc.gpu_lost]
+        if not lost:
+            return
+        if self.look["shader"]:
+            self.look_off(f"a graphics driver reset ({len(lost)} player(s) lost the graphics card)", "went black")
+        for t in lost:
+            log.warning("restarting a player that lost the graphics card (%s): %s", t.ipc.gpu_lost, t.path)
+            t.ipc.gpu_lost = None                # once per player, even if the kill takes a moment
+            t.proc.kill()                        # the crash restart brings it back
+
     def look_stalls(self, now: float):
         """Every tick while a look is on. After a driver reset a player may hang instead of exiting: its
         connection still answers but its picture and position stop. A player counts as stuck when mpv says it
@@ -2047,6 +2062,7 @@ class Wall:
                     t.ipc = MpvIpc(t.pipe, timeout=0, handshake=False)
                     t.ipc.observe("idle-active", "dwidth", "dheight", "video-params", "percent-pos",
                                   "time-pos", "duration", "pause", "eof-reached", "media-title", "core-idle")
+                    t.ipc.watch_gpu()
                     if self.hookdial:
                         t.ipc.observe(*looks.PROPS)
                     if t.mag:                # a restarted player starts at normal size
@@ -2145,6 +2161,7 @@ class Wall:
         self.show_update_notice()
         self.keep_in_sync(now)
         self.update_look()
+        self.renderer_lost()
         self.look_stalls(now)
         self.report_refused()
         fading =self.update_audio(min(0.05, now - self.last_tick))

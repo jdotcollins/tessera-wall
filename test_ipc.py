@@ -1,5 +1,20 @@
 """Unit tests for ipc.py helpers that need no running mpv. Run: python test_ipc.py"""
+from ipc import gpu_lost_text
 from ipc import literal_osd
+
+
+def test_gpu_lost_is_recognised_in_mpv_error_messages():
+    # what mpv 0.42 logged on this machine when dxcap -forcetdr reset the driver
+    removed = {"event": "log-message", "prefix": "vo/gpu-next/d3d11", "level": "fatal",
+               "text": "Couldn't resize swapchain: The GPU device instance has been suspended. Use "
+                       "GetDeviceRemovedReason to determine the appropriate action. (0x887a0005)\n"}
+    assert gpu_lost_text(removed).endswith("(0x887a0005)")
+    assert gpu_lost_text(dict(removed, level="error", text="vkQueueSubmit: VK_ERROR_DEVICE_LOST"))
+    # the per-frame error that follows, other errors, other levels and other events are not it
+    assert gpu_lost_text(dict(removed, level="error", text="GetBuffer: invalid call (0x887a0001)")) is None
+    assert gpu_lost_text(dict(removed, level="error", text="Failed to open file.mp4")) is None
+    assert gpu_lost_text(dict(removed, level="v")) is None
+    assert gpu_lost_text({"event": "property-change", "name": "x", "data": "0x887a0005"}) is None
 
 
 def test_show_text_is_literal():

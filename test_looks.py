@@ -328,6 +328,7 @@ class FakeIpc:
 
     def __init__(self):
         self.props = {"time-pos": 10.0, "core-idle": False}
+        self.gpu_lost = None
 
     def value(self, name):
         return self.props.get(name)
@@ -416,6 +417,37 @@ def test_paused_or_buffering_is_not_a_stall():
         t.ipc.props["core-idle"] = True              # paused, buffering a link, or at the end
     play(w, 5.5, 5 + 2 * S, moving=set())
     assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def lost_wall(n, shader):
+    import types
+    import wall
+    w = stall_wall(n, shader)
+    w.renderer_lost = types.MethodType(wall.Wall.renderer_lost, w)
+    return w
+
+
+def test_players_that_lost_the_graphics_card_are_restarted_and_the_look_switched_off():
+    # a driver reset: mpv keeps playing (the position moves) to a black window, so only its message tells
+    w = lost_wall(3, "C:/s/heavy.glsl")
+    w.renderer_lost()
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+    for t in w.tiles[:2]:
+        t.ipc.gpu_lost = "Couldn't resize swapchain: ... (0x887a0005)"
+    w.renderer_lost()
+    assert w.look["shader"] == "" and "went black" in w.said[0]
+    assert [t.proc.killed for t in w.tiles] == [True, True, False]
+    assert all(t.ipc.gpu_lost is None for t in w.tiles)
+    w.tiles[2].ipc.gpu_lost = "(0x887a0005)"         # a later one: restarted, nothing more to switch off
+    w.renderer_lost()
+    assert w.tiles[2].proc.killed and len(w.said) == 1
+
+
+def test_without_a_look_the_players_are_still_restarted():
+    w = lost_wall(2, "")
+    w.tiles[0].ipc.gpu_lost = "(0x887a0005)"
+    w.renderer_lost()
+    assert [t.proc.killed for t in w.tiles] == [True, False] and not w.said
 
 
 if __name__ == "__main__":
