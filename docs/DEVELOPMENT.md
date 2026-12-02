@@ -36,6 +36,7 @@ folder on the development PC still has the old name; nothing depends on it.
 | `looks.py` | Looks (V): finding shaders, the saved look in state.json, player options and hookdial commands, sliders from hookdial's published values |
 | `look_panel.py` | The Look panel: shader list, sliders, Reset; talks only to `Wall.set_look` / `set_look_value` / `reset_look` / `look_published` |
 | `vendor/hookdial/` | hookdial v0.1.2 (MIT), the mpv script every player loads for looks; how to update it is in `vendor/README.md` |
+| `data/shader-costs.json`, `tools/shader_costs.py` | GPU cost per frame of 228 common mpv shaders, measured on one GPU (RX 9070 XT) with hookdial's cost tool, classed light / medium / heavy against a 60 Hz frame budget; for the Look panel's cost warning (not used yet). To regenerate: run hookdial's `tests/tools/cost.ps1 -Dir <corpus>`, then `python tools/shader_costs.py` (its docstring has the options) with the same corpus |
 | `config.py` | Setting defaults (`SETTINGS` table), the user's TOML file, locating mpv |
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
 | `test_layout.py`, `test_config.py` | Unit tests; no display needed |

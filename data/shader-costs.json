@@ -1,0 +1,4698 @@
+{
+ "schema": 1,
+ "measured": {
+  "gpu": "AMD Radeon RX 9070 XT",
+  "driver": "32.0.32029.2010",
+  "mpv": "v0.42.0-38-gbcde6b93c",
+  "vo": "gpu-next",
+  "date": "2026-12-01",
+  "scenarios": {
+   "down": "1920x1080 video in a 640x360 window",
+   "up": "640x360 video in a 1280x720 window"
+  }
+ },
+ "note": "GPU time per frame measured on one GPU. Other GPUs and drivers differ; use these to compare shaders with each other, not as a promise.",
+ "thresholds_us": {
+  "light_below": 250,
+  "heavy_from": 1000,
+  "frame_budget_60hz": 16667
+ },
+ "shaders": [
+  {
+   "name": "Anime4K_Deblur_DoG",
+   "file": "Anime4K/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
+   "sha256": "d24499348ed515a9abd3efd6afd4849d3c952aac69e3bf4c03b6dc0559d5471f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 192.2,
+    "own_us": 191.9,
+    "peak_us": 43.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 37.9,
+    "own_us": 37.5,
+    "peak_us": 11.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Deblur_Original",
+   "file": "Anime4K/glsl/Deblur/Anime4K_Deblur_Original.glsl",
+   "sha256": "8fd49d93f2079617fcf121b30877bd49094a4e1b0609c1c3038873b80752fb03",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 692.1,
+    "own_us": 693.6,
+    "peak_us": 123.5,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 107.6,
+    "own_us": 109.8,
+    "peak_us": 20.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Denoise_Bilateral_Mean",
+   "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl",
+   "sha256": "48ec0cb087afaf0d2b92b848f45841aa152476f31cd3cf116f1381a087fcc70f",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 316.5,
+    "own_us": 319.1,
+    "peak_us": 291.2,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 42.1,
+    "own_us": 40.3,
+    "peak_us": 41.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Denoise_Bilateral_Median",
+   "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Median.glsl",
+   "sha256": "836d8ea1635088435f56db7837f000481afe185ca5955adc6ea5641679a2d69e",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 204.0,
+    "own_us": 212.5,
+    "peak_us": 157.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 30.7,
+    "own_us": 34.5,
+    "peak_us": 29.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Denoise_Bilateral_Mode",
+   "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mode.glsl",
+   "sha256": "9067c543a5bd2220c28a05022085ef511402ccc114a76112eabe4e3f7d350285",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 214.2,
+    "own_us": 216.7,
+    "peak_us": 152.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 32.4,
+    "own_us": 31.5,
+    "peak_us": 24.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Darken_Fast",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_Fast.glsl",
+   "sha256": "e48e560a2dd7fc3267e0494bbedb540600378eabaf8da74da605b0bdf5899a93",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 178.9,
+    "own_us": 185.0,
+    "peak_us": 80.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 104.4,
+    "own_us": 49.2,
+    "peak_us": 10.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Darken_HQ",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_HQ.glsl",
+   "sha256": "e50a89ce7c4c8e8c2487faa3a0a5950af0384c51a440482e5f2540c0fa39c7bd",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 270.9,
+    "own_us": 272.9,
+    "peak_us": 57.3,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 55.9,
+    "own_us": 50.2,
+    "peak_us": 11.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Darken_VeryFast",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Darken_VeryFast.glsl",
+   "sha256": "1d8ea6bdc53b733f5be293b3177069e7be16f4bdc8b182854d2b344cc8f19339",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 103.1,
+    "own_us": 115.0,
+    "peak_us": 35.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 47.0,
+    "own_us": 38.6,
+    "peak_us": 8.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Thin_Fast",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_Fast.glsl",
+   "sha256": "d725d210e3fbcc9c85202ef8df7e3ae405969ccde53454035dd927cde19ccf9b",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 199.8,
+    "own_us": 198.4,
+    "peak_us": 36.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 65.0,
+    "own_us": 56.9,
+    "peak_us": 10.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Thin_HQ",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_HQ.glsl",
+   "sha256": "4decfd6626cf5830630fa7b08dfc96df0f199b600937df7de8c6cbda059e7ab6",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 396.8,
+    "own_us": 396.3,
+    "peak_us": 76.7,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 80.4,
+    "own_us": 74.1,
+    "peak_us": 11.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Thin_VeryFast",
+   "file": "Anime4K/glsl/Experimental-Effects/Anime4K_Thin_VeryFast.glsl",
+   "sha256": "5dbdefeb7254daee261391dde8a5e5bea0c94bc9fa017444be89dbe79da2bdb4",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 133.5,
+    "own_us": 132.8,
+    "peak_us": 35.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 52.7,
+    "own_us": 47.3,
+    "peak_us": 9.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Clamp_Highlights",
+   "file": "Anime4K/glsl/Restore/Anime4K_Clamp_Highlights.glsl",
+   "sha256": "8c5fb67c76bed3021f8a27b050c3b97a6ac1b284f9ce91c04189015c354c0217",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 149.7,
+    "own_us": 150.4,
+    "peak_us": 44.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 34.4,
+    "own_us": 29.0,
+    "peak_us": 12.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_L",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_L.glsl",
+   "sha256": "bead2fca3a75eef0b8949d203ee3fcbcf8dfdb2bf3239580ec4c8eae80891f8b",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 10,
+    "total_us": 1521.9,
+    "own_us": 1522.0,
+    "peak_us": 249.8,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 214.7,
+    "own_us": 209.0,
+    "peak_us": 40.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_M",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
+   "sha256": "dd515c307d97d8e5c809f263dd94174cc5667b8c1299082cdff14e6ddfc8d4bc",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 821.2,
+    "own_us": 819.0,
+    "peak_us": 106.6,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 141.7,
+    "own_us": 137.7,
+    "peak_us": 19.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_S",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_S.glsl",
+   "sha256": "fca48f8322be4c7c5b14393a6eb6d733bbefffea0ca29694cb6c4b0335dad5ce",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 401.5,
+    "own_us": 403.8,
+    "peak_us": 106.8,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 71.9,
+    "own_us": 66.2,
+    "peak_us": 19.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_Soft_L",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_L.glsl",
+   "sha256": "9551ef8042de7636bf0eb8ffd2867b7f9d9a36a23c17eb117750bec9d9ba5317",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 10,
+    "total_us": 1476.0,
+    "own_us": 1479.2,
+    "peak_us": 206.2,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 214.0,
+    "own_us": 208.8,
+    "peak_us": 33.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_Soft_M",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_M.glsl",
+   "sha256": "df1cdc360d6fbfd51b6d6deec99aefb747d0de72cc1c0ff271cd48758a6a0c5a",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 810.9,
+    "own_us": 811.2,
+    "peak_us": 106.5,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 8,
+    "total_us": 144.6,
+    "own_us": 139.1,
+    "peak_us": 20.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_Soft_S",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_S.glsl",
+   "sha256": "17fe08df911bd7ae67235da8076701d51647a5fcacab8f1f1f042a1a85f0bb50",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 404.6,
+    "own_us": 405.6,
+    "peak_us": 108.4,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 72.7,
+    "own_us": 66.6,
+    "peak_us": 19.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_Soft_UL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_UL.glsl",
+   "sha256": "0b928787b80ef86aaf86cd416a309baf98d0f5d61c9a58217d8381e74ce3e533",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 5603.0,
+    "own_us": 5633.2,
+    "peak_us": 305.7,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 25,
+    "total_us": 784.1,
+    "own_us": 795.3,
+    "peak_us": 44.9,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_Soft_VL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_VL.glsl",
+   "sha256": "05a5063819673f68a9359450d560b05dee005067bde76f2daf10544a7c059f4e",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 3077.2,
+    "own_us": 3078.6,
+    "peak_us": 206.0,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 17,
+    "total_us": 407.5,
+    "own_us": 409.8,
+    "peak_us": 31.8,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_UL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_UL.glsl",
+   "sha256": "bb7587a4f97706613986db9b6e0f369d712145f61704eef407dfaa91e6f24a44",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 5331.7,
+    "own_us": 5363.3,
+    "peak_us": 305.6,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 25,
+    "total_us": 822.3,
+    "own_us": 827.2,
+    "peak_us": 45.0,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_CNN_VL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_CNN_VL.glsl",
+   "sha256": "da18324507c31947943a4401ddcaea669a027705c5d8f4675aeca8a671c2eea7",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 2885.9,
+    "own_us": 2896.0,
+    "peak_us": 206.0,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 17,
+    "total_us": 408.5,
+    "own_us": 410.8,
+    "peak_us": 31.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_GAN_UL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_GAN_UL.glsl",
+   "sha256": "620f4783d70c76fe7b618f4ed1fd5ce93535a1f88212c83b7c86ad0c216128a6",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 4624.3,
+    "own_us": 4643.1,
+    "peak_us": 398.4,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 662.3,
+    "own_us": 662.2,
+    "peak_us": 56.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Restore_GAN_UUL",
+   "file": "Anime4K/glsl/Restore/Anime4K_Restore_GAN_UUL.glsl",
+   "sha256": "ec20712dc42521ce64021205ac9ad323d5fe991462f926dc737500459e5d737c",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 4090.7,
+    "own_us": 4116.5,
+    "peak_us": 400.6,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 649.5,
+    "own_us": 652.4,
+    "peak_us": 56.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Denoise_CNN_x2_L",
+   "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_L.glsl",
+   "sha256": "6639874f2a5d81b8b64eaaf94b717c4dafd98ce24cf73534714f7442dad73b78",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 29.2,
+    "own_us": 34.0,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 11,
+    "total_us": 179.9,
+    "own_us": 279.1,
+    "peak_us": 55.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Denoise_CNN_x2_M",
+   "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_M.glsl",
+   "sha256": "ca51390eabca94ed3e1d9b40dc15b34045cc966f232ba9490ae0b4c1834d94f6",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 36.6,
+    "own_us": 34.9,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 10,
+    "total_us": 110.0,
+    "own_us": 208.9,
+    "peak_us": 56.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Denoise_CNN_x2_S",
+   "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_S.glsl",
+   "sha256": "c0ee64fe63588c706ca8ac5a426836a269dc4d8f9d78ec8fde68463406b19c11",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 32.2,
+    "own_us": 34.3,
+    "peak_us": 35.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 40.2,
+    "own_us": 139.2,
+    "peak_us": 56.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Denoise_CNN_x2_UL",
+   "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_UL.glsl",
+   "sha256": "b509f8ec8932427c95b370ff0a8135b25308522a5ef127ce563714914a32f531",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 32.4,
+    "own_us": 34.3,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 753.7,
+    "own_us": 852.6,
+    "peak_us": 55.5,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Denoise_CNN_x2_VL",
+   "file": "Anime4K/glsl/Upscale+Denoise/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl",
+   "sha256": "a0d50717724cd5c0ad5130d2a8fec6a837ba250190039f71b933f61d953cad04",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 33.6,
+    "own_us": 34.5,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 389.8,
+    "own_us": 489.3,
+    "peak_us": 55.5,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_3DGraphics_AA_Upscale_x2_US",
+   "file": "Anime4K/glsl/Upscale/Anime4K_3DGraphics_AA_Upscale_x2_US.glsl",
+   "sha256": "c9a56a9744706bbe4a55380832a226152fe67e70923d4dacf5be427ba6acd544",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 551.3,
+    "own_us": 487.0,
+    "peak_us": 123.7,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 21.2,
+    "own_us": 120.2,
+    "peak_us": 56.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_3DGraphics_Upscale_x2_US",
+   "file": "Anime4K/glsl/Upscale/Anime4K_3DGraphics_Upscale_x2_US.glsl",
+   "sha256": "7a2d63079532a16a89b11e5e16ed65c490c5e75dc020a2e4e85cc769cac8d322",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 564.6,
+    "own_us": 495.6,
+    "peak_us": 123.8,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 19.1,
+    "own_us": 118.8,
+    "peak_us": 56.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_AutoDownscalePre_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_AutoDownscalePre_x2.glsl",
+   "sha256": "9141668ced0b26512253e6396e805820716f35b57c92950d9da489f8b96a7ba4",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 62.3,
+    "own_us": 179.6,
+    "peak_us": 115.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 10.6,
+    "own_us": 28.3,
+    "peak_us": 20.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_AutoDownscalePre_x4",
+   "file": "Anime4K/glsl/Upscale/Anime4K_AutoDownscalePre_x4.glsl",
+   "sha256": "dadb7b713cfa1d810c55b5deff616072f3390e546fed1e6a54f80ea555f7b95d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 70.6,
+    "own_us": 184.5,
+    "peak_us": 117.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 12.2,
+    "own_us": 28.4,
+    "peak_us": 20.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_CNN_x2_L",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_L.glsl",
+   "sha256": "120f62fd293bb949c746d0c9986b6b6a8eecebfd49b0db8e139103b5f459234a",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 33.9,
+    "own_us": 34.5,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 11,
+    "total_us": 186.6,
+    "own_us": 285.2,
+    "peak_us": 55.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_CNN_x2_M",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
+   "sha256": "249dc3be467f556ed3361deea79f42bac1ae57456c22588c2cc3c2ee8808909c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 30.7,
+    "own_us": 34.0,
+    "peak_us": 35.1,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 10,
+    "total_us": 115.9,
+    "own_us": 215.1,
+    "peak_us": 56.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_CNN_x2_S",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_S.glsl",
+   "sha256": "90b65a4f36950852a34e5f12beb179fafed59fa8d911887e0f5f184337998edf",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 76.4,
+    "own_us": 35.9,
+    "peak_us": 41.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 41.5,
+    "own_us": 141.0,
+    "peak_us": 55.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_CNN_x2_UL",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_UL.glsl",
+   "sha256": "f6ff0c7ba1c6e586a51ba1f8b0aa5cfe5cbee3de7d34aea22a3106809c45ec01",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 76.0,
+    "own_us": 33.8,
+    "peak_us": 35.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 740.1,
+    "own_us": 840.0,
+    "peak_us": 55.3,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_CNN_x2_VL",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_VL.glsl",
+   "sha256": "ff9028a58aac9ad470ecbe379c1accf72443b348fa59eac7af1f091e333c733e",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 72.0,
+    "own_us": 33.4,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 395.3,
+    "own_us": 494.2,
+    "peak_us": 56.0,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_DTD_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_DTD_x2.glsl",
+   "sha256": "3affea16ff7700d42c25f27fba4e85015ed4d985c7f773f968837e6ad4748d4c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 127.8,
+    "own_us": 87.9,
+    "peak_us": 34.1,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 163.5,
+    "own_us": 262.4,
+    "peak_us": 56.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Deblur_DoG_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Deblur_DoG_x2.glsl",
+   "sha256": "5646f119f497f4c2c91267794f8b807823dc5833c233694e3c0a13916264066f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 104.6,
+    "own_us": 61.3,
+    "peak_us": 33.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 5.6,
+    "own_us": 104.6,
+    "peak_us": 56.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Deblur_Original_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Deblur_Original_x2.glsl",
+   "sha256": "8eeea23f935d525ab3dced29c9a44e47c702d0c56c9258d3cda701285213b15b",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 760.3,
+    "own_us": 736.4,
+    "peak_us": 126.9,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 57.1,
+    "own_us": 157.0,
+    "peak_us": 56.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_DoG_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_DoG_x2.glsl",
+   "sha256": "13e204278f400c850e7a9f4df8bc9956e979ae01bf7a3d55d86c3f9debecb39d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 21.7,
+    "own_us": 62.4,
+    "peak_us": 34.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 6.0,
+    "own_us": 104.6,
+    "peak_us": 56.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x2_M",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x2_M.glsl",
+   "sha256": "27243da5e47f86a4c37ffc4b40a0da9c8f5eeec4b6d8c0dfc43067bb4c6813de",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.0,
+    "peak_us": 34.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 24,
+    "total_us": 431.1,
+    "own_us": 531.9,
+    "peak_us": 116.4,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x2_S",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x2_S.glsl",
+   "sha256": "e72efda76dd1c67d14e55d895be3380f00472d112f2208f886ea825c69b0cccd",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.5,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 254.3,
+    "own_us": 354.3,
+    "peak_us": 78.7,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x3_L",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x3_L.glsl",
+   "sha256": "d9bce02d6f1f44a9cfacc8cbcd246f4e2e9bb32a2d5d7e63bcfdb8e73a4d332b",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.3,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 33,
+    "total_us": 1227.8,
+    "own_us": 1328.8,
+    "peak_us": 306.2,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x3_VL",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x3_VL.glsl",
+   "sha256": "6c9b600ce4569fd1cae5214460d515a8d947a5fa71b902eb99a9fb925f4b016b",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.3,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 50,
+    "total_us": 2223.7,
+    "own_us": 2322.7,
+    "peak_us": 385.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x4_UL",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x4_UL.glsl",
+   "sha256": "7213b61006923f25179a1badbfea339b9f2ef03a9e4ffa29792c1db9b8f4b79e",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.0,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 60,
+    "total_us": 1324.6,
+    "own_us": 1425.6,
+    "peak_us": 58.9,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_GAN_x4_UUL",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x4_UUL.glsl",
+   "sha256": "079fe30470cc2ffb2c4d0d663533c589e23a283d7d02b313d44d769155ad6726",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.6,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 60,
+    "total_us": 1578.6,
+    "own_us": 1678.2,
+    "peak_us": 91.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "Anime4K_Upscale_Original_x2",
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_Original_x2.glsl",
+   "sha256": "5f126010bc7c67924dcc2f590b794f9afb7cf4d1fd3ecfb38eeb17542bb236e4",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 766.9,
+    "own_us": 741.4,
+    "peak_us": 123.2,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 7,
+    "total_us": 58.0,
+    "own_us": 157.0,
+    "peak_us": 56.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Upscale_Shader",
+   "file": "Anime4K/tensorflow/Upscale_Shader.glsl",
+   "sha256": "6953a81270e2c5797f4c3d356be3ab9c1eb34a2b7c4a161e4cc2701256afd56f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.0,
+    "own_us": 34.1,
+    "peak_us": 34.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 12,
+    "total_us": 135.0,
+    "own_us": 234.5,
+    "peak_us": 56.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F16",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F16.glsl",
+   "sha256": "33d06265dcc83f0e521aa7343571022b3d76c9c4b05f98b61f75a5efd67bd921",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 628.1,
+    "own_us": 735.7,
+    "peak_us": 125.3,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F16_DN",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F16_DN.glsl",
+   "sha256": "7f6c52dc8da0b01b219824b6e11f7d61ac70674b7f2fd9ebfbce1eee260dc1b2",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 574.3,
+    "own_us": 685.2,
+    "peak_us": 125.9,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F16_DS",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F16_DS.glsl",
+   "sha256": "b708e618b48e1b8f99b3ddc83a9cd2be264bac2e5249d7f68c54b47c09540869",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 569.7,
+    "own_us": 679.9,
+    "peak_us": 125.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F32",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F32.glsl",
+   "sha256": "45352b79e53b06378a47d82201f65609ae66f698000d3f1710d42ea5bef90288",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 5318.0,
+    "own_us": 5383.9,
+    "peak_us": 1108.2,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F32_DN",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F32_DN.glsl",
+   "sha256": "9eb5fe4d4448bfeaa3752c733b6a17f815dce612809a55df5ee64aa670871d83",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 4958.1,
+    "own_us": 5029.0,
+    "peak_us": 1208.8,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "ArtCNN_C4F32_DS",
+   "file": "ArtCNN/GLSL/ArtCNN_C4F32_DS.glsl",
+   "sha256": "e7e7adbec118c8f5547dbadac25b0ab96e7944c57f7022324985ca415dc84bd0",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 4987.9,
+    "own_us": 5057.2,
+    "peak_us": 1179.9,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "ArtCNN_R4F32_YCbCr",
+   "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr.glsl",
+   "sha256": "c4771903b54fe2b69c3aeaeb668c9067d22b6594f720f06033f89198b6674c96",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 43318.2,
+    "own_us": 43510.6,
+    "peak_us": 3658.8,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 12594.6,
+    "own_us": 12709.2,
+    "peak_us": 1392.8,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "ArtCNN_R4F32_YCbCr_DN",
+   "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr_DN.glsl",
+   "sha256": "775fe00b0bad0a894b15b0c25b4aa3ec8653a5417f8a3e5cde63dae601ca26a6",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 43418.6,
+    "own_us": 43611.6,
+    "peak_us": 3650.1,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 12199.5,
+    "own_us": 12315.6,
+    "peak_us": 1277.0,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "ArtCNN_R4F32_YCbCr_DS",
+   "file": "ArtCNN/GLSL/Experiments/ArtCNN_R4F32_YCbCr_DS.glsl",
+   "sha256": "f94fef946fd0989b1591514de7f229f84e87b70e05ddfbe529cacad8d220e951",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 43829.5,
+    "own_us": 44022.3,
+    "peak_us": 3658.9,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 14032.1,
+    "own_us": 14146.6,
+    "peak_us": 1342.7,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "FSRCNNX_x2_16-0-4-1",
+   "file": "FSRCNNX/FSRCNNX_x2_16-0-4-1.glsl",
+   "sha256": "d5a24a271e5d9a3f7f7a053b150c460a44c25b3cf7f770857d57cc3a2e1c9965",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 27,
+    "total_us": 669.3,
+    "own_us": 784.3,
+    "peak_us": 82.4,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "FSRCNNX_x2_8-0-4-1",
+   "file": "FSRCNNX/FSRCNNX_x2_8-0-4-1.glsl",
+   "sha256": "e800dbc5c1c95185cc82216c597724533ff5f2880179f256eef600f03e8dc2ae",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 15,
+    "total_us": 208.1,
+    "own_us": 323.5,
+    "peak_us": 78.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "guided",
+   "file": "an3223/guided.glsl",
+   "sha256": "c151b566023caab8b860f7f8e6e48f2c50114b387d76e7610691df3cd8dc6144",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 28,
+    "total_us": 440.7,
+    "own_us": 481.2,
+    "peak_us": 44.2,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 28,
+    "total_us": 121.2,
+    "own_us": 116.0,
+    "peak_us": 10.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "guided_fast",
+   "file": "an3223/guided_fast.glsl",
+   "sha256": "eea9c8e604cfb8460a48f59855de683744fb66fd1e55262a6dcd6ffa46f4b59b",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 144.7,
+    "own_us": 185.9,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 26,
+    "total_us": 79.5,
+    "own_us": 72.5,
+    "peak_us": 8.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "guided_s",
+   "file": "an3223/guided_s.glsl",
+   "sha256": "c90b3fe5711c3a32a081206cfd41a57a928b2a98ac0e044989411b9e0bc68279",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 277.1,
+    "own_us": 318.5,
+    "peak_us": 36.9,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 90.6,
+    "own_us": 85.7,
+    "peak_us": 8.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "guided_s_fast",
+   "file": "an3223/guided_s_fast.glsl",
+   "sha256": "a3a952df46264b6b5802a705ff7d46fbe022cdbc0ea3a3ea2d603f7f9b383bfb",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 103.0,
+    "own_us": 148.9,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 18,
+    "total_us": 65.8,
+    "own_us": 62.3,
+    "peak_us": 8.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "hdeband",
+   "file": "an3223/hdeband.glsl",
+   "sha256": "bcca060b5bf46caf7dac7b74392bc2817b9cc3d4fc5fcade49af35e2b0432b3d",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 546.0,
+    "own_us": 603.6,
+    "peak_us": 478.1,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 91.8,
+    "own_us": 87.8,
+    "peak_us": 65.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans",
+   "file": "an3223/nlmeans.glsl",
+   "sha256": "25eafbf1d743342fd8c531ed27cb0b8d23cd4bba2f244c6a0afd3c4931e91e21",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 700.8,
+    "own_us": 754.7,
+    "peak_us": 286.1,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 156.2,
+    "own_us": 151.2,
+    "peak_us": 50.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_light",
+   "file": "an3223/nlmeans_light.glsl",
+   "sha256": "f2ccb53072e0d42699e285a0dee7ce7980fc58173531e4d7292aff5ab7106e4b",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 731.5,
+    "own_us": 773.5,
+    "peak_us": 286.4,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 162.3,
+    "own_us": 155.3,
+    "peak_us": 50.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_light_sharpen_denoise",
+   "file": "an3223/nlmeans_light_sharpen_denoise.glsl",
+   "sha256": "caeeedd65f7a093862e35ff751c1beacadba4743ef53c83db90ce02c4e8fd11c",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 744.8,
+    "own_us": 788.5,
+    "peak_us": 271.4,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 147.6,
+    "own_us": 141.1,
+    "peak_us": 42.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_light_sharpen_only",
+   "file": "an3223/nlmeans_light_sharpen_only.glsl",
+   "sha256": "3250cd3b1dbb47d1655bada2f440bb928615fba56eecc36026b2897eeac97809",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 740.6,
+    "own_us": 784.7,
+    "peak_us": 273.0,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 148.4,
+    "own_us": 141.4,
+    "peak_us": 42.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_light_temporal",
+   "file": "an3223/nlmeans_light_temporal.glsl",
+   "sha256": "7d6584b627c02a490bb08ac872d5f2e0820709419e40e2c989c98dd83143387a",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 2485.8,
+    "own_us": 2535.0,
+    "peak_us": 1991.2,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 413.3,
+    "own_us": 407.9,
+    "peak_us": 287.7,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nlmeans_light_temporal_sharpen_denoise",
+   "file": "an3223/nlmeans_light_temporal_sharpen_denoise.glsl",
+   "sha256": "c03f3f827e645f075a315bf4e10b587490475d8b43fe7409d025865b8652afc6",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 2363.8,
+    "own_us": 2439.0,
+    "peak_us": 2201.3,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 424.3,
+    "own_us": 416.4,
+    "peak_us": 297.4,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nlmeans_sharpen_denoise",
+   "file": "an3223/nlmeans_sharpen_denoise.glsl",
+   "sha256": "141d629ae4dde9a9f14353d1dc0ccf38e7b80e73629bccfa6289b6112cb8ba39",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 746.2,
+    "own_us": 789.3,
+    "peak_us": 271.0,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 152.1,
+    "own_us": 143.6,
+    "peak_us": 43.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_sharpen_only",
+   "file": "an3223/nlmeans_sharpen_only.glsl",
+   "sha256": "d59751de1040f16f2fd8dd78b630037be6a262f1b599ed6a00b0be5116597bfc",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 699.1,
+    "own_us": 752.7,
+    "peak_us": 271.3,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 147.0,
+    "own_us": 141.7,
+    "peak_us": 42.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nlmeans_temporal",
+   "file": "an3223/nlmeans_temporal.glsl",
+   "sha256": "b6014ef93534fe212668d675b2a8a100781dc94f8af3c8067e2318eb4ded2860",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 2365.2,
+    "own_us": 2425.3,
+    "peak_us": 1986.6,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 413.9,
+    "own_us": 409.8,
+    "peak_us": 287.4,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nlmeans_temporal_sharpen_denoise",
+   "file": "an3223/nlmeans_temporal_sharpen_denoise.glsl",
+   "sha256": "89406c35608823837a085c9bf9c409aaecf11864d0d12530d062e99bd73d7e24",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 2743.5,
+    "own_us": 2788.9,
+    "peak_us": 2197.3,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 406.6,
+    "own_us": 405.0,
+    "peak_us": 296.9,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "bDim-35",
+   "file": "bShaders/A-pack/mpv/bDim-35.hook",
+   "sha256": "e42728c9011c8f8b8f292a1628cf614b5f1f576291adc2562f6148301afb39ae",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 29.7,
+    "own_us": 70.0,
+    "peak_us": 36.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 9.7,
+    "own_us": 8.7,
+    "peak_us": 9.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "bLift",
+   "file": "bShaders/A-pack/mpv/bLift.hook",
+   "sha256": "e8a2281b199d44309ddd64c670f8dd6217bd1dae5a1f256e8436626288caab3f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 28.2,
+    "own_us": 69.6,
+    "peak_us": 35.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 11.3,
+    "own_us": 8.7,
+    "peak_us": 9.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "deContrast",
+   "file": "bShaders/A-pack/mpv/deContrast.glsl",
+   "sha256": "3bb7ce5e02e9c4a9c8c99ae2ee5841dd2325c0935cc6fcb3b5fe0116764f3b2d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 21.9,
+    "own_us": 68.4,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 8.3,
+    "own_us": 8.7,
+    "peak_us": 10.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "sCurve.hk",
+   "file": "bShaders/A-pack/mpv/sCurve.hk.glsl",
+   "sha256": "861531af124afbdf4d1e8a6529e255fa06f1b6c632b018c081331907602c178e",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 27.0,
+    "own_us": 69.7,
+    "peak_us": 35.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 10.6,
+    "own_us": 8.9,
+    "peak_us": 10.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "vibrance-15",
+   "file": "bShaders/A-pack/mpv/vibrance-15.hook",
+   "sha256": "429e282c7301d06df357072e69ff5cc8b745e78042239db1525a7d906667cea6",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 72.7,
+    "own_us": 69.9,
+    "peak_us": 35.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 8.1,
+    "own_us": 8.9,
+    "peak_us": 9.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "CrossHatch.hook",
+   "file": "bShaders/Effects/CrossHatch.hook.glsl",
+   "sha256": "3ed7ef681a92105482f18c3a09952c3ed3cd38d36db4a3555e600625d55b6707",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 20.0,
+    "own_us": 38.3,
+    "peak_us": 20.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 39.3,
+    "own_us": 111.3,
+    "peak_us": 71.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "dots.hook",
+   "file": "bShaders/Effects/dots.hook.glsl",
+   "sha256": "3cba73b363755bf9231b1a52fc81fc24c151739c05a3d81ab647a48a0f86d563",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 33.9,
+    "own_us": 29.1,
+    "peak_us": 30.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 8.8,
+    "own_us": 4.0,
+    "peak_us": 4.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "grain",
+   "file": "bShaders/FilmGrain_Noise/mpv/grain.glsl",
+   "sha256": "38ad9cfa8f02f8aaec9632125b1c987fe881869547a7c22b492ab45af53f6da9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 21.8,
+    "own_us": 38.8,
+    "peak_us": 20.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 39.1,
+    "own_us": 111.5,
+    "peak_us": 71.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "grain_luma",
+   "file": "bShaders/FilmGrain_Noise/mpv/grain_luma.glsl",
+   "sha256": "e0a56c3fe1d014590519056fe51af180d1e6f47038c1e5fdf6db9efe242cdc3a",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 35.3,
+    "own_us": 31.1,
+    "peak_us": 31.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 5.4,
+    "own_us": 4.6,
+    "peak_us": 5.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "blurGauss.hook",
+   "file": "bShaders/blur/blurGauss.hook.glsl",
+   "sha256": "219cbb0dd6b5b8e8c8a6aa50b838c905ecc2878982e6d1d20cef02d30502f99d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 125.3,
+    "own_us": 122.7,
+    "peak_us": 45.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 18.1,
+    "own_us": 21.0,
+    "peak_us": 12.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "blurGaussR.hook",
+   "file": "bShaders/blur/blurGaussR.hook.glsl",
+   "sha256": "d35371dc39cdddbd032fa3a5153efd733d51e3c2f21e7630344c71aefc9cd00c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 34.0,
+    "own_us": 46.6,
+    "peak_us": 17.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 3.5,
+    "own_us": 15.3,
+    "peak_us": 9.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "gSmooth.hook",
+   "file": "bShaders/blur/gSmooth.hook.glsl",
+   "sha256": "9be8b4e2fa37d3bf40b9c2fd127c5bc2ceebb1cc59f6550efbad091647b95fad",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 73.6,
+    "own_us": 71.8,
+    "peak_us": 37.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 8.6,
+    "own_us": 10.2,
+    "peak_us": 11.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Sobel_Edge.hook",
+   "file": "bShaders/edge/Sobel_Edge.hook.glsl",
+   "sha256": "09f821a97e6ee60357134a5f959efdb22ea39a91aecf883f01c3c87f1d0b899a",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 55.3,
+    "own_us": 78.0,
+    "peak_us": 30.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 54.6,
+    "own_us": 127.0,
+    "peak_us": 71.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Ex_texture.hook",
+   "file": "bShaders/mpv/Ex_texture.hook.glsl",
+   "sha256": "192c4d7c969a6608f93093edb1fe8b3f5ce9ca1753cbe75d085c32a5b1d2c5af",
+   "class": null,
+   "down": {
+    "status": "failed",
+    "class": null,
+    "error": "Error while parsing TEXTURE body: must be a valid hexadecimal sequence!"
+   },
+   "up": {
+    "status": "failed",
+    "class": null,
+    "error": "Error while parsing TEXTURE body: must be a valid hexadecimal sequence!"
+   }
+  },
+  {
+   "name": "NoChroma",
+   "file": "bShaders/mpv/NoChroma.hook",
+   "sha256": "80486bcba16ddfab21d974af6d3a71ce997d336c0c280403d9e2a8afb5f0564f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 11.2,
+    "own_us": 7.4,
+    "peak_us": 7.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 0.8,
+    "own_us": 1.5,
+    "peak_us": 1.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "bSat.hook",
+   "file": "bShaders/mpv/bSat.hook.glsl",
+   "sha256": "e3ae484a204190b0be7b6125b8020a8dc17ccdf409ed1b16dd5eb829b57f7a68",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 71.3,
+    "own_us": 69.5,
+    "peak_us": 35.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 7.8,
+    "own_us": 9.0,
+    "peak_us": 9.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "bShadows_next",
+   "file": "bShaders/mpv/bShadows_next.hook",
+   "sha256": "ae560e162fec899a9fac6d437cd9fb1eb078488359a12f6ea0c07f850060278c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 69.4,
+    "own_us": 69.0,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 7.4,
+    "own_us": 8.9,
+    "peak_us": 9.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "bSide.hook",
+   "file": "bShaders/mpv/bSide.hook.glsl",
+   "sha256": "73935290eb4505080f57404ebbb812dbfcb009ce4b83c6919e70970eca6e495f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 71.8,
+    "own_us": 70.2,
+    "peak_us": 36.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 11.6,
+    "own_us": 9.0,
+    "peak_us": 10.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "bw.hook",
+   "file": "bShaders/mpv/bw.hook.glsl",
+   "sha256": "89bc9615419679449882ced53dc3117bdf05294ea8581a0bc699d05f96d22782",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 74.0,
+    "own_us": 69.9,
+    "peak_us": 35.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 14.2,
+    "own_us": 8.8,
+    "peak_us": 10.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "cs_wkgroups.hook",
+   "file": "bShaders/mpv/cs_wkgroups.hook.glsl",
+   "sha256": "b218222513bc411cfa8c0adf2a540aba42a0d87cf79ad939dd5a4df22c05aa11",
+   "class": null,
+   "down": {
+    "status": "failed",
+    "class": null,
+    "error": "Error while parsing COMPUTE!"
+   },
+   "up": {
+    "status": "failed",
+    "class": null,
+    "error": "Error while parsing COMPUTE!"
+   }
+  },
+  {
+   "name": "bw-4.hook",
+   "file": "bShaders/mpv/lut/bw-4.hook.glsl",
+   "sha256": "4c0afb94a27099fb467808cdb0a152e16a694e3fba4f1798f2d28c12bf065c5c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 73.9,
+    "own_us": 71.0,
+    "peak_us": 36.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 13.9,
+    "own_us": 10.1,
+    "peak_us": 11.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "clut_id4",
+   "file": "bShaders/mpv/lut/clut_id4.hook",
+   "sha256": "ad3eb6cbda419ef8402f5947fee69aea8b72c92b790586578f5d72d25abe8ba9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 72.1,
+    "own_us": 70.6,
+    "peak_us": 36.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 10.4,
+    "own_us": 10.1,
+    "peak_us": 11.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "kodachrome-9.hook",
+   "file": "bShaders/mpv/lut/kodachrome-9.hook.glsl",
+   "sha256": "757a82c0984e4fb864d796551f9a473f7934675680357e38752c431cad755c0b",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 74.2,
+    "own_us": 71.2,
+    "peak_us": 37.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 7.3,
+    "own_us": 9.8,
+    "peak_us": 11.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "sepia_paint-4.hook",
+   "file": "bShaders/mpv/lut/sepia_paint-4.hook.glsl",
+   "sha256": "5a988830e85e636a9cb61b3e87f636669e7bcbaa9c099ed70418cd519677182c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 70.4,
+    "own_us": 70.3,
+    "peak_us": 36.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 7.5,
+    "own_us": 9.8,
+    "peak_us": 11.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "Test_HW_Linear_Sampling",
+   "file": "bShaders/test_linearSampling/Test_HW_Linear_Sampling.hook",
+   "sha256": "d27fd926f813c4bd23f97feb77809b82128d1e5c660178b269b1783ff6e68bb3",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 68.2,
+    "own_us": 69.1,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 5.6,
+    "own_us": 9.2,
+    "peak_us": 10.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "SSimSuperRes",
+   "file": "gist-2364ffa6e81540f29cb7ab4c9bc05b6b/SSimSuperRes.glsl",
+   "sha256": "f44eb3cf7d7335658a64c087bbbba6c6f870dad2f017b44ce000d1be89ae6480",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 13.0,
+    "own_us": 31.3,
+    "peak_us": 18.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 218.3,
+    "own_us": 290.0,
+    "peak_us": 127.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "SSimDownscaler",
+   "file": "gist-36508af3ffc84410fe39761d6969be10/SSimDownscaler.glsl",
+   "sha256": "883a0acfa0f478d93b401b07999c2c9e5bf0cef285787b42e727a4a8b594559c",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 125.6,
+    "own_us": 146.1,
+    "peak_us": 46.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 35.3,
+    "own_us": 107.1,
+    "peak_us": 57.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "FSR",
+   "file": "gist-82219c545228d70c5604f865ce0b0ce5/FSR.glsl",
+   "sha256": "da0ef900341515d35993d90f5f5f01e3df45f9148615e725a783488198ede675",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 16.0,
+    "own_us": 135.6,
+    "peak_us": 82.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "adaptive-sharpen",
+   "file": "gist-8a77e4eb8276753b54bb94c1c50c317e/adaptive-sharpen.glsl",
+   "sha256": "126e0027f738c3e1032bcc7e7ae3b31744cb45b022dd48061acacd2dd891d397",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 95.6,
+    "own_us": 73.2,
+    "peak_us": 37.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 121.4,
+    "own_us": 194.1,
+    "peak_us": 111.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "KrigBilateral",
+   "file": "gist-a015fc885d5c22e6891820ad89555637/KrigBilateral.glsl",
+   "sha256": "362e3c5dfebc40f1cc0b741a7f156660c9a9e87dacd9b449d816cca6a8e03632",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 347.4,
+    "own_us": 481.6,
+    "peak_us": 416.0,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 52.3,
+    "own_us": 82.1,
+    "peak_us": 56.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "CAS-scaled",
+   "file": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS-scaled.glsl",
+   "sha256": "d3aeef03c2016359a85438a79de3d371537048e7304843f59d40856f53291b6b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 106.3,
+    "peak_us": 82.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "CAS",
+   "file": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS.glsl",
+   "sha256": "eb7329c99138217ae2dc51401f9215ade28465f0324516307a7454642fc57bc6",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 92.7,
+    "own_us": 64.3,
+    "peak_us": 37.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 4.7,
+    "own_us": 12.4,
+    "peak_us": 9.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x4",
+   "file": "mpv-prescalers/compute/nnedi3-nns128-win8x4.hook",
+   "sha256": "e8be269ac41c0344e169b4e36309a7cc949be12f11c38fb7f74c4c58c3b4ed94",
+   "class": "heavy",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 34.9,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 1040.2,
+    "own_us": 1143.1,
+    "peak_us": 707.0,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x6",
+   "file": "mpv-prescalers/compute/nnedi3-nns128-win8x6.hook",
+   "sha256": "61bb55c4bde5c480592cb1ead6a7f5c7958024197f4540830926b2fd25454834",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 2081.8,
+    "own_us": 2185.3,
+    "peak_us": 1405.0,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x4",
+   "file": "mpv-prescalers/compute/nnedi3-nns16-win8x4.hook",
+   "sha256": "6e79a13826abdccb40ecd6e34548e56fc38f4974cb8aafb09d65309a9b961ca9",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 85.5,
+    "own_us": 186.0,
+    "peak_us": 83.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x6",
+   "file": "mpv-prescalers/compute/nnedi3-nns16-win8x6.hook",
+   "sha256": "e6b2ba9b3d60b418fd8f4c67201091a2baa1d5c333387576efe727afa63f26ff",
+   "class": "light",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 37.2,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 133.9,
+    "own_us": 233.3,
+    "peak_us": 117.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x4",
+   "file": "mpv-prescalers/compute/nnedi3-nns256-win8x4.hook",
+   "sha256": "8577e3dc99d76e34579dd3f0b4a68c32a1ee56be1756c8453b950e88d1d2fdaf",
+   "class": "heavy",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 36.1,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 1974.4,
+    "own_us": 2073.5,
+    "peak_us": 1367.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x6",
+   "file": "mpv-prescalers/compute/nnedi3-nns256-win8x6.hook",
+   "sha256": "cfebc1cc1f26cff9917753b376ac2766267bd95656684660323fc60964fb8c2e",
+   "class": "heavy",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 39.7,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 4126.3,
+    "own_us": 4227.3,
+    "peak_us": 2766.8,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x4",
+   "file": "mpv-prescalers/compute/nnedi3-nns32-win8x4.hook",
+   "sha256": "3293bc7be87efc705ba6863a3decefa568ede88c49c9bec1bedbc43eb03370aa",
+   "class": "light",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 34.8,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 186.1,
+    "own_us": 292.5,
+    "peak_us": 151.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x6",
+   "file": "mpv-prescalers/compute/nnedi3-nns32-win8x6.hook",
+   "sha256": "2c6e33747ff795f5b350769856a46ab0a2b9c0f8f89553b34ed0dd36563b0d2a",
+   "class": "medium",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 39.5,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 300.0,
+    "own_us": 406.9,
+    "peak_us": 217.8,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x4",
+   "file": "mpv-prescalers/compute/nnedi3-nns64-win8x4.hook",
+   "sha256": "c4171e33b75709ae4c13f5013e89c213ee8a7e34604eea55cfce67c7a08946e1",
+   "class": "medium",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 38.3,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 525.6,
+    "own_us": 631.8,
+    "peak_us": 365.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x6",
+   "file": "mpv-prescalers/compute/nnedi3-nns64-win8x6.hook",
+   "sha256": "3dcc9161285d90528849068088e2b39445004a5944cdaa4420db2898fbf10275",
+   "class": "medium",
+   "down": {
+    "status": "ambiguous",
+    "passes": 0,
+    "total_us": 38.2,
+    "own_us": 0.0,
+    "peak_us": 0.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 835.1,
+    "own_us": 939.0,
+    "peak_us": 567.3,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ravu-3x-r2-rgb",
+   "file": "mpv-prescalers/compute/ravu-3x-r2-rgb.hook",
+   "sha256": "541e5e8e35ebca3a93cccbcf40bfef235ce136a711a458a5dd6d6fead5e6686f",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 69.0,
+    "own_us": 34.6,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-3x-r2-yuv",
+   "file": "mpv-prescalers/compute/ravu-3x-r2-yuv.hook",
+   "sha256": "2d6b25d1ebb983cc717640ff08141e5551678f0bea63193a1331ac6d5a5c7397",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 70.9,
+    "own_us": 149.1,
+    "peak_us": 116.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 10.8,
+    "own_us": 28.8,
+    "peak_us": 20.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-3x-r2",
+   "file": "mpv-prescalers/compute/ravu-3x-r2.hook",
+   "sha256": "69232362b69f33b4ae64c79d8230d5f52b10b8a3565f10e5750e1d8755e36d28",
+   "class": "none",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-3x-r3-rgb",
+   "file": "mpv-prescalers/compute/ravu-3x-r3-rgb.hook",
+   "sha256": "1872cde6185ba0f9921ec1ece22f1c6af3cee4b371aa6becaaa33cd53b02625e",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 34.6,
+    "own_us": 34.9,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-3x-r3-yuv",
+   "file": "mpv-prescalers/compute/ravu-3x-r3-yuv.hook",
+   "sha256": "33a4ad34cdfef1b91da75ab62926887fa1755f69415e74a29213ba7b3877b3f5",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 33.9,
+    "own_us": 148.9,
+    "peak_us": 116.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 13.1,
+    "own_us": 29.0,
+    "peak_us": 21.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-3x-r3",
+   "file": "mpv-prescalers/compute/ravu-3x-r3.hook",
+   "sha256": "b16cb90e1b14463e31cf027f6fc5999017aa4e518e679064422ca22aed62c7d8",
+   "class": "none",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-3x-r4-rgb",
+   "file": "mpv-prescalers/compute/ravu-3x-r4-rgb.hook",
+   "sha256": "7a1747f3b5f36992ab45fc943d578d5534d14b87cbadf48def187e3ef4a70754",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 35.7,
+    "own_us": 34.9,
+    "peak_us": 35.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-3x-r4-yuv",
+   "file": "mpv-prescalers/compute/ravu-3x-r4-yuv.hook",
+   "sha256": "5951366ebf134d335082c56688bc29114e21e8a5c34e6a7b780f32ea4346592d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 36.8,
+    "own_us": 150.6,
+    "peak_us": 116.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 9.9,
+    "own_us": 28.1,
+    "peak_us": 20.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-3x-r4",
+   "file": "mpv-prescalers/compute/ravu-3x-r4.hook",
+   "sha256": "43726fe6b88d45bd37f07f993de6dbcf9f99e4aa2b3c10c372cce9b24dd3753d",
+   "class": "none",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r2",
+   "file": "mpv-prescalers/compute/ravu-lite-ar-r2.hook",
+   "sha256": "6656b8e91dc25143eec9ec234dbcfc479e5e7da7e4caf06e5d8983f21ca8df8b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 86.6,
+    "peak_us": 75.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r3",
+   "file": "mpv-prescalers/compute/ravu-lite-ar-r3.hook",
+   "sha256": "3192ea61662a96b98ef3bd1fd0b420db322944ff9a0b9bedbd341dd8a359035d",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 95.1,
+    "peak_us": 75.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r4",
+   "file": "mpv-prescalers/compute/ravu-lite-ar-r4.hook",
+   "sha256": "8f5deaa035ebc3c8a4e1c5ed725785a30858c00ac42474ac1a760714164f8f09",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 5.6,
+    "own_us": 108.6,
+    "peak_us": 76.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r2",
+   "file": "mpv-prescalers/compute/ravu-lite-r2.hook",
+   "sha256": "c62b9fba5b111793852f9e025204c86341d95a1f1eb1d3ecd22262afcfc67fbb",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 78.8,
+    "peak_us": 76.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r3",
+   "file": "mpv-prescalers/compute/ravu-lite-r3.hook",
+   "sha256": "9714ccef71375bc5bc316644eeb8dcaed3fdfc9b65581316ae19146cd5169fbc",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 86.7,
+    "peak_us": 78.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r4",
+   "file": "mpv-prescalers/compute/ravu-lite-r4.hook",
+   "sha256": "b22bda67c826c9aa14eb019ea9c5632ee9a94e71c5f0929f9cf48066d088643b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 99.1,
+    "peak_us": 76.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2-rgb",
+   "file": "mpv-prescalers/compute/ravu-r2-rgb.hook",
+   "sha256": "a59b4373f41be920d85b660cab9a1ceba3ca29d18fb1afef26c354254ae7b0e1",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 37.5,
+    "own_us": 35.3,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 1.9,
+    "own_us": 101.2,
+    "peak_us": 56.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2-yuv",
+   "file": "mpv-prescalers/compute/ravu-r2-yuv.hook",
+   "sha256": "784ae9f6e6773f604cff1db436de83c123ae4b319f1fb60f93eb62026bb438a9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 35.3,
+    "own_us": 149.8,
+    "peak_us": 117.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 2.3,
+    "own_us": 120.0,
+    "peak_us": 56.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2",
+   "file": "mpv-prescalers/compute/ravu-r2.hook",
+   "sha256": "0399b3ff06e90dd95afad5fd82b9f891d515a8cd261934b6e57942e9fdf224d4",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 101.8,
+    "peak_us": 77.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3-rgb",
+   "file": "mpv-prescalers/compute/ravu-r3-rgb.hook",
+   "sha256": "11c4a981fb844bc34c133b55d279809699e77300ec0ad1c53fa75069beccd350",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 31.3,
+    "own_us": 34.4,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 27.6,
+    "own_us": 126.9,
+    "peak_us": 56.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3-yuv",
+   "file": "mpv-prescalers/compute/ravu-r3-yuv.hook",
+   "sha256": "c6090bf5ff40b299e16898b6728d9a73da640e612d814a7c9cada1a2bb7da357",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 36.0,
+    "own_us": 150.0,
+    "peak_us": 116.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 29.3,
+    "own_us": 146.9,
+    "peak_us": 56.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3",
+   "file": "mpv-prescalers/compute/ravu-r3.hook",
+   "sha256": "18c04ad217a52a8bc27e12a42299158568959111b589fb7750a0521193cfcf1b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 5.6,
+    "own_us": 112.6,
+    "peak_us": 76.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4-rgb",
+   "file": "mpv-prescalers/compute/ravu-r4-rgb.hook",
+   "sha256": "9815672ac1e874d13ccb3e49b750aa31558042d11b089b44931e3209286771cd",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 30.1,
+    "own_us": 34.3,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 112.3,
+    "own_us": 210.9,
+    "peak_us": 116.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4-yuv",
+   "file": "mpv-prescalers/compute/ravu-r4-yuv.hook",
+   "sha256": "1ed48d1b618ecc0fba64a4322ca870bc788078f0ab5b0ec3eac1ea01b57c8fd9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 32.2,
+    "own_us": 148.1,
+    "peak_us": 116.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 81.3,
+    "own_us": 199.1,
+    "peak_us": 86.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4",
+   "file": "mpv-prescalers/compute/ravu-r4.hook",
+   "sha256": "f934889273ad6d1d5c721e46980c1261a3a2efdcec6179b81f13eb2d82e64f98",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 48.8,
+    "own_us": 154.7,
+    "peak_us": 77.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2-rgb",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r2-rgb.hook",
+   "sha256": "8f1d023281e64176535c485f37042688f25125aff91d9c558c2aac09629469ab",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 26.3,
+    "own_us": 33.8,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 134.3,
+    "own_us": 233.2,
+    "peak_us": 184.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2-yuv",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r2-yuv.hook",
+   "sha256": "85eb7ebf1c29d91854676d1d67fc10efd3578c3e6c9a5e219fd0d3cbf05dcc7e",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 29.5,
+    "own_us": 146.5,
+    "peak_us": 116.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 135.5,
+    "own_us": 253.0,
+    "peak_us": 182.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r2.hook",
+   "sha256": "de58d5ee1148c541b786221a3bc36f5bdf2c2d399029ecac6f4df6fbd08d40ea",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 42.0,
+    "own_us": 145.8,
+    "peak_us": 75.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3-rgb",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r3-rgb.hook",
+   "sha256": "bd1f4bddd2055445afedbd4e2290cfe6facbd4471f8ebe9356cc139af074aad7",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 30.0,
+    "own_us": 34.3,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 168.1,
+    "own_us": 267.2,
+    "peak_us": 220.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3-yuv",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r3-yuv.hook",
+   "sha256": "07010746ebf993add5c1b79c123d20601f37e6c66c1eb2dc41f8a4e14bdb54d2",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 30.6,
+    "own_us": 146.9,
+    "peak_us": 117.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 166.0,
+    "own_us": 283.9,
+    "peak_us": 214.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3",
+   "file": "mpv-prescalers/compute/ravu-zoom-ar-r3.hook",
+   "sha256": "d55fe4337689cf48640bbcb0b08d992d5519eb90a4ea6dbd338a4e1d3bdb51e5",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 56.8,
+    "own_us": 158.3,
+    "peak_us": 88.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2-rgb",
+   "file": "mpv-prescalers/compute/ravu-zoom-r2-rgb.hook",
+   "sha256": "206125488a7554239761de4bc3af46c9357b9ac6709f0a5dce7587fa2b54152b",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 26.3,
+    "own_us": 33.8,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 21.3,
+    "own_us": 119.8,
+    "peak_us": 66.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2-yuv",
+   "file": "mpv-prescalers/compute/ravu-zoom-r2-yuv.hook",
+   "sha256": "c3f5aa4e75964fb0f1bad6eaf0c5ccf4b02dc996e65ccc841c2cd7d57f9bb8f4",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 35.3,
+    "own_us": 149.8,
+    "peak_us": 116.7,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 18.1,
+    "own_us": 135.3,
+    "peak_us": 61.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2",
+   "file": "mpv-prescalers/compute/ravu-zoom-r2.hook",
+   "sha256": "6a47b5f79f4063c2be134a443e0b22e0fe674b39baf34370951928c561fac531",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 7.6,
+    "own_us": 113.2,
+    "peak_us": 76.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3-rgb",
+   "file": "mpv-prescalers/compute/ravu-zoom-r3-rgb.hook",
+   "sha256": "a836d2b7aecfef0ecb98131fb6218d9a7766cb522570fa4d53b3307bf533ad32",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 28.5,
+    "own_us": 34.1,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 83.1,
+    "own_us": 181.9,
+    "peak_us": 132.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3-yuv",
+   "file": "mpv-prescalers/compute/ravu-zoom-r3-yuv.hook",
+   "sha256": "bec3bf6c8349c9e4390605f4122ee2ec9469d86123d0dcdf6fc468fa40cf1e2a",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 33.9,
+    "own_us": 149.0,
+    "peak_us": 116.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 40.0,
+    "own_us": 158.3,
+    "peak_us": 89.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3",
+   "file": "mpv-prescalers/compute/ravu-zoom-r3.hook",
+   "sha256": "3cd68d32a660b044177b9a82bb361ebc10a46b62b30ec713052aaf0a6a9a4433",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 26.0,
+    "own_us": 132.2,
+    "peak_us": 76.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x4",
+   "file": "mpv-prescalers/gather/nnedi3-nns128-win8x4.hook",
+   "sha256": "363ecbfe6073d9efd8772132f0eec26e553a9a42d4ec479f84978210d3b52c03",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1033.0,
+    "own_us": 1151.8,
+    "peak_us": 762.7,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x6",
+   "file": "mpv-prescalers/gather/nnedi3-nns128-win8x6.hook",
+   "sha256": "7c195453d53475122aed5a75e779afb2b659ea16e3ffc5ac5bc39e31d2c77658",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1368.9,
+    "own_us": 1487.3,
+    "peak_us": 980.8,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x4",
+   "file": "mpv-prescalers/gather/nnedi3-nns16-win8x4.hook",
+   "sha256": "f1c3486a53f8687f6910b873b2948b96969a3624bad743284a18e6ba16aa352d",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 131.8,
+    "own_us": 248.5,
+    "peak_us": 96.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x6",
+   "file": "mpv-prescalers/gather/nnedi3-nns16-win8x6.hook",
+   "sha256": "bcb70a49f0de792b78bdcff0b5aad5c085330897bc7a69f88980f9ef8d6f0cc5",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 189.8,
+    "own_us": 307.1,
+    "peak_us": 137.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x4",
+   "file": "mpv-prescalers/gather/nnedi3-nns256-win8x4.hook",
+   "sha256": "0293923ccf3e6df03aa580626df30080a718c0ee8c83ad17e91a48addfb716b5",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1959.3,
+    "own_us": 2079.5,
+    "peak_us": 1542.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x6",
+   "file": "mpv-prescalers/gather/nnedi3-nns256-win8x6.hook",
+   "sha256": "ca6232dccc4fc63ab825af9032d4c0c9d4b5a1ce5cb02d5f722af27f7c1adac8",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 2083.0,
+    "own_us": 2203.0,
+    "peak_us": 1622.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x4",
+   "file": "mpv-prescalers/gather/nnedi3-nns32-win8x4.hook",
+   "sha256": "1091fe7b5f2c27402c149215fd91031908f435813ad2421fb92bfe3c27f677b7",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 230.7,
+    "own_us": 349.7,
+    "peak_us": 166.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x6",
+   "file": "mpv-prescalers/gather/nnedi3-nns32-win8x6.hook",
+   "sha256": "068a652deb5f26f0873876dfd12fc87c8b5c352537a788fd49ec786855f6c1c9",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 381.4,
+    "own_us": 500.6,
+    "peak_us": 277.6,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x4",
+   "file": "mpv-prescalers/gather/nnedi3-nns64-win8x4.hook",
+   "sha256": "1df4d55eb8205d0588aae78f240801af296fd6e9c7bdbc9355709879be72cb34",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 536.3,
+    "own_us": 655.7,
+    "peak_us": 381.5,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x6",
+   "file": "mpv-prescalers/gather/nnedi3-nns64-win8x6.hook",
+   "sha256": "b78bd5b7e3a4ce7d86f44e85f352c3395f60a201329afc27f8bb5ab96d300902",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 715.6,
+    "own_us": 835.7,
+    "peak_us": 495.7,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r2",
+   "file": "mpv-prescalers/gather/ravu-lite-ar-r2.hook",
+   "sha256": "9c9f20abc1fdece36ae7d5bcc50cec4006495a86b4a1edd3455a66f9bbba3590",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 112.6,
+    "peak_us": 76.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r3",
+   "file": "mpv-prescalers/gather/ravu-lite-ar-r3.hook",
+   "sha256": "d966a9a4c80159622ba72abc318b3da7d5cf82d36bd35f96611323debc301f0b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 7.9,
+    "own_us": 126.5,
+    "peak_us": 76.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r4",
+   "file": "mpv-prescalers/gather/ravu-lite-ar-r4.hook",
+   "sha256": "c079709e54092b5aa7b30a8a440a356b2eb1277d1ae8d1232cd4e9f4439cca16",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 27.3,
+    "own_us": 146.1,
+    "peak_us": 75.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r2",
+   "file": "mpv-prescalers/gather/ravu-lite-r2.hook",
+   "sha256": "6f0af83e8039a3a5a8356c7e679434ce3e918d01ef10da9fb9fc77290e01bcca",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 102.0,
+    "peak_us": 75.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r3",
+   "file": "mpv-prescalers/gather/ravu-lite-r3.hook",
+   "sha256": "347d26ff8550f5d685b9bd963b8de1312947dd7895c6e1ca0193351cd6af014a",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 115.6,
+    "peak_us": 78.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r4",
+   "file": "mpv-prescalers/gather/ravu-lite-r4.hook",
+   "sha256": "2c00f66bc1d2978fa9ffc38e19f518bb86a61b30388c50a411bb993e86ec38ef",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 18.7,
+    "own_us": 137.0,
+    "peak_us": 76.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2",
+   "file": "mpv-prescalers/gather/ravu-r2.hook",
+   "sha256": "b61511046fc7c33e0bb7d3a3d3fedcf5b0c03661960e6de030cc658553d05e7a",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 10.7,
+    "own_us": 132.7,
+    "peak_us": 76.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3",
+   "file": "mpv-prescalers/gather/ravu-r3.hook",
+   "sha256": "f6420406c1b9c5095a0080935f5588e9986353e5afc2737821068b688a89013a",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 37.4,
+    "own_us": 159.1,
+    "peak_us": 75.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4",
+   "file": "mpv-prescalers/gather/ravu-r4.hook",
+   "sha256": "fe3bc19893822573b1f157c1330d97456b8d5061e57205667f496225f7348504",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 69.1,
+    "own_us": 191.0,
+    "peak_us": 76.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2",
+   "file": "mpv-prescalers/gather/ravu-zoom-ar-r2.hook",
+   "sha256": "9916759decb1962cc3c9595df4fbc16a1960747d24f4bf72c17bb1d6a13daeae",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 34.8,
+    "own_us": 146.5,
+    "peak_us": 75.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3",
+   "file": "mpv-prescalers/gather/ravu-zoom-ar-r3.hook",
+   "sha256": "726e322cb1a554b66744371957b8f484e358a7c163eff2c8fa5e14811567fbc8",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 89.3,
+    "own_us": 200.2,
+    "peak_us": 127.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2",
+   "file": "mpv-prescalers/gather/ravu-zoom-r2.hook",
+   "sha256": "ad8942e5a4a771697a61bcafa3164fec252e17eea93e77d98368b1db5200616b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 5.8,
+    "own_us": 116.8,
+    "peak_us": 76.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3",
+   "file": "mpv-prescalers/gather/ravu-zoom-r3.hook",
+   "sha256": "1eaa9b2960b7af2d569c053c1e66d780cb3520a9a93954eef89121c28d59c1cb",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 58.1,
+    "own_us": 169.2,
+    "peak_us": 97.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x4",
+   "file": "mpv-prescalers/nnedi3-nns128-win8x4.hook",
+   "sha256": "77c8032fb845422bef21e31a55c764385bfae1eff71991d7af4f3b8652abe16d",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1083.5,
+    "own_us": 1203.8,
+    "peak_us": 746.0,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns128-win8x6",
+   "file": "mpv-prescalers/nnedi3-nns128-win8x6.hook",
+   "sha256": "136d67f554c31b4b622723996c6e360db9d1c16e990d82f46bb5afaf1fb5f34c",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1942.6,
+    "own_us": 2061.9,
+    "peak_us": 1267.4,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x4",
+   "file": "mpv-prescalers/nnedi3-nns16-win8x4.hook",
+   "sha256": "94bf2e854c2074714af19bd05406edf64007b23481410b6f6457cd98413e0d2d",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 129.5,
+    "own_us": 249.3,
+    "peak_us": 98.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns16-win8x6",
+   "file": "mpv-prescalers/nnedi3-nns16-win8x6.hook",
+   "sha256": "4f559b905c2ffa5ca5ea90da09a2545caf20693d91a56937b09a47c2b9ea3d95",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 182.9,
+    "own_us": 302.2,
+    "peak_us": 126.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x4",
+   "file": "mpv-prescalers/nnedi3-nns256-win8x4.hook",
+   "sha256": "6ae78cee26bd8aff46b9222dcccbf3dca9979e2c22bbae5738955c922920e235",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 1910.8,
+    "own_us": 2033.2,
+    "peak_us": 1456.8,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns256-win8x6",
+   "file": "mpv-prescalers/nnedi3-nns256-win8x6.hook",
+   "sha256": "7d4f33a06a43d46aa1bea109fd431352e15fe9f1aa134bd816ed10a268d23efb",
+   "class": "heavy",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 3644.5,
+    "own_us": 3765.2,
+    "peak_us": 2494.9,
+    "class": "heavy"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x4",
+   "file": "mpv-prescalers/nnedi3-nns32-win8x4.hook",
+   "sha256": "1886d45d3eb7a7ce8ba58e1a1ec88051fbddcc9ee2cb735678bd58db94389c6f",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 223.8,
+    "own_us": 343.7,
+    "peak_us": 161.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "nnedi3-nns32-win8x6",
+   "file": "mpv-prescalers/nnedi3-nns32-win8x6.hook",
+   "sha256": "22c8cd2d6fd01d74939153d7f1d5b9280080c57502dff6a7c4200c8cd220e763",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 343.8,
+    "own_us": 463.5,
+    "peak_us": 237.7,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x4",
+   "file": "mpv-prescalers/nnedi3-nns64-win8x4.hook",
+   "sha256": "99d156cb81ee17fc04a33c81e32a44c7caea7094a8752d1f18daa40baf306b88",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 506.7,
+    "own_us": 626.8,
+    "peak_us": 343.0,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "nnedi3-nns64-win8x6",
+   "file": "mpv-prescalers/nnedi3-nns64-win8x6.hook",
+   "sha256": "e543f37a31880fb55b1d388b176d7501d17cc60f871c72b8717701da5a060f5a",
+   "class": "medium",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 743.8,
+    "own_us": 863.9,
+    "peak_us": 508.9,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r2",
+   "file": "mpv-prescalers/ravu-lite-ar-r2.hook",
+   "sha256": "e331a56aec0a304be65e7c5909c58f9b28149c2bb556db13005efe0fbe4b4151",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 115.6,
+    "peak_us": 83.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r3",
+   "file": "mpv-prescalers/ravu-lite-ar-r3.hook",
+   "sha256": "d0e03b2187d4325f7f013f9f5c6bb9ac9a3aea2e2d77e12c508de74677faf003",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 9.1,
+    "own_us": 128.5,
+    "peak_us": 75.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-ar-r4",
+   "file": "mpv-prescalers/ravu-lite-ar-r4.hook",
+   "sha256": "62c175a24cc1015478d3eb7baf5fc8f74f593a68eb4f05b482cd91d45bf5fc18",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 44.8,
+    "own_us": 163.6,
+    "peak_us": 75.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r2",
+   "file": "mpv-prescalers/ravu-lite-r2.hook",
+   "sha256": "74a7c0d6f13d6a5a0ef3e8ccc65562fa92eddf069ce20387fef511a837e27ecf",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 107.3,
+    "peak_us": 75.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r3",
+   "file": "mpv-prescalers/ravu-lite-r3.hook",
+   "sha256": "38cfe8e3c6e5d1c0d021234c42d1bbb4ee120be35d511dfc787d876ff9a1bba3",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 8.7,
+    "own_us": 127.6,
+    "peak_us": 77.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-lite-r4",
+   "file": "mpv-prescalers/ravu-lite-r4.hook",
+   "sha256": "9104a7e449d31c6c23a6a8d756aa9946ba39e1f9858d8be88dbd8057ffc2093b",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 42.2,
+    "own_us": 160.8,
+    "peak_us": 76.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2-rgb",
+   "file": "mpv-prescalers/ravu-r2-rgb.hook",
+   "sha256": "adb248adbfc996d73894dbfc5890349c10985d832a6ca7b86acd30df9c60fa11",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 33.2,
+    "own_us": 34.4,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 42.6,
+    "own_us": 143.2,
+    "peak_us": 56.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2-yuv",
+   "file": "mpv-prescalers/ravu-r2-yuv.hook",
+   "sha256": "dd311acb386776a0a1bf6f7a0180419d3643fd7a8cdc3be10f9faf4e567bbee0",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 36.3,
+    "own_us": 149.0,
+    "peak_us": 116.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 37.8,
+    "own_us": 157.9,
+    "peak_us": 56.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r2",
+   "file": "mpv-prescalers/ravu-r2.hook",
+   "sha256": "35f68288a051d891ad93a75165ef44c939dfd04b348ab02b9551650bc284724c",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 30.5,
+    "own_us": 152.4,
+    "peak_us": 76.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3-rgb",
+   "file": "mpv-prescalers/ravu-r3-rgb.hook",
+   "sha256": "fe221f2090c0bf0f750d6f883f521159393c403ea0a496f2a3aabf449b0413cc",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 31.3,
+    "own_us": 34.2,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 101.2,
+    "own_us": 202.2,
+    "peak_us": 57.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3-yuv",
+   "file": "mpv-prescalers/ravu-r3-yuv.hook",
+   "sha256": "ecbb6996a6986d8f9eca75496b1e1e44cd135aa325002f7d24eecdbfa1b527dc",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 32.5,
+    "own_us": 146.8,
+    "peak_us": 117.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 96.1,
+    "own_us": 216.3,
+    "peak_us": 56.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r3",
+   "file": "mpv-prescalers/ravu-r3.hook",
+   "sha256": "f0044c76fb2522deb0196cf496436a8a3fe726e23d804d2093f5d5a7071192e9",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 89.0,
+    "own_us": 210.9,
+    "peak_us": 76.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4-rgb",
+   "file": "mpv-prescalers/ravu-r4-rgb.hook",
+   "sha256": "d93c3d1d9b1de79280492eb27078fde586771ff7f36b4128133c0d6f9cd3fa33",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 28.4,
+    "own_us": 33.6,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 212.1,
+    "own_us": 312.0,
+    "peak_us": 86.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4-yuv",
+   "file": "mpv-prescalers/ravu-r4-yuv.hook",
+   "sha256": "347ea4be0d5bdca90cf6cd075cb079d83e136ee6dbe8dcf306a51749359e3112",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 38.4,
+    "own_us": 147.6,
+    "peak_us": 116.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 6,
+    "total_us": 194.5,
+    "own_us": 314.8,
+    "peak_us": 82.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-r4",
+   "file": "mpv-prescalers/ravu-r4.hook",
+   "sha256": "5d04b9b3d7210ac0fb6b1add4d220b99899b60e45fc3964da495b242d77138e6",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 5,
+    "total_us": 165.0,
+    "own_us": 287.1,
+    "peak_us": 75.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2-rgb",
+   "file": "mpv-prescalers/ravu-zoom-ar-r2-rgb.hook",
+   "sha256": "a6c4aa5095f196575cb366ec3f2d67b94535ecb165fb5f69cb88c40dedc9f8b1",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 20.0,
+    "own_us": 32.1,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 135.9,
+    "own_us": 236.7,
+    "peak_us": 184.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2-yuv",
+   "file": "mpv-prescalers/ravu-zoom-ar-r2-yuv.hook",
+   "sha256": "eb543880f721ac47f3412e440cbb251f4407bcfa593601a833277566aa91fdf1",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 37.3,
+    "own_us": 146.8,
+    "peak_us": 116.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 124.9,
+    "own_us": 245.3,
+    "peak_us": 175.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r2",
+   "file": "mpv-prescalers/ravu-zoom-ar-r2.hook",
+   "sha256": "fa6ae740607d14bee05b4e12ee945e62ddba5a63effb6863736742399a6aae55",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 77.9,
+    "own_us": 182.9,
+    "peak_us": 109.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3-rgb",
+   "file": "mpv-prescalers/ravu-zoom-ar-r3-rgb.hook",
+   "sha256": "9d57a2e32a22dfa3da45c1c2ac3907a21707b55bf37e5a46fb5e4ffaac20f612",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 33.4,
+    "own_us": 33.8,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 209.8,
+    "own_us": 311.4,
+    "peak_us": 266.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3-yuv",
+   "file": "mpv-prescalers/ravu-zoom-ar-r3-yuv.hook",
+   "sha256": "09466eac2bb5fb3c803fcf1a746c628b759597657785b82a1d5fadfbfb094f35",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 45.7,
+    "own_us": 151.6,
+    "peak_us": 118.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 202.0,
+    "own_us": 322.3,
+    "peak_us": 254.9,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-ar-r3",
+   "file": "mpv-prescalers/ravu-zoom-ar-r3.hook",
+   "sha256": "e2d63d2cf2ae822e41bd972273d8f8bd8ba4e6d4a1bfa0ef6d98021fa9a0538d",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 172.1,
+    "own_us": 283.2,
+    "peak_us": 217.6,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2-rgb",
+   "file": "mpv-prescalers/ravu-zoom-r2-rgb.hook",
+   "sha256": "2e69fa7c26ef6c4602390fb618b7aca7837512b530585a31a3ece813cab574b9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 34.0,
+    "own_us": 33.8,
+    "peak_us": 35.8,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 38.7,
+    "own_us": 139.8,
+    "peak_us": 88.4,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2-yuv",
+   "file": "mpv-prescalers/ravu-zoom-r2-yuv.hook",
+   "sha256": "990fc1dce8111115d49c30dfeeb82cba9ac0928666876e326a8ffb37a2a49893",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 32.5,
+    "own_us": 143.9,
+    "peak_us": 116.4,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 38.3,
+    "own_us": 158.3,
+    "peak_us": 85.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r2",
+   "file": "mpv-prescalers/ravu-zoom-r2.hook",
+   "sha256": "6dd0e133aae7a840d9f0634f802917275a936ead39a1c57420191a39ab7f40b1",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 43.0,
+    "own_us": 152.6,
+    "peak_us": 80.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3-rgb",
+   "file": "mpv-prescalers/ravu-zoom-r3-rgb.hook",
+   "sha256": "245c2d40f7a9e8f4dee6454ac0fb9c13295409b379015051cf4d4fd558fdd7cc",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 32.3,
+    "own_us": 33.6,
+    "peak_us": 35.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 144.8,
+    "own_us": 245.5,
+    "peak_us": 194.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3-yuv",
+   "file": "mpv-prescalers/ravu-zoom-r3-yuv.hook",
+   "sha256": "7ec491fed071af6a32f664e4c34e781a79d2f8e101cea24fa57895d39664df07",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 35.5,
+    "own_us": 146.1,
+    "peak_us": 116.9,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 138.1,
+    "own_us": 258.6,
+    "peak_us": 188.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "ravu-zoom-r3",
+   "file": "mpv-prescalers/ravu-zoom-r3.hook",
+   "sha256": "c8742fa824b25cd7aa1b62291a2091d0a91a9097a88e07ea6276801686df8c6d",
+   "class": "light",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 137.5,
+    "own_us": 249.2,
+    "peak_us": 180.7,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-aperture",
+   "file": "mpv-retro-shaders/crt-aperture.glsl",
+   "sha256": "e8933d4384f16ae3bcdd715c0f7807145a750b5776c1f983dddf8ef7e73160d4",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 45.8,
+    "own_us": 93.5,
+    "peak_us": 41.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 94.6,
+    "own_us": 195.5,
+    "peak_us": 132.3,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-gdv-mini-ultra-trinitron",
+   "file": "mpv-retro-shaders/crt-gdv-mini-ultra-trinitron.glsl",
+   "sha256": "f5d810b21b8716387b3122b9110f4b6bdafd2eab95d6a8ea26db049bf1061eb9",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 42.1,
+    "own_us": 94.3,
+    "peak_us": 37.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 64.1,
+    "own_us": 165.0,
+    "peak_us": 79.0,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-gdv-mini",
+   "file": "mpv-retro-shaders/crt-gdv-mini.glsl",
+   "sha256": "9c18b39e8816941bfd912db181912157141eefa4ba257821b1167ef7ca625140",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 42.4,
+    "own_us": 92.2,
+    "peak_us": 35.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 4,
+    "total_us": 7.7,
+    "own_us": 109.4,
+    "peak_us": 58.2,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-guest-advanced-ntsc-textures",
+   "file": "mpv-retro-shaders/crt-guest-advanced-ntsc-textures.glsl",
+   "sha256": "e53865d9fbc2604d191e65fe058a42512b34034aaa79fa80be3d4d9e697ba9c2",
+   "class": "none",
+   "down": {
+    "status": "notrun",
+    "class": "none"
+   },
+   "up": {
+    "status": "notrun",
+    "class": "none"
+   }
+  },
+  {
+   "name": "crt-guest-advanced-ntsc",
+   "file": "mpv-retro-shaders/crt-guest-advanced-ntsc.glsl",
+   "sha256": "247d8f2e53d0b238b29dfa295e885ebb20ea1e540165cd469bcf4711b13535aa",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 87.3,
+    "own_us": 90.1,
+    "peak_us": 67.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 3.2,
+    "own_us": 13.8,
+    "peak_us": 15.1,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-hyllian",
+   "file": "mpv-retro-shaders/crt-hyllian.glsl",
+   "sha256": "0245dc090ccfe134523644df4b7b31855c7ca993d43d7154501920507c01b5ea",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 24.7,
+    "own_us": 76.7,
+    "peak_us": 36.0,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 30.9,
+    "own_us": 131.8,
+    "peak_us": 67.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-lottes",
+   "file": "mpv-retro-shaders/crt-lottes.glsl",
+   "sha256": "f8191e58c13b4b64c083a017eba3e236a393aefff60400c9fe185cab7f8ca3b5",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 0.0,
+    "own_us": 38.6,
+    "peak_us": 21.5,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 1.1,
+    "own_us": 101.8,
+    "peak_us": 57.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-royale-fb-intel",
+   "file": "mpv-retro-shaders/crt-royale-fb-intel.glsl",
+   "sha256": "1c347545b210446df50f1419dbb7f0199eeb1d2fc965383d98790c808ee65898",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 191.8,
+    "own_us": 268.7,
+    "peak_us": 122.6,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 9,
+    "total_us": 167.2,
+    "own_us": 268.5,
+    "peak_us": 81.8,
+    "class": "light"
+   }
+  },
+  {
+   "name": "crt-royale-kurozumi-intel",
+   "file": "mpv-retro-shaders/crt-royale-kurozumi-intel.glsl",
+   "sha256": "f8148669111a1ee45fbc36843c8a901fdad66a06ac873d89497a4e434a69556e",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 15,
+    "total_us": 306.9,
+    "own_us": 386.9,
+    "peak_us": 117.0,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 15,
+    "total_us": 283.6,
+    "own_us": 385.3,
+    "peak_us": 79.8,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "crt-royale-kurozumi",
+   "file": "mpv-retro-shaders/crt-royale-kurozumi.glsl",
+   "sha256": "0fe133f090de91094ea42e170e9e9e210ec8e7d5c18bae17f67a8425ea2982bc",
+   "class": "medium",
+   "down": {
+    "status": "ok",
+    "passes": 15,
+    "total_us": 306.1,
+    "own_us": 386.2,
+    "peak_us": 116.4,
+    "class": "medium"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 15,
+    "total_us": 283.4,
+    "own_us": 385.0,
+    "peak_us": 78.9,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "crt-royale-ntsc-composite-intel",
+   "file": "mpv-retro-shaders/crt-royale-ntsc-composite-intel.glsl",
+   "sha256": "8064c21966859fceca2851d9e11efdf8f33888699df7e8fdb06792b4ba116076",
+   "class": "heavy",
+   "down": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 1562.7,
+    "own_us": 1645.5,
+    "peak_us": 1076.3,
+    "class": "heavy"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 19,
+    "total_us": 534.3,
+    "own_us": 636.5,
+    "peak_us": 148.2,
+    "class": "medium"
+   }
+  },
+  {
+   "name": "dot",
+   "file": "mpv-retro-shaders/dot.glsl",
+   "sha256": "5e385d5c00e94c7d47d9fff40abac658324feba5a7c90b421a1272f2fb51f48d",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 67.0,
+    "peak_us": 35.2,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 91.6,
+    "peak_us": 57.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "gba",
+   "file": "mpv-retro-shaders/gba.glsl",
+   "sha256": "45a2f1bd54fba15974e3ffb786a4052541b3bd0eac925836a1393ec3d6344c69",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 2,
+    "total_us": 43.7,
+    "own_us": 70.3,
+    "peak_us": 36.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 1,
+    "total_us": 7.8,
+    "own_us": 9.1,
+    "peak_us": 10.5,
+    "class": "light"
+   }
+  },
+  {
+   "name": "gizmo-crt",
+   "file": "mpv-retro-shaders/gizmo-crt.glsl",
+   "sha256": "3d40732eaa816469db47b6a8dfedec20daf40ab2a050d807772ea658b65f1c84",
+   "class": "light",
+   "down": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 67.5,
+    "peak_us": 35.3,
+    "class": "light"
+   },
+   "up": {
+    "status": "ok",
+    "passes": 3,
+    "total_us": 0.0,
+    "own_us": 95.2,
+    "peak_us": 57.4,
+    "class": "light"
+   }
+  }
+ ]
+}
