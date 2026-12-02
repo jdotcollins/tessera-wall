@@ -20,6 +20,7 @@ local o = {
     recompile_delay = 0.15,
     defines = "auto",
     copy_dir = "",
+    shader_dir = "~~/shaders",
     font_size = 22,
     max_rows = 18,
 }
@@ -762,6 +763,184 @@ local function reload_all()
     refresh()
 end
 
+-- Shader picker --------------------------------------------------------------------------------
+
+-- The glsl-shaders entry for a file the picker lists: shader_dir as written (so ~~ stays
+-- portable), then the name relative to it.
+local function shader_entry(rel)
+    return (o.shader_dir:gsub("[/\\]+$", "")) .. "/" .. rel
+end
+
+-- A path in a form two spellings of one file share: expanded, made absolute against mpv's
+-- working folder (a relative shader_dir or glsl-shaders entry is read from there), forward
+-- slashes, and on Windows without case.
+local WINDOWS = package.config:sub(1, 1) == "\\"
+local function same_file_key(path)
+    local p = r:expand(path)
+    if not reload.is_absolute(p) then
+        p = utils.join_path(utils.getcwd() or "", p)
+    end
+    p = p:gsub("\\", "/"):gsub("/%./", "/"):gsub("/+", "/")
+    return WINDOWS and p:lower() or p
+end
+
+-- Index of path in glsl-shaders now, or nil: the list may have changed while the console
+-- was open.
+local function index_in_list(list, path)
+    for i, p in ipairs(list) do
+        if p == path then
+            return i
+        end
+    end
+    return nil
+end
+
+-- Changes glsl-shaders through edit(list), which changes the list in place and returns the
+-- row id to select, or false to change nothing. Pending values are applied first and the list
+-- is read after that: applying a #define swaps in a new copy and deletes the old one, so a list
+-- read earlier could name a deleted file. Then rebuilds at once, so the menu reopens on the new
+-- list; the observer finds the model current and skips its own rebuild.
+local function set_shaders(edit)
+    flush_all()
+    local list = shader_list()
+    local select = edit(list)
+    if select == false then
+        return false
+    end
+    mp.set_property_native("glsl-shaders", list)
+    rebuild()
+    state.selected_id = select
+    refresh()
+    return true
+end
+
+-- Lists the shader files in shader_dir with mp.input.select and calls on_pick with the
+-- chosen file's glsl-shaders entry; with none_label, a first item of that name calls
+-- on_pick(false). current (a path) is preselected. The menu, when it was open, comes back
+-- after the console closes. Returns false when there is nothing to pick from.
+local function pick_shader(prompt, current, none_label, on_pick)
+    if stale() then
+        rebuild()
+    end
+    local names = r:list_shaders(o.shader_dir)
+    if #names == 0 then
+        mp.osd_message("hookdial: no shaders in " .. o.shader_dir .. " (see shader_dir)")
+        return false
+    end
+    local loaded = {}
+    for _, sh in ipairs(state.shaders) do
+        loaded[same_file_key(sh.source)] = true
+    end
+    local items, entries, default = {}, {}, nil
+    if none_label then
+        items[1], entries[1] = none_label, false
+    end
+    local want = current and same_file_key(current)
+    for _, rel in ipairs(names) do
+        local entry = shader_entry(rel)
+        local key = same_file_key(entry)
+        items[#items + 1] = rel .. (loaded[key] and "  (loaded)" or "")
+        entries[#entries + 1] = entry
+        if key == want then
+            default = #items
+        end
+    end
+    local was_open = ui:is_open()
+    close_menu()
+    state.console = true
+    input.select({
+        prompt = prompt,
+        items = items,
+        default_item = default,
+        submit = function(index)
+            if entries[index] ~= nil then
+                on_pick(entries[index])
+            end
+        end,
+        closed = was_open and reopen or function()
+            state.console = false
+            publish_open()
+        end,
+    })
+    return true
+end
+
+local function add_shader()
+    pick_shader("Add shader:", nil, nil, function(entry)
+        set_shaders(function(list)
+            list[#list + 1] = entry
+            return tostring(#list)
+        end)
+    end)
+end
+
+-- c: the selected row's shader is replaced in place, so the order of a chain stays. With no
+-- shader loaded it adds one.
+local function change_shader()
+    local row = selected_row()
+    local i = row and row.shader
+    if not i or not state.shaders[i] then
+        return add_shader()
+    end
+    local sh = state.shaders[i]
+    pick_shader("Change " .. opts.shader_name(sh.source) .. " to:", sh.source, nil, function(entry)
+        -- sh.path is current here: applying a pending value updates it with the new copy.
+        local changed = set_shaders(function(list)
+            local at = index_in_list(list, sh.path)
+            if not at then
+                return false
+            end
+            list[at] = entry
+            return tostring(at)
+        end)
+        if not changed then
+            mp.osd_message("hookdial: the shader list changed; pick again")
+        end
+    end)
+end
+
+local function remove_shader()
+    local row = selected_row()
+    local i = row and row.shader
+    local sh = i and state.shaders[i]
+    if not sh then
+        return
+    end
+    local removed = set_shaders(function(list)
+        local at = index_in_list(list, sh.path)
+        if not at then
+            return false
+        end
+        table.remove(list, at)
+        return list[at] and tostring(at) or (#list > 0 and tostring(#list) or nil)
+    end)
+    if removed then
+        mp.osd_message("hookdial: removed " .. opts.shader_name(sh.source))
+    end
+end
+
+-- hookdial/pick, without the menu: the chosen shader replaces every loaded one, or the first
+-- item turns them all off.
+local function pick_alone()
+    if state.console then
+        return
+    end
+    if stale() then
+        rebuild() -- the first shader is preselected, so the list must be current
+    end
+    local first = state.shaders[1]
+    pick_shader("Use shader:", first and first.source, "(no shader)", function(entry)
+        set_shaders(function(list)
+            for k = #list, 1, -1 do
+                list[k] = nil
+            end
+            list[1] = entry or nil
+            return entry and "1" or nil
+        end)
+        mp.osd_message("hookdial: " .. (entry and opts.shader_name(entry) or "no shader"))
+    end)
+end
+
 local actions = {
     move = function(a)
         local rows = state.m:rows()
@@ -797,6 +976,9 @@ local actions = {
     toggle_watch = function()
         set_watch(not r:is_watching())
     end,
+    change_shader = change_shader,
+    add_shader = add_shader,
+    remove_shader = remove_shader,
     close = close_menu,
 }
 
@@ -823,7 +1005,8 @@ mp.observe_property("glsl-shaders", "native", function(_, list)
     if not state.m or r:caused(list) then
         return
     end
-    if tracking() then
+    -- The picker sets the list and rebuilds at once; nothing is left to read then.
+    if tracking() and stale() then
         rebuild()
         refresh()
     end
@@ -866,6 +1049,7 @@ mp.add_key_binding(nil, "watch", function()
     set_watch(not r:is_watching())
 end)
 mp.add_key_binding(nil, "reload", reload_all)
+mp.add_key_binding(nil, "pick", pick_alone)
 
 mp.register_script_message("toggle", toggle_menu)
 mp.register_script_message("open", function()

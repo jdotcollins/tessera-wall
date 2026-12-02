@@ -423,6 +423,9 @@ function M:describe(i)
         }
         if v.kind == "param" then
             e.type = v.rec.type
+        else
+            -- A #define is a whole number when every occurrence is written without . or e.
+            e.type = v.rec.is_int and "int" or "float"
         end
         if v.is_enum then
             e.enum = {}

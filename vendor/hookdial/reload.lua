@@ -102,6 +102,44 @@ function M:read(path)
     return text
 end
 
+-- Shader files in dir and in its direct subfolders (shader packs such as Anime4K keep theirs
+-- in one), as paths relative to dir with "/" between folder and file, sorted without regard
+-- to case. Shaders end in .glsl or .hook. Hidden files and folders are skipped. An empty list
+-- when dir can't be read.
+local SHADER_EXT = { glsl = true, hook = true }
+
+local function is_shader(name)
+    local ext = name:match("%.([^.]+)$")
+    return name:sub(1, 1) ~= "." and ext ~= nil and SHADER_EXT[ext:lower()] == true
+end
+
+function M:list_shaders(dir)
+    local root = self:expand(dir):gsub("[/\\]+$", "")
+    local found = {}
+    for _, name in ipairs(self.utils.readdir(root, "files") or {}) do
+        if is_shader(name) then
+            found[#found + 1] = name
+        end
+    end
+    for _, sub in ipairs(self.utils.readdir(root, "dirs") or {}) do
+        if sub:sub(1, 1) ~= "." then
+            for _, name in ipairs(self.utils.readdir(join(root, sub), "files") or {}) do
+                if is_shader(name) then
+                    found[#found + 1] = sub .. "/" .. name
+                end
+            end
+        end
+    end
+    table.sort(found, function(a, b)
+        local la, lb = a:lower(), b:lower()
+        if la ~= lb then
+            return la < lb
+        end
+        return a < b
+    end)
+    return found
+end
+
 -- 16 hex digits from two 32-bit rolling hashes. Plain arithmetic whose products stay under 2^53,
 -- so it is exact in doubles on Lua 5.1, 5.2 and LuaJIT alike (no bit library, no integers).
 local TWO32 = 4294967296
