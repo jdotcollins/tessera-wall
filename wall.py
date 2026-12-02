@@ -233,6 +233,8 @@ class Wall:
         self.look_panel: tk.Toplevel | None = None
         self.look_ref: Tile | None = None         # the player publishing the shader's values to the panel
         self.look_save_due = None                 # after() id of a pending state.json write
+        self.look_since = time.monotonic()        # when the look was chosen (or the wall started with it)
+        self.look_crashes: list[float] = []       # recent player crashes while a look was on (look_crashed)
         self.sync = False            # G: every video follows the focused one
         self.sync_checked = 0.0
         self.sync_offsets: dict | None = None   # Ctrl+G: each tile's position when sync began (kept apart)
@@ -1730,11 +1732,45 @@ class Wall:
         err = ref.ipc.value("user-data/hookdial/last_error")
         return ref.ipc.value("user-data/hookdial/shaders"), err.get("text") if isinstance(err, dict) else None
 
+    LOOK_BURST_S = 10            # two player crashes this close together while a look is on: switch it off
+    LOOK_FRESH_S = 30            # ... or one crash this soon after the look was chosen
+
+    def look_crashed(self, now: float):
+        """A player exited with an error while a look was on. A shader too heavy for the graphics card can make
+        the driver reset (Windows' timeout detection), which takes every player down; restarting them with the
+        same shader would do it again. So after a burst of crashes, or a crash right after the look was chosen,
+        the look is switched off (and saved so), and the players come back without it."""
+        self.look_crashes = [x for x in self.look_crashes if now - x < self.LOOK_BURST_S] + [now]
+        if len(self.look_crashes) < 2 and now - self.look_since >= self.LOOK_FRESH_S:
+            return
+        name = looks.shader_name(self.look["shader"])
+        log.warning("look switched off after %d crash(es) in %.0fs (%.0fs after it was chosen): %s",
+                    len(self.look_crashes), now - self.look_crashes[0], now - self.look_since, name)
+        self.set_look("")
+        self.announce(f"Look {name} switched off: videos crashed, which a shader too heavy for the graphics "
+                      "card can cause. Choose it again in the Look panel (V) if it was something else.",
+                      8000, problem=True)
+
+    def look_enlarged(self) -> list:
+        """For the cost estimate: per video, whether its picture is shown larger than the video (True), not
+        larger (False), or not known yet (None)."""
+        out = []
+        for t in self.tiles:
+            if t.failed:
+                continue
+            r = t.target or t.rect
+            if not (t.size and r and t.size[0] and t.size[1]):
+                out.append(None)
+                continue
+            out.append(min(r.w / t.size[0], r.h / t.size[1]) > 1.0)
+        return out
+
     def set_look(self, shader: str):
         """Put `shader` (a path, or "" for none) on every video. Its values from last time come back with it."""
         shader = looks.norm_path(shader)
         if shader == self.look["shader"]:
             return
+        self.look_since, self.look_crashes = time.monotonic(), []
         self.look["shader"] = shader
         looks.save(self.config_path, self.look)
         for t in self.tiles:
@@ -1943,6 +1979,8 @@ class Wall:
                 self.clear_note(t)             # "Loading…" on a link whose size never came: it plays now
             if t.proc.poll() is not None:
                 code = t.proc.returncode
+                if code != 0 and self.look["shader"]:
+                    self.look_crashed(now)         # before the restart, so a look switched off stays off for it
                 if code != 0 and not t.aspect_known:   # never showed a picture
                     self.fail_in_place(t, f"mpv exited with {code}")
                     continue

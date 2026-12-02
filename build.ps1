@@ -258,6 +258,8 @@ truststore (MIT, https://github.com/sethmlarson/truststore).
 Copy-Item tesserawall.ico, tesserawall.png $app -Force          # window icons, loaded by set_icon() at run time
 Copy-Item probe.lua $app -Force                                 # mpv script used by probe.py (templates)
 Copy-Item vendor\hookdial (Join-Path $app 'hookdial') -Recurse -Force   # mpv script for looks (looks.py)
+New-Item -ItemType Directory -Force (Join-Path $app 'data') | Out-Null
+Copy-Item data\shader-costs.json (Join-Path $app 'data') -Force   # GPU cost per shader, for the Look panel (looks.py)
 Copy-Item LICENSE (Join-Path $app 'LICENSE.txt') -Force
 Copy-Item VERSION (Join-Path $app 'VERSION') -Force     # read by the update check (updates.current_version)
 Copy-Item README.md (Join-Path $app 'README.md') -Force
