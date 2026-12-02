@@ -1674,6 +1674,7 @@ class Wall:
         use. Read on first use, because main sets config_path (--config) after the wall is made."""
         if self._look is None:
             self._look = looks.load(self.config_path)
+            self.look_since = time.monotonic()   # a crash soon after starting with a saved look counts as fresh
             if self._look["shader"]:
                 log.info("look: %s", self._look["shader"])
         return self._look
@@ -1735,11 +1736,15 @@ class Wall:
     LOOK_BURST_S = 10            # two player crashes this close together while a look is on: switch it off
     LOOK_FRESH_S = 30            # ... or one crash this soon after the look was chosen
 
-    def look_crashed(self, now: float):
+    def look_crashed(self, now: float, showed_picture: bool = True):
         """A player exited with an error while a look was on. A shader too heavy for the graphics card can make
         the driver reset (Windows' timeout detection), which takes every player down; restarting them with the
         same shader would do it again. So after a burst of crashes, or a crash right after the look was chosen,
-        the look is switched off (and saved so), and the players come back without it."""
+        the look is switched off (and saved so), and the players come back without it. A player that never
+        showed a picture does not count: that is a file that could not be played, not the shader. Not covered:
+        players that hang instead of exiting (whether mpv exits after a driver reset is unverified)."""
+        if not showed_picture:
+            return
         self.look_crashes = [x for x in self.look_crashes if now - x < self.LOOK_BURST_S] + [now]
         if len(self.look_crashes) < 2 and now - self.look_since >= self.LOOK_FRESH_S:
             return
@@ -1762,7 +1767,9 @@ class Wall:
             if not (t.size and r and t.size[0] and t.size[1]):
                 out.append(None)
                 continue
-            out.append(min(r.w / t.size[0], r.h / t.size[1]) > 1.0)
+            half = max(0, int(C.TILE_GAP)) // 2           # the player's window is inset by half the gap (layout)
+            fit = min(max(1, r.w - 2 * half) / t.size[0], max(1, r.h - 2 * half) / t.size[1])
+            out.append(fit * 2 ** t.mag > 1.0)             # Ctrl+wheel magnification enlarges the picture too
         return out
 
     def set_look(self, shader: str):
@@ -1980,7 +1987,8 @@ class Wall:
             if t.proc.poll() is not None:
                 code = t.proc.returncode
                 if code != 0 and self.look["shader"]:
-                    self.look_crashed(now)         # before the restart, so a look switched off stays off for it
+                    # before the restart, so a look switched off stays off for it
+                    self.look_crashed(now, showed_picture=t.aspect_known)
                 if code != 0 and not t.aspect_known:   # never showed a picture
                     self.fail_in_place(t, f"mpv exited with {code}")
                     continue

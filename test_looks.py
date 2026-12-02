@@ -280,6 +280,34 @@ def test_look_switched_off_after_a_crash_soon_after_choosing():
     assert w.look["shader"] == ""
 
 
+def test_a_file_that_never_played_does_not_switch_the_look_off():
+    import wall
+    w = FakeWall(since=50.0)
+    wall.Wall.look_crashed(w, 55.0, showed_picture=False)   # a bad file failing at once, right after choosing
+    wall.Wall.look_crashed(w, 56.0, showed_picture=False)
+    assert w.look["shader"] and not w.said
+
+
+def test_look_enlarged_counts_the_inset_and_magnification():
+    import types
+    import wall
+    from layout import Rect
+    gap = wall.C.TILE_GAP
+    half = max(0, int(gap)) // 2
+
+    def tile(w, h, vw, vh, mag=0.0):
+        return types.SimpleNamespace(failed=False, target=Rect(0, 0, w + 2 * half, h + 2 * half), rect=None,
+                                     size=(vw, vh), mag=mag)
+    fake = types.SimpleNamespace(tiles=[
+        tile(640, 360, 1920, 1080),              # shrunk
+        tile(1280, 720, 640, 360),               # enlarged
+        tile(1920, 1080, 1920, 1080),            # same size: not enlarged
+        tile(640, 360, 1920, 1080, mag=2.0),     # shrunk to a third, magnified x4: enlarged
+        types.SimpleNamespace(failed=False, target=None, rect=None, size=None, mag=0.0),   # not known yet
+        types.SimpleNamespace(failed=True)])     # a failed tile has no player
+    assert wall.Wall.look_enlarged(fake) == [False, True, False, True, None]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
