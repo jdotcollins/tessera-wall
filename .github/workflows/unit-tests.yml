@@ -42,6 +42,8 @@ jobs:
         run: python test_looks.py
       - name: Shader costs
         run: python test_shader_costs.py
+      - name: Shader catalogue
+        run: python test_catalogue.py
       - name: Memory guard
         run: python test_resources.py
       - name: Diagnostics report

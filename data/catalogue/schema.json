@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jdotcollins/tessera-wall/blob/main/data/catalogue/schema.json",
+  "title": "Tessera Wall shader catalogue",
+  "description": "A versioned catalogue of curated third-party mpv GLSL shaders. Files are not hosted here: each entry links to its upstream file at a pinned commit, with a sha256 and size to verify against before use.",
+  "type": "object",
+  "required": ["schema", "version", "tested", "note", "shaders"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1,
+      "title": "Schema",
+      "description": "Format version, currently always 1."
+    },
+    "version": {
+      "type": "string",
+      "title": "Version",
+      "description": "Catalogue release date with an optional revision, e.g. 2026.12.02 or 2026.12.02.1.",
+      "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$"
+    },
+    "tested": {
+      "type": "object",
+      "title": "Tested with",
+      "description": "The mpv build and GPU/driver the census and cost measurements were taken on.",
+      "required": ["mpv", "gpu", "driver", "vo"],
+      "additionalProperties": false,
+      "properties": {
+        "mpv": { "type": "string", "title": "mpv version" },
+        "gpu": { "type": "string", "title": "GPU" },
+        "driver": { "type": "string", "title": "Driver" },
+        "vo": {
+          "type": "string",
+          "title": "vo",
+          "description": "The mpv video output used for the cost measurements, e.g. gpu-next."
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "description": "Fixed human-readable notice that the files are not hosted here."
+    },
+    "shaders": {
+      "type": "array",
+      "title": "Shaders",
+      "description": "Curated shader entries in curation order.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "category", "download", "source", "licence", "renderers", "sliders", "cost"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Corpus-relative path with / as separator, e.g. Anime4K/glsl/Restore/Anime4K_Restore_CNN_M.glsl; unique across the catalogue.",
+            "pattern": "^.+/.+$"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "File name without its last extension, as mpv names the shader."
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "One-line human-readable description."
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "enum": ["upscale", "sharpen", "denoise", "deband", "crt", "retro", "colour", "effect", "other"]
+          },
+          "download": {
+            "type": "object",
+            "title": "Download",
+            "description": "Where to fetch the exact upstream file.",
+            "required": ["url", "sha256", "size"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "URL",
+                "description": "Direct upstream file URL at the pinned commit, gist revision or release tag.",
+                "pattern": "^https://(raw\\.githubusercontent\\.com|gist\\.githubusercontent\\.com|github\\.com)/"
+              },
+              "sha256": {
+                "type": "string",
+                "title": "sha256",
+                "description": "Lowercase hex sha256 of the file bytes exactly as downloaded.",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "title": "Size",
+                "description": "File size in bytes.",
+                "minimum": 1
+              }
+            }
+          },
+          "source": {
+            "type": "object",
+            "title": "Source",
+            "description": "Human-browsable upstream page at the same pin.",
+            "required": ["page"],
+            "additionalProperties": false,
+            "properties": {
+              "page": { "type": "string", "title": "Page", "pattern": "^https://" }
+            }
+          },
+          "licence": {
+            "type": "object",
+            "title": "Licence",
+            "required": ["id", "authors", "copyright"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "title": "Licence",
+                "description": "The licence the file states (or, for a generated file, its original's), otherwise the repository's."
+              },
+              "authors": { "type": "array", "title": "Authors", "items": { "type": "string" } },
+              "copyright": { "title": "Copyright", "type": ["string", "null"] }
+            }
+          },
+          "renderers": {
+            "type": "object",
+            "title": "Renderers",
+            "description": "How the shader behaved under each mpv renderer when last tested: ok, unsupported (mpv refuses to load it), failed (loaded but did not compile or run), untested.",
+            "required": ["gpu-next", "gpu"],
+            "additionalProperties": false,
+            "properties": {
+              "gpu-next": { "enum": ["ok", "unsupported", "failed", "untested"] },
+              "gpu": { "enum": ["ok", "unsupported", "failed", "untested"] }
+            }
+          },
+          "sliders": {
+            "type": "integer",
+            "title": "Sliders",
+            "description": "Number of tunable values hookdial shows for the shader.",
+            "minimum": 0
+          },
+          "cost": {
+            "title": "Cost",
+            "description": "Measured GPU time per frame, or null when this exact file was not measured.",
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/cost" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "cost": {
+      "type": "object",
+      "title": "Cost",
+      "required": ["class", "down_us", "up_us"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "title": "Cost class",
+          "description": "light (under 250 us), medium (to 1 ms), heavy (1 ms or more), none (did no work in either case), or null when it only failed.",
+          "enum": ["light", "medium", "heavy", "none", null]
+        },
+        "down_us": {
+          "title": "Shrunk-video cost (us)",
+          "description": "GPU time per frame for a 1920x1080 video in a 640x360 window; null when the shader did no work there or failed.",
+          "type": ["number", "null"]
+        },
+        "up_us": {
+          "title": "Enlarged-video cost (us)",
+          "description": "GPU time per frame for a 640x360 video in a 1280x720 window; null when the shader did no work there or failed.",
+          "type": ["number", "null"]
+        }
+      }
+    }
+  }
+}

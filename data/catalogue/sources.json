@@ -1,0 +1,95 @@
+{
+ "sources": [
+  {
+   "folder": "Anime4K",
+   "kind": "github",
+   "repo": "bloc97/Anime4K",
+   "commit": "7684e9586f8dcc738af08a1cdceb024cc184f426",
+   "root": ""
+  },
+  {
+   "folder": "ArtCNN",
+   "kind": "github",
+   "repo": "Artoriuz/ArtCNN",
+   "commit": "0837e5326e710f49e2ab0a8d995da0708047442e",
+   "root": ""
+  },
+  {
+   "folder": "bShaders",
+   "kind": "github",
+   "repo": "butterw/bShaders",
+   "commit": "d7c79b23b39a0f354faec5e9cb86901d7badc331",
+   "root": ""
+  },
+  {
+   "folder": "mpv-prescalers",
+   "kind": "github",
+   "repo": "bjin/mpv-prescalers",
+   "commit": "b3f0a59d68f33b7162051ea5970a5169558f0ea2",
+   "root": ""
+  },
+  {
+   "folder": "mpv-retro-shaders",
+   "kind": "github",
+   "repo": "hhirtz/mpv-retro-shaders",
+   "commit": "f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03",
+   "root": ""
+  },
+  {
+   "folder": "an3223",
+   "kind": "github",
+   "repo": "AN3223/dotfiles",
+   "commit": "37ae05f9b627bd21278127390f954912fdb3f5c1",
+   "root": ".config/mpv/shaders"
+  },
+  {
+   "folder": "FSRCNNX",
+   "kind": "release",
+   "repo": "igv/FSRCNN-TensorFlow",
+   "tag": "1.1",
+   "commit": "1aa11ab0e1fc12741fdb84cef31da5619a478670"
+  },
+  {
+   "folder": "gist-2364ffa6e81540f29cb7ab4c9bc05b6b",
+   "kind": "gist",
+   "owner": "igv",
+   "id": "2364ffa6e81540f29cb7ab4c9bc05b6b",
+   "revision": "15d93440d0a24fc4b8770070be6a9fa2af6f200b"
+  },
+  {
+   "folder": "gist-36508af3ffc84410fe39761d6969be10",
+   "kind": "gist",
+   "owner": "igv",
+   "id": "36508af3ffc84410fe39761d6969be10",
+   "revision": "38992bce7f9ff844f800820df0908692b65bb74a"
+  },
+  {
+   "folder": "gist-82219c545228d70c5604f865ce0b0ce5",
+   "kind": "gist",
+   "owner": "agyild",
+   "id": "82219c545228d70c5604f865ce0b0ce5",
+   "revision": "2623d743b9c23f500ba086f05b385dcb1557e15d"
+  },
+  {
+   "folder": "gist-8a77e4eb8276753b54bb94c1c50c317e",
+   "kind": "gist",
+   "owner": "igv",
+   "id": "8a77e4eb8276753b54bb94c1c50c317e",
+   "revision": "572f59099cd0e3eb5e321a6da0a3d90a7382e2dc"
+  },
+  {
+   "folder": "gist-a015fc885d5c22e6891820ad89555637",
+   "kind": "gist",
+   "owner": "igv",
+   "id": "a015fc885d5c22e6891820ad89555637",
+   "revision": "038064821c5f768dfc6c00261535018d5932cdd5"
+  },
+  {
+   "folder": "gist-bbb4e58298b2f86aa24da3032a0d2ee6",
+   "kind": "gist",
+   "owner": "agyild",
+   "id": "bbb4e58298b2f86aa24da3032a0d2ee6",
+   "revision": "99d7dbeb02b2f03bdc1bbef3449a70a14db00fd6"
+  }
+ ]
+}
