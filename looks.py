@@ -233,7 +233,9 @@ def load_costs(path: str | None = None) -> dict:
 
 
 def file_sha256(path: str) -> str | None:
-    """The file's sha256, remembered while its size and time stay the same (the panel asks often)."""
+    """sha256 of the file's text with CRLF line endings as LF, as data/shader-costs.json records it (a git checkout
+    on Windows turns a shader's LF into CRLF). Remembered while its size and time stay the same (the panel asks
+    often)."""
     try:
         st = os.stat(path)
     except OSError:
@@ -244,7 +246,7 @@ def file_sha256(path: str) -> str | None:
         return known[1]
     try:
         with open(path, "rb") as f:
-            digest = hashlib.sha256(f.read()).hexdigest()
+            digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()   # as tools/shader_costs.py
     except OSError:
         return None
     _hashes[path] = (key, digest)

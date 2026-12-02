@@ -167,7 +167,7 @@ def test_main_end_to_end():
             raw = f.read()
         assert raw.endswith(b"\n") and b"\r" not in raw
         data = json.loads(raw.decode("utf-8"))
-        assert list(data) == ["schema", "measured", "note", "thresholds_us", "shaders"]
+        assert list(data) == ["schema", "measured", "note", "sha256_of", "thresholds_us", "shaders"]
         assert data["schema"] == 1
         assert list(data["measured"]) == ["gpu", "driver", "mpv", "vo", "date", "scenarios"]
         assert data["measured"]["vo"] == "gpu-next"
@@ -178,8 +178,15 @@ def test_main_end_to_end():
         assert anime["name"] == "Anime4K" and anime["class"] == "medium"
         assert anime["down"]["total_us"] == 190.2
         with open(os.path.join(d, "corpus", "pack", "Anime4K.glsl"), "rb") as f:
-            assert anime["sha256"] == hashlib.sha256(f.read()).hexdigest()
+            assert anime["sha256"] == hashlib.sha256(f.read()).hexdigest()   # written with LF: the same
         assert ravu["name"] == "ravu" and ravu["class"] == "none" and ravu["up"] is None
+
+
+def test_text_sha256_ignores_crlf():
+    # A git checkout on Windows turns LF into CRLF; GitHub serves LF. Both must hash alike.
+    lf, crlf = b"//!HOOK MAIN\nvec4 hook() {}\n", b"//!HOOK MAIN\r\nvec4 hook() {}\r\n"
+    assert S.text_sha256(crlf) == S.text_sha256(lf) == hashlib.sha256(lf).hexdigest()
+    assert S.text_sha256(b"a\rb") != S.text_sha256(b"ab")       # a lone CR is content, not a line ending
 
 
 def test_main_returns_2_on_bad_input():

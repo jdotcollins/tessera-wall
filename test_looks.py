@@ -231,6 +231,17 @@ def test_cost_line():
         assert looks.cost_class(other, costs) is None
 
 
+def test_cost_found_for_a_crlf_copy():
+    # The cost data hashes text with LF line endings; a CRLF copy (git on Windows) is the same shader.
+    with tempfile.TemporaryDirectory() as d:
+        costs, p = costs_fixture(d, [("line one\nline two\n", "light", ok(100.0, "light"), ok(80.0, "light"))])
+        crlf = os.path.join(d, "copy.glsl")
+        with open(crlf, "wb") as f:
+            f.write(b"line one\r\nline two\r\n")
+        assert looks.cost_class(crlf, costs) == "light"
+        assert looks.file_sha256(crlf) == looks.file_sha256(p["line one\nline two\n"])
+
+
 def test_cost_data_missing_or_damaged():
     with tempfile.TemporaryDirectory() as d:
         bad = os.path.join(d, "bad.json")

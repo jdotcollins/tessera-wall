@@ -45,6 +45,12 @@ NOTE = ("GPU time per frame measured on one GPU. Other GPUs and drivers "
         "differ; use these to compare shaders with each other, not as a promise.")
 
 
+def text_sha256(data: bytes) -> str:
+    """sha256 of a shader's text with CRLF line endings turned into LF. The same file comes as LF from GitHub and
+    as CRLF from a git checkout on Windows (core.autocrlf), so the raw bytes would make the two look different."""
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def classify(total_us):
     """Classify a per-frame GPU cost in microseconds as light/medium/heavy."""
     if total_us < LIGHT_BELOW_US:
@@ -130,7 +136,7 @@ def _entry_class(down, up):
 def convert(down_rows, up_rows, hashes, meta):
     """Build the full output document from both row lists.
 
-    hashes maps each measured file (corpus-relative, "/") to its sha256 hex digest; meta holds gpu,
+    hashes maps each measured file (corpus-relative, "/") to text_sha256 of its bytes; meta holds gpu,
     driver, mpv, vo and date.
     """
     files = sorted({r["file"] for r in down_rows} | {r["file"] for r in up_rows})
@@ -163,6 +169,7 @@ def convert(down_rows, up_rows, hashes, meta):
             },
         },
         "note": NOTE,
+        "sha256_of": "the file's text with CRLF line endings as LF",
         "thresholds_us": {
             "light_below": LIGHT_BELOW_US,
             "heavy_from": HEAVY_FROM_US,
@@ -207,7 +214,7 @@ def main(argv=None):
                 print("error: measured file missing from corpus: %s" % file, file=sys.stderr)
                 return 2
             with open(path, "rb") as f:
-                hashes[file] = hashlib.sha256(f.read()).hexdigest()
+                hashes[file] = text_sha256(f.read())
         data = convert(down_rows, up_rows, hashes,
                        {"gpu": args.gpu, "driver": args.driver, "mpv": args.mpv, "vo": args.vo, "date": date})
         text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
