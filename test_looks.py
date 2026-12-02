@@ -261,6 +261,10 @@ class FakeWall:
     def announce(self, text, ms=2000, problem=False):
         self.said.append(text)
 
+    def look_off(self, why, what):
+        import wall
+        wall.Wall.look_off(self, why, what)
+
 
 def test_look_switched_off_after_a_burst_of_crashes():
     import wall
@@ -306,6 +310,85 @@ def test_look_enlarged_counts_the_inset_and_magnification():
         types.SimpleNamespace(failed=False, target=None, rect=None, size=None, mag=0.0),   # not known yet
         types.SimpleNamespace(failed=True)])     # a failed tile has no player
     assert wall.Wall.look_enlarged(fake) == [False, True, False, True, None]
+
+
+class FakeIpc:
+    alive = True
+
+    def __init__(self):
+        self.props = {"time-pos": 10.0, "core-idle": False}
+
+    def value(self, name):
+        return self.props.get(name)
+
+
+class FakeProc:
+    killed = False
+
+    def kill(self):
+        self.killed = True
+
+
+def stall_wall(n, shader="C:/s/heavy.glsl"):
+    import types
+    import wall
+    w = FakeWall(since=0.0)
+    w.look["shader"] = shader
+    w.LOOK_STALL_S = wall.Wall.LOOK_STALL_S
+    w.tiles = [wall.Tile(f"v{i}", None, FakeProc(), "pipe", 0.0, ipc=FakeIpc(), aspect_known=True,
+                         look_synced=shader) for i in range(n)]
+    w.look_stalls = types.MethodType(wall.Wall.look_stalls, w)
+    return w
+
+
+def play(w, start, end, moving):
+    """Ticks every 0.5 s from start to end; tiles in `moving` advance 0.5 s each tick."""
+    t = start
+    while t <= end:
+        for i, tile in enumerate(w.tiles):
+            if i in moving:
+                tile.ipc.props["time-pos"] += 0.5
+        w.look_stalls(t)
+        t += 0.5
+
+
+def test_stuck_players_switch_the_look_off_and_are_ended():
+    w = stall_wall(3)
+    play(w, 0, 5, moving={0, 1, 2})                  # all play a few seconds with the look
+    play(w, 5.5, 30, moving={2})                     # two stop moving while mpv says they play
+    assert w.look["shader"] == "" and "froze" in w.said[0]
+    assert [t.proc.killed for t in w.tiles] == [True, True, False]
+
+
+def test_one_stuck_player_of_several_is_left_alone():
+    w = stall_wall(3)
+    play(w, 0, 5, moving={0, 1, 2})
+    play(w, 5.5, 60, moving={1, 2})
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def test_the_only_player_stuck_counts():
+    w = stall_wall(1)
+    play(w, 0, 5, moving={0})
+    play(w, 5.5, 30, moving=set())
+    assert w.look["shader"] == "" and w.tiles[0].proc.killed
+
+
+def test_a_long_first_compile_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 60, moving=set())                    # frozen from the start: compiling, never played with it
+    assert w.look["shader"]
+    play(w, 60.5, 63, moving={0, 1})                 # then plays normally
+    assert w.look["shader"]
+
+
+def test_paused_or_buffering_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 5, moving={0, 1})
+    for t in w.tiles:
+        t.ipc.props["core-idle"] = True              # paused, buffering a link, or at the end
+    play(w, 5.5, 60, moving=set())
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
 
 
 if __name__ == "__main__":
