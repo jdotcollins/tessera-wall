@@ -1,0 +1,134 @@
+{
+ "entries": [
+  {
+   "file": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
+   "description": "Anime4K's balanced 2x CNN upscaler; rebuilds clean line art only when a tile enlarges the video",
+   "category": "upscale"
+  },
+  {
+   "file": "FSRCNNX/FSRCNNX_x2_16-0-4-1.glsl",
+   "description": "CNN luma upscaler for live-action and mixed content; only runs when the tile is enlarged",
+   "category": "upscale"
+  },
+  {
+   "file": "mpv-prescalers/gather/nnedi3-nns64-win8x6.hook",
+   "description": "Edge-directed neural upscaler (nnedi3, 64 neurons); prescaler that runs only when enlarging",
+   "category": "upscale"
+  },
+  {
+   "file": "mpv-prescalers/gather/ravu-lite-ar-r3.hook",
+   "description": "Fast anti-ringing luma prescaler; sharpens edges only when the tile enlarges the video",
+   "category": "upscale"
+  },
+  {
+   "file": "ArtCNN/GLSL/ArtCNN_C4F16.glsl",
+   "description": "Small, fast neural luma doubler for anime; only runs when the tile is enlarged",
+   "category": "upscale"
+  },
+  {
+   "file": "gist-2364ffa6e81540f29cb7ab4c9bc05b6b/SSimSuperRes.glsl",
+   "description": "SSIM-weighted sharpening with anti-ringing after upscaling; only runs when enlarging",
+   "category": "upscale"
+  },
+  {
+   "file": "gist-a015fc885d5c22e6891820ad89555637/KrigBilateral.glsl",
+   "description": "Rebuilds chroma guided by luma, reducing colour smearing on 4:2:0 video",
+   "category": "upscale"
+  },
+  {
+   "file": "gist-8a77e4eb8276753b54bb94c1c50c317e/adaptive-sharpen.glsl",
+   "description": "Adaptive sharpening that strengthens edges while holding back halos; applied after resizing",
+   "category": "sharpen"
+  },
+  {
+   "file": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS.glsl",
+   "description": "AMD contrast-adaptive sharpening that adds detail without obvious halos",
+   "category": "sharpen"
+  },
+  {
+   "file": "Anime4K/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
+   "description": "Deblurs anime line art using a difference-of-Gaussians edge mask",
+   "category": "sharpen"
+  },
+  {
+   "file": "an3223/nlmeans_light_sharpen_only.glsl",
+   "description": "Noise-resistant sharpening without denoising, for lightly noisy video",
+   "category": "sharpen"
+  },
+  {
+   "file": "an3223/nlmeans_light.glsl",
+   "description": "Non-local-means denoiser tuned for light grain and compression noise",
+   "category": "denoise"
+  },
+  {
+   "file": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl",
+   "description": "Bilateral anime denoiser that smooths flat areas while keeping lines",
+   "category": "denoise"
+  },
+  {
+   "file": "an3223/guided_s_fast.glsl",
+   "description": "Fast self-guided edge-preserving filter that smooths noise, keeps edges",
+   "category": "denoise"
+  },
+  {
+   "file": "an3223/hdeband.glsl",
+   "description": "Debands flat gradients by blending neighbouring bands; run before other shaders",
+   "category": "deband"
+  },
+  {
+   "file": "mpv-retro-shaders/crt-lottes.glsl",
+   "description": "Classic CRT look with scanlines, shadow mask and optional curvature",
+   "category": "crt"
+  },
+  {
+   "file": "mpv-retro-shaders/crt-guest-advanced-ntsc.glsl",
+   "description": "Detailed NTSC CRT emulation with afterglow, scanlines, mask and 100+ settings",
+   "category": "crt"
+  },
+  {
+   "file": "mpv-retro-shaders/crt-royale-kurozumi.glsl",
+   "description": "High-end CRT emulation with phosphor mask, scanlines and bloom; many settings",
+   "category": "crt"
+  },
+  {
+   "file": "mpv-retro-shaders/gba.glsl",
+   "description": "Game Boy Advance colour response for a handheld screen look",
+   "category": "retro"
+  },
+  {
+   "file": "bShaders/A-pack/mpv/vibrance-15.hook",
+   "description": "Tones down already-saturated colours (-0.15 by default); a positive value boosts dull colours instead",
+   "category": "colour"
+  },
+  {
+   "file": "bShaders/A-pack/mpv/sCurve.hk.glsl",
+   "description": "Sigmoid S-curve that raises midtone contrast without clipping black or white",
+   "category": "colour"
+  },
+  {
+   "file": "bShaders/A-pack/mpv/bLift.hook",
+   "description": "Lifts blacks for a faded, low-contrast film look",
+   "category": "colour"
+  },
+  {
+   "file": "bShaders/A-pack/mpv/deContrast.glsl",
+   "description": "Lowers midtone contrast while raising it at black and white; for over-contrasted video",
+   "category": "colour"
+  },
+  {
+   "file": "bShaders/FilmGrain_Noise/mpv/grain.glsl",
+   "description": "Adds film grain at output resolution; strength and grain shape are tunable",
+   "category": "effect"
+  },
+  {
+   "file": "bShaders/blur/gSmooth.hook.glsl",
+   "description": "Small 3x3 or 5x5 Gaussian blur to soften compression noise or harsh detail",
+   "category": "effect"
+  },
+  {
+   "file": "gist-36508af3ffc84410fe39761d6969be10/SSimDownscaler.glsl",
+   "description": "SSIM-guided downscaling that keeps detail when a large video shrinks into a tile",
+   "category": "other"
+  }
+ ]
+}

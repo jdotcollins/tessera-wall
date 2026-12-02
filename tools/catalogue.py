@@ -13,7 +13,7 @@ repository root like:
     python tools/catalogue.py build --inputs data/catalogue --corpus DIR \\
         --costs data/shader-costs.json --version 2026.12.02 --out data/shader-catalogue.json
 
-`check` downloads every entry's URL (at most 5 MB each) and compares the sha256 and size against the entry,
+`check` downloads every entry's URL (up to its recorded size, 32 MB at most) and compares the sha256 and size against the entry,
 reporting DEAD for unreachable files and CHANGED for files that no longer match, so a moved or edited upstream file
 is caught before it reaches users:
 
@@ -55,7 +55,7 @@ LICENCE_COLUMNS = ["file", "repo_licence", "file_licence", "copyright", "author"
 CENSUS_COLUMNS = ["file", "vo", "scale", "mpv"]
 SLIDER_COLUMNS = ["file", "sliders"]
 
-MAX_FETCH_BYTES = 5 * 1024 * 1024
+MAX_FETCH_BYTES = 32 * 1024 * 1024    # some generated CRT shaders embed their lookup textures: 8.6 MB
 USER_AGENT = "TesseraWall-catalogue-check"
 
 
@@ -279,24 +279,27 @@ def _scenario_total(scenario):
 
 # ---- check ---------------------------------------------------------------------------------------------------------
 
-def _default_fetch(url, timeout):
+def _default_fetch(url, timeout, limit=MAX_FETCH_BYTES):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        # One byte more than the cap, so an oversized file shows up as a size mismatch instead of silently
+        # One byte more than expected, so a grown file shows up as a size mismatch instead of silently
         # truncating to a matching prefix.
-        return response.read(MAX_FETCH_BYTES + 1)
+        return response.read(limit + 1)
 
 
 def check(doc, fetch=None, timeout=20):
-    """Download every entry and compare sha256 and size; returns 0 or 1."""
-    if fetch is None:
-        fetch = _default_fetch
+    """Download every entry and compare sha256 and size; returns 0 or 1. A given fetch(url, timeout) returns the
+    bytes; the default reads at most the entry's own size plus one byte (the catalogue knows it)."""
     entries = doc.get("shaders", []) if isinstance(doc, dict) else []
     dead = changed = 0
     for entry in entries:
         ident = entry.get("id", "?")
         try:
-            data = fetch(entry["download"]["url"], timeout)
+            if fetch is None:
+                size = entry["download"]["size"]
+                data = _default_fetch(entry["download"]["url"], timeout, min(size, MAX_FETCH_BYTES))
+            else:
+                data = fetch(entry["download"]["url"], timeout)
         except Exception as exc:  # any network failure means "dead"; keep going
             print(f"DEAD {ident}: {exc}")
             dead += 1
@@ -385,8 +388,8 @@ def validate(doc):
             if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
                 errors.append(f"{label}: download.sha256 {sha!r} is not 64 lowercase hex digits")
             size = download.get("size")
-            if not _is_int(size) or size <= 0:
-                errors.append(f"{label}: download.size must be an integer > 0")
+            if not _is_int(size) or size <= 0 or size > MAX_FETCH_BYTES:
+                errors.append(f"{label}: download.size must be an integer from 1 to {MAX_FETCH_BYTES}")
         else:
             errors.append(f"{label}: 'download' must be a JSON object")
 

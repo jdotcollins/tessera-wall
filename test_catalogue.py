@@ -260,6 +260,29 @@ def test_validate_catches_disallowed_host():
         assert any("download.url" in e for e in K.validate(doc))
 
 
+def test_validate_catches_bad_size():
+    with tempfile.TemporaryDirectory() as d:
+        _, out, _ = run_build(d)
+        doc = load(out)
+        doc["shaders"][0]["download"]["size"] = K.MAX_FETCH_BYTES + 1
+        assert any("download.size" in e for e in K.validate(doc))
+        doc["shaders"][0]["download"]["size"] = 8_598_286          # a large CRT shader is fine
+        assert K.validate(doc) == []
+
+
+def test_default_fetch_reads_the_entry_size_plus_one():
+    seen = []
+    real = K._default_fetch
+    K._default_fetch = lambda url, timeout, limit: seen.append(limit) or b"x" * (limit + 1)
+    try:
+        doc = {"shaders": [{"id": "a/b.glsl", "download": {"url": "https://raw.githubusercontent.com/a/b/c", "sha256": "0" * 64, "size": 8_598_286}}]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert K.check(doc) == 1                                 # one byte too many: changed, not truncated
+        assert seen == [8_598_286]
+    finally:
+        K._default_fetch = real
+
+
 def test_validate_catches_duplicate_id():
     with tempfile.TemporaryDirectory() as d:
         _, out, _ = run_build(d)
