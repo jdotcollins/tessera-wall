@@ -1764,8 +1764,9 @@ class Wall:
                       "card can cause. Choose it again in the Look panel (V) if it was something else.",
                       8000, problem=True)
 
-    LOOK_STALL_S = 20            # a playing video whose position has not moved for this long is stuck. Longer
-                                 # than a large shader's compile (ArtCNN: up to about 15 s per pass, also later)
+    LOOK_STALL_S = 60            # a playing video whose position has not moved for this long is stuck: well
+                                 # past a large shader's compile (ArtCNN: about 15 s per pass, several passes can
+                                 # compile one after another, also after playback has started)
 
     def look_stalls(self, now: float):
         """Every tick while a look is on. After a driver reset a player may hang instead of exiting: its
@@ -1773,7 +1774,9 @@ class Wall:
         is playing (core-idle false: not paused, buffering or at the end) yet time-pos has not moved for
         LOOK_STALL_S, and only once it has played a second with the look (its first compile is over). Two stuck
         players, or every player on the wall, switch the look off; the stuck ones are ended and come back
-        without it through the crash restart."""
+        without it through the crash restart. The values are the last ones mpv pushed: a player that has sent
+        no new position for a minute while it says it is playing cannot be steered (sound, seeking, dimming)
+        whatever the reason, and ending it is what the wall already does when a connection is lost."""
         shader = self.look["shader"]
         live = [t for t in self.tiles if not t.failed and t.aspect_known and t.ipc and t.ipc.alive]
         stuck = []

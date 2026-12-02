@@ -341,6 +341,14 @@ def stall_wall(n, shader="C:/s/heavy.glsl"):
     return w
 
 
+S = 60     # Wall.LOOK_STALL_S, checked in test_stall_threshold
+
+
+def test_stall_threshold():
+    import wall
+    assert wall.Wall.LOOK_STALL_S == S
+
+
 def play(w, start, end, moving):
     """Ticks every 0.5 s from start to end; tiles in `moving` advance 0.5 s each tick."""
     t = start
@@ -355,7 +363,7 @@ def play(w, start, end, moving):
 def test_stuck_players_switch_the_look_off_and_are_ended():
     w = stall_wall(3)
     play(w, 0, 5, moving={0, 1, 2})                  # all play a few seconds with the look
-    play(w, 5.5, 30, moving={2})                     # two stop moving while mpv says they play
+    play(w, 5.5, 5 + S + 1, moving={2})              # two stop moving while mpv says they play
     assert w.look["shader"] == "" and "froze" in w.said[0]
     assert [t.proc.killed for t in w.tiles] == [True, True, False]
 
@@ -363,22 +371,30 @@ def test_stuck_players_switch_the_look_off_and_are_ended():
 def test_one_stuck_player_of_several_is_left_alone():
     w = stall_wall(3)
     play(w, 0, 5, moving={0, 1, 2})
-    play(w, 5.5, 60, moving={1, 2})
+    play(w, 5.5, 5 + 2 * S, moving={1, 2})
     assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
 
 
 def test_the_only_player_stuck_counts():
     w = stall_wall(1)
     play(w, 0, 5, moving={0})
-    play(w, 5.5, 30, moving=set())
+    play(w, 5.5, 5 + S + 1, moving=set())
     assert w.look["shader"] == "" and w.tiles[0].proc.killed
+
+
+def test_a_later_compile_shorter_than_the_threshold_is_not_a_stall():
+    w = stall_wall(2)
+    play(w, 0, 5, moving={0, 1})
+    play(w, 5.5, 5 + S - 5, moving=set())            # both blocked by a long later compile
+    play(w, S + 0.5, S + 5, moving={0, 1})
+    assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
 
 
 def test_a_long_first_compile_is_not_a_stall():
     w = stall_wall(2)
-    play(w, 0, 60, moving=set())                    # frozen from the start: compiling, never played with it
+    play(w, 0, 2 * S, moving=set())                 # frozen from the start: compiling, never played with it
     assert w.look["shader"]
-    play(w, 60.5, 63, moving={0, 1})                 # then plays normally
+    play(w, 2 * S + 0.5, 2 * S + 3, moving={0, 1})   # then plays normally
     assert w.look["shader"]
 
 
@@ -387,7 +403,7 @@ def test_paused_or_buffering_is_not_a_stall():
     play(w, 0, 5, moving={0, 1})
     for t in w.tiles:
         t.ipc.props["core-idle"] = True              # paused, buffering a link, or at the end
-    play(w, 5.5, 60, moving=set())
+    play(w, 5.5, 5 + 2 * S, moving=set())
     assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
 
 
