@@ -26,17 +26,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 191.6,
-    "own_us": 191.0,
-    "peak_us": 44.0,
+    "total_us": 192.2,
+    "own_us": 191.9,
+    "peak_us": 43.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 34.0,
-    "own_us": 36.8,
-    "peak_us": 11.8,
+    "total_us": 37.9,
+    "own_us": 37.5,
+    "peak_us": 11.2,
     "class": "light"
    }
   },
@@ -48,17 +48,17 @@
    "down": {
     "status": "ok",
     "passes": 8,
-    "total_us": 699.3,
-    "own_us": 698.1,
-    "peak_us": 167.2,
+    "total_us": 692.1,
+    "own_us": 693.6,
+    "peak_us": 123.5,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 7,
-    "total_us": 119.7,
-    "own_us": 115.1,
-    "peak_us": 21.4,
+    "total_us": 107.6,
+    "own_us": 109.8,
+    "peak_us": 20.4,
     "class": "light"
    }
   },
@@ -70,17 +70,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 320.8,
-    "own_us": 320.7,
-    "peak_us": 289.8,
+    "total_us": 316.5,
+    "own_us": 319.1,
+    "peak_us": 291.2,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 47.1,
-    "own_us": 40.6,
-    "peak_us": 42.4,
+    "total_us": 42.1,
+    "own_us": 40.3,
+    "peak_us": 41.8,
     "class": "light"
    }
   },
@@ -92,17 +92,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 208.2,
-    "own_us": 214.4,
-    "peak_us": 155.7,
+    "total_us": 204.0,
+    "own_us": 212.5,
+    "peak_us": 157.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 43.3,
-    "own_us": 36.7,
-    "peak_us": 29.0,
+    "total_us": 30.7,
+    "own_us": 34.5,
+    "peak_us": 29.1,
     "class": "light"
    }
   },
@@ -114,17 +114,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 211.0,
-    "own_us": 214.3,
-    "peak_us": 151.2,
+    "total_us": 214.2,
+    "own_us": 216.7,
+    "peak_us": 152.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 36.4,
-    "own_us": 31.8,
-    "peak_us": 24.2,
+    "total_us": 32.4,
+    "own_us": 31.5,
+    "peak_us": 24.4,
     "class": "light"
    }
   },
@@ -136,17 +136,17 @@
    "down": {
     "status": "ok",
     "passes": 7,
-    "total_us": 183.1,
-    "own_us": 184.7,
-    "peak_us": 37.9,
+    "total_us": 178.9,
+    "own_us": 185.0,
+    "peak_us": 80.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 49.4,
-    "own_us": 45.2,
-    "peak_us": 10.3,
+    "total_us": 104.4,
+    "own_us": 49.2,
+    "peak_us": 10.6,
     "class": "light"
    }
   },
@@ -158,16 +158,16 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 271.2,
-    "own_us": 272.2,
-    "peak_us": 57.0,
+    "total_us": 270.9,
+    "own_us": 272.9,
+    "peak_us": 57.3,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 58.3,
-    "own_us": 51.0,
+    "total_us": 55.9,
+    "own_us": 50.2,
     "peak_us": 11.4,
     "class": "light"
    }
@@ -180,15 +180,15 @@
    "down": {
     "status": "ok",
     "passes": 7,
-    "total_us": 119.0,
-    "own_us": 119.4,
-    "peak_us": 35.2,
+    "total_us": 103.1,
+    "own_us": 115.0,
+    "peak_us": 35.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 44.8,
+    "total_us": 47.0,
     "own_us": 38.6,
     "peak_us": 8.4,
     "class": "light"
@@ -202,17 +202,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 196.0,
-    "own_us": 196.8,
-    "peak_us": 64.2,
+    "total_us": 199.8,
+    "own_us": 198.4,
+    "peak_us": 36.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 8,
-    "total_us": 61.1,
-    "own_us": 56.4,
-    "peak_us": 10.2,
+    "total_us": 65.0,
+    "own_us": 56.9,
+    "peak_us": 10.3,
     "class": "light"
    }
   },
@@ -224,17 +224,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 395.1,
-    "own_us": 394.5,
-    "peak_us": 76.8,
+    "total_us": 396.8,
+    "own_us": 396.3,
+    "peak_us": 76.7,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 8,
-    "total_us": 78.0,
-    "own_us": 73.6,
-    "peak_us": 16.2,
+    "total_us": 80.4,
+    "own_us": 74.1,
+    "peak_us": 11.6,
     "class": "light"
    }
   },
@@ -246,17 +246,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 133.2,
-    "own_us": 132.5,
-    "peak_us": 35.8,
+    "total_us": 133.5,
+    "own_us": 132.8,
+    "peak_us": 35.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 8,
-    "total_us": 53.6,
-    "own_us": 47.9,
-    "peak_us": 9.1,
+    "total_us": 52.7,
+    "own_us": 47.3,
+    "peak_us": 9.2,
     "class": "light"
    }
   },
@@ -268,17 +268,17 @@
    "down": {
     "status": "ok",
     "passes": 4,
-    "total_us": 144.7,
-    "own_us": 147.9,
-    "peak_us": 44.8,
+    "total_us": 149.7,
+    "own_us": 150.4,
+    "peak_us": 44.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 32.8,
-    "own_us": 29.4,
-    "peak_us": 12.6,
+    "total_us": 34.4,
+    "own_us": 29.0,
+    "peak_us": 12.5,
     "class": "light"
    }
   },
@@ -290,17 +290,17 @@
    "down": {
     "status": "ok",
     "passes": 10,
-    "total_us": 1495.1,
-    "own_us": 1495.9,
-    "peak_us": 205.8,
+    "total_us": 1521.9,
+    "own_us": 1522.0,
+    "peak_us": 249.8,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 209.0,
-    "own_us": 207.8,
-    "peak_us": 32.0,
+    "total_us": 214.7,
+    "own_us": 209.0,
+    "peak_us": 40.2,
     "class": "light"
    }
   },
@@ -312,17 +312,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 806.7,
-    "own_us": 806.2,
+    "total_us": 821.2,
+    "own_us": 819.0,
     "peak_us": 106.6,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 8,
-    "total_us": 136.6,
-    "own_us": 136.3,
-    "peak_us": 19.1,
+    "total_us": 141.7,
+    "own_us": 137.7,
+    "peak_us": 19.6,
     "class": "light"
    }
   },
@@ -334,17 +334,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 403.9,
-    "own_us": 404.5,
-    "peak_us": 106.4,
+    "total_us": 401.5,
+    "own_us": 403.8,
+    "peak_us": 106.8,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 65.0,
-    "own_us": 65.0,
-    "peak_us": 19.0,
+    "total_us": 71.9,
+    "own_us": 66.2,
+    "peak_us": 19.5,
     "class": "light"
    }
   },
@@ -356,17 +356,17 @@
    "down": {
     "status": "ok",
     "passes": 10,
-    "total_us": 1505.0,
-    "own_us": 1505.4,
+    "total_us": 1476.0,
+    "own_us": 1479.2,
     "peak_us": 206.2,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 207.9,
-    "own_us": 207.2,
-    "peak_us": 31.7,
+    "total_us": 214.0,
+    "own_us": 208.8,
+    "peak_us": 33.0,
     "class": "light"
    }
   },
@@ -378,17 +378,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 802.2,
-    "own_us": 803.0,
-    "peak_us": 106.8,
+    "total_us": 810.9,
+    "own_us": 811.2,
+    "peak_us": 106.5,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 8,
-    "total_us": 132.8,
-    "own_us": 134.7,
-    "peak_us": 19.1,
+    "total_us": 144.6,
+    "own_us": 139.1,
+    "peak_us": 20.0,
     "class": "light"
    }
   },
@@ -400,17 +400,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 406.3,
+    "total_us": 404.6,
     "own_us": 405.6,
-    "peak_us": 106.7,
+    "peak_us": 108.4,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 65.3,
-    "own_us": 64.8,
-    "peak_us": 19.3,
+    "total_us": 72.7,
+    "own_us": 66.6,
+    "peak_us": 19.8,
     "class": "light"
    }
   },
@@ -422,17 +422,17 @@
    "down": {
     "status": "ok",
     "passes": 26,
-    "total_us": 5709.6,
-    "own_us": 5732.4,
-    "peak_us": 308.0,
+    "total_us": 5603.0,
+    "own_us": 5633.2,
+    "peak_us": 305.7,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 25,
-    "total_us": 783.4,
-    "own_us": 795.6,
-    "peak_us": 45.2,
+    "total_us": 784.1,
+    "own_us": 795.3,
+    "peak_us": 44.9,
     "class": "medium"
    }
   },
@@ -444,17 +444,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 3091.5,
-    "own_us": 3090.9,
-    "peak_us": 206.7,
+    "total_us": 3077.2,
+    "own_us": 3078.6,
+    "peak_us": 206.0,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 17,
-    "total_us": 398.7,
-    "own_us": 404.5,
-    "peak_us": 31.6,
+    "total_us": 407.5,
+    "own_us": 409.8,
+    "peak_us": 31.8,
     "class": "medium"
    }
   },
@@ -466,17 +466,17 @@
    "down": {
     "status": "ok",
     "passes": 26,
-    "total_us": 5146.4,
-    "own_us": 5172.0,
+    "total_us": 5331.7,
+    "own_us": 5363.3,
     "peak_us": 305.6,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 25,
-    "total_us": 809.8,
-    "own_us": 818.0,
-    "peak_us": 47.4,
+    "total_us": 822.3,
+    "own_us": 827.2,
+    "peak_us": 45.0,
     "class": "medium"
    }
   },
@@ -488,17 +488,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 2932.9,
-    "own_us": 2941.5,
-    "peak_us": 205.8,
+    "total_us": 2885.9,
+    "own_us": 2896.0,
+    "peak_us": 206.0,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 17,
-    "total_us": 412.4,
-    "own_us": 415.8,
-    "peak_us": 31.4,
+    "total_us": 408.5,
+    "own_us": 410.8,
+    "peak_us": 31.6,
     "class": "medium"
    }
   },
@@ -510,17 +510,17 @@
    "down": {
     "status": "ok",
     "passes": 19,
-    "total_us": 4158.5,
-    "own_us": 4179.3,
-    "peak_us": 398.0,
+    "total_us": 4624.3,
+    "own_us": 4643.1,
+    "peak_us": 398.4,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 635.2,
-    "own_us": 642.7,
-    "peak_us": 57.4,
+    "total_us": 662.3,
+    "own_us": 662.2,
+    "peak_us": 56.6,
     "class": "medium"
    }
   },
@@ -532,17 +532,17 @@
    "down": {
     "status": "ok",
     "passes": 19,
-    "total_us": 4324.6,
-    "own_us": 4349.3,
-    "peak_us": 397.5,
+    "total_us": 4090.7,
+    "own_us": 4116.5,
+    "peak_us": 400.6,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 660.0,
-    "own_us": 660.7,
-    "peak_us": 58.7,
+    "total_us": 649.5,
+    "own_us": 652.4,
+    "peak_us": 56.6,
     "class": "medium"
    }
   },
@@ -554,17 +554,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.4,
-    "own_us": 34.6,
-    "peak_us": 35.2,
+    "total_us": 29.2,
+    "own_us": 34.0,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 11,
-    "total_us": 187.0,
-    "own_us": 286.1,
-    "peak_us": 56.0,
+    "total_us": 179.9,
+    "own_us": 279.1,
+    "peak_us": 55.9,
     "class": "light"
    }
   },
@@ -576,17 +576,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.3,
-    "own_us": 34.6,
+    "total_us": 36.6,
+    "own_us": 34.9,
     "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 10,
-    "total_us": 116.1,
-    "own_us": 215.0,
-    "peak_us": 56.8,
+    "total_us": 110.0,
+    "own_us": 208.9,
+    "peak_us": 56.3,
     "class": "light"
    }
   },
@@ -598,16 +598,16 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 38.3,
-    "own_us": 34.9,
-    "peak_us": 35.4,
+    "total_us": 32.2,
+    "own_us": 34.3,
+    "peak_us": 35.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 44.0,
-    "own_us": 143.1,
+    "total_us": 40.2,
+    "own_us": 139.2,
     "peak_us": 56.3,
     "class": "light"
    }
@@ -620,17 +620,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 36.9,
-    "own_us": 34.7,
-    "peak_us": 35.1,
+    "total_us": 32.4,
+    "own_us": 34.3,
+    "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 26,
-    "total_us": 742.9,
-    "own_us": 842.7,
-    "peak_us": 55.7,
+    "total_us": 753.7,
+    "own_us": 852.6,
+    "peak_us": 55.5,
     "class": "medium"
    }
   },
@@ -642,17 +642,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.4,
-    "own_us": 34.6,
-    "peak_us": 35.1,
+    "total_us": 33.6,
+    "own_us": 34.5,
+    "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 19,
-    "total_us": 393.2,
-    "own_us": 492.3,
-    "peak_us": 55.7,
+    "total_us": 389.8,
+    "own_us": 489.3,
+    "peak_us": 55.5,
     "class": "medium"
    }
   },
@@ -664,17 +664,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 565.3,
-    "own_us": 494.6,
-    "peak_us": 123.4,
+    "total_us": 551.3,
+    "own_us": 487.0,
+    "peak_us": 123.7,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 22.0,
-    "own_us": 121.1,
-    "peak_us": 56.7,
+    "total_us": 21.2,
+    "own_us": 120.2,
+    "peak_us": 56.1,
     "class": "light"
    }
   },
@@ -686,17 +686,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 558.3,
-    "own_us": 490.9,
-    "peak_us": 123.4,
+    "total_us": 564.6,
+    "own_us": 495.6,
+    "peak_us": 123.8,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 20.8,
-    "own_us": 120.3,
-    "peak_us": 56.7,
+    "total_us": 19.1,
+    "own_us": 118.8,
+    "peak_us": 56.2,
     "class": "light"
    }
   },
@@ -708,17 +708,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 72.1,
-    "own_us": 184.5,
-    "peak_us": 115.6,
+    "total_us": 62.3,
+    "own_us": 179.6,
+    "peak_us": 115.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 10.1,
+    "total_us": 10.6,
     "own_us": 28.3,
-    "peak_us": 20.4,
+    "peak_us": 20.8,
     "class": "light"
    }
   },
@@ -730,17 +730,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 73.9,
-    "own_us": 185.5,
-    "peak_us": 115.6,
+    "total_us": 70.6,
+    "own_us": 184.5,
+    "peak_us": 117.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 10.6,
-    "own_us": 28.6,
-    "peak_us": 20.5,
+    "total_us": 12.2,
+    "own_us": 28.4,
+    "peak_us": 20.8,
     "class": "light"
    }
   },
@@ -752,17 +752,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.4,
-    "own_us": 34.6,
+    "total_us": 33.9,
+    "own_us": 34.5,
     "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 11,
-    "total_us": 179.8,
-    "own_us": 279.9,
-    "peak_us": 55.8,
+    "total_us": 186.6,
+    "own_us": 285.2,
+    "peak_us": 55.7,
     "class": "light"
    }
   },
@@ -774,17 +774,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 34.1,
-    "own_us": 34.4,
+    "total_us": 30.7,
+    "own_us": 34.0,
     "peak_us": 35.1,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 10,
-    "total_us": 111.3,
-    "own_us": 211.0,
-    "peak_us": 56.6,
+    "total_us": 115.9,
+    "own_us": 215.1,
+    "peak_us": 56.1,
     "class": "light"
    }
   },
@@ -796,17 +796,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.4,
-    "own_us": 34.5,
-    "peak_us": 35.1,
+    "total_us": 76.4,
+    "own_us": 35.9,
+    "peak_us": 41.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 43.0,
-    "own_us": 142.1,
-    "peak_us": 56.7,
+    "total_us": 41.5,
+    "own_us": 141.0,
+    "peak_us": 55.7,
     "class": "light"
    }
   },
@@ -818,17 +818,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.3,
-    "own_us": 34.4,
-    "peak_us": 35.2,
+    "total_us": 76.0,
+    "own_us": 33.8,
+    "peak_us": 35.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 26,
-    "total_us": 744.7,
-    "own_us": 843.3,
-    "peak_us": 55.6,
+    "total_us": 740.1,
+    "own_us": 840.0,
+    "peak_us": 55.3,
     "class": "medium"
    }
   },
@@ -840,17 +840,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 34.2,
-    "own_us": 34.3,
-    "peak_us": 35.6,
+    "total_us": 72.0,
+    "own_us": 33.4,
+    "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 19,
-    "total_us": 379.8,
-    "own_us": 480.1,
-    "peak_us": 55.7,
+    "total_us": 395.3,
+    "own_us": 494.2,
+    "peak_us": 56.0,
     "class": "medium"
    }
   },
@@ -862,17 +862,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 94.4,
-    "own_us": 91.1,
-    "peak_us": 33.9,
+    "total_us": 127.8,
+    "own_us": 87.9,
+    "peak_us": 34.1,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 19,
-    "total_us": 157.5,
-    "own_us": 256.8,
-    "peak_us": 56.6,
+    "total_us": 163.5,
+    "own_us": 262.4,
+    "peak_us": 56.0,
     "class": "light"
    }
   },
@@ -884,17 +884,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 64.8,
-    "own_us": 62.8,
-    "peak_us": 34.0,
+    "total_us": 104.6,
+    "own_us": 61.3,
+    "peak_us": 33.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 4.8,
-    "own_us": 104.1,
-    "peak_us": 56.6,
+    "total_us": 5.6,
+    "own_us": 104.6,
+    "peak_us": 56.5,
     "class": "light"
    }
   },
@@ -906,17 +906,17 @@
    "down": {
     "status": "ok",
     "passes": 7,
-    "total_us": 810.6,
-    "own_us": 743.0,
-    "peak_us": 123.0,
+    "total_us": 760.3,
+    "own_us": 736.4,
+    "peak_us": 126.9,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 7,
-    "total_us": 56.4,
+    "total_us": 57.1,
     "own_us": 157.0,
-    "peak_us": 56.6,
+    "peak_us": 56.3,
     "class": "light"
    }
   },
@@ -928,17 +928,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 64.3,
+    "total_us": 21.7,
     "own_us": 62.4,
-    "peak_us": 34.0,
+    "peak_us": 34.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 2.5,
-    "own_us": 103.2,
-    "peak_us": 56.4,
+    "total_us": 6.0,
+    "own_us": 104.6,
+    "peak_us": 56.0,
     "class": "light"
    }
   },
@@ -950,17 +950,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 32.6,
+    "total_us": 0.0,
     "own_us": 34.0,
-    "peak_us": 35.1,
+    "peak_us": 34.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 24,
-    "total_us": 467.0,
-    "own_us": 567.0,
-    "peak_us": 116.6,
+    "total_us": 431.1,
+    "own_us": 531.9,
+    "peak_us": 116.4,
     "class": "medium"
    }
   },
@@ -972,17 +972,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 39.4,
-    "own_us": 34.7,
-    "peak_us": 35.2,
+    "total_us": 0.0,
+    "own_us": 34.5,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 257.4,
-    "own_us": 358.1,
-    "peak_us": 78.5,
+    "total_us": 254.3,
+    "own_us": 354.3,
+    "peak_us": 78.7,
     "class": "medium"
    }
   },
@@ -994,17 +994,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 31.1,
-    "own_us": 33.8,
-    "peak_us": 35.1,
+    "total_us": 0.0,
+    "own_us": 34.3,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 33,
-    "total_us": 1264.5,
-    "own_us": 1365.2,
-    "peak_us": 304.9,
+    "total_us": 1227.8,
+    "own_us": 1328.8,
+    "peak_us": 306.2,
     "class": "heavy"
    }
   },
@@ -1016,17 +1016,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 38.1,
-    "own_us": 34.7,
-    "peak_us": 35.2,
+    "total_us": 0.0,
+    "own_us": 34.3,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 50,
-    "total_us": 2153.6,
-    "own_us": 2256.2,
-    "peak_us": 387.1,
+    "total_us": 2223.7,
+    "own_us": 2322.7,
+    "peak_us": 385.4,
     "class": "heavy"
    }
   },
@@ -1038,17 +1038,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 84.8,
-    "own_us": 34.6,
-    "peak_us": 35.1,
+    "total_us": 0.0,
+    "own_us": 34.0,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 60,
-    "total_us": 1277.4,
-    "own_us": 1380.8,
-    "peak_us": 58.8,
+    "total_us": 1324.6,
+    "own_us": 1425.6,
+    "peak_us": 58.9,
     "class": "heavy"
    }
   },
@@ -1060,17 +1060,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 79.6,
-    "own_us": 33.9,
-    "peak_us": 35.1,
+    "total_us": 0.0,
+    "own_us": 34.6,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 60,
-    "total_us": 1341.5,
-    "own_us": 1448.4,
-    "peak_us": 92.7,
+    "total_us": 1578.6,
+    "own_us": 1678.2,
+    "peak_us": 91.4,
     "class": "heavy"
    }
   },
@@ -1082,17 +1082,17 @@
    "down": {
     "status": "ok",
     "passes": 7,
-    "total_us": 814.1,
-    "own_us": 744.5,
+    "total_us": 766.9,
+    "own_us": 741.4,
     "peak_us": 123.2,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 7,
-    "total_us": 55.0,
-    "own_us": 156.2,
-    "peak_us": 55.8,
+    "total_us": 58.0,
+    "own_us": 157.0,
+    "peak_us": 56.2,
     "class": "light"
    }
   },
@@ -1104,16 +1104,16 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 30.0,
-    "own_us": 33.4,
+    "total_us": 0.0,
+    "own_us": 34.1,
     "peak_us": 34.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 12,
-    "total_us": 137.4,
-    "own_us": 238.3,
+    "total_us": 135.0,
+    "own_us": 234.5,
     "peak_us": 56.0,
     "class": "light"
    }
@@ -1130,9 +1130,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 616.5,
-    "own_us": 726.7,
-    "peak_us": 126.1,
+    "total_us": 628.1,
+    "own_us": 735.7,
+    "peak_us": 125.3,
     "class": "medium"
    }
   },
@@ -1148,9 +1148,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 594.8,
-    "own_us": 706.0,
-    "peak_us": 125.8,
+    "total_us": 574.3,
+    "own_us": 685.2,
+    "peak_us": 125.9,
     "class": "medium"
    }
   },
@@ -1166,9 +1166,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 614.7,
-    "own_us": 724.6,
-    "peak_us": 125.8,
+    "total_us": 569.7,
+    "own_us": 679.9,
+    "peak_us": 125.6,
     "class": "medium"
    }
   },
@@ -1184,9 +1184,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 4905.1,
-    "own_us": 4981.4,
-    "peak_us": 1108.0,
+    "total_us": 5318.0,
+    "own_us": 5383.9,
+    "peak_us": 1108.2,
     "class": "heavy"
    }
   },
@@ -1202,9 +1202,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 5235.3,
-    "own_us": 5305.6,
-    "peak_us": 1192.1,
+    "total_us": 4958.1,
+    "own_us": 5029.0,
+    "peak_us": 1208.8,
     "class": "heavy"
    }
   },
@@ -1220,9 +1220,9 @@
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 5320.8,
-    "own_us": 5390.0,
-    "peak_us": 1179.6,
+    "total_us": 4987.9,
+    "own_us": 5057.2,
+    "peak_us": 1179.9,
     "class": "heavy"
    }
   },
@@ -1234,17 +1234,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 43580.7,
-    "own_us": 43728.3,
-    "peak_us": 3708.8,
+    "total_us": 43318.2,
+    "own_us": 43510.6,
+    "peak_us": 3658.8,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 13741.2,
-    "own_us": 13857.1,
-    "peak_us": 1419.2,
+    "total_us": 12594.6,
+    "own_us": 12709.2,
+    "peak_us": 1392.8,
     "class": "heavy"
    }
   },
@@ -1256,17 +1256,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 43438.8,
-    "own_us": 43586.3,
-    "peak_us": 3676.1,
+    "total_us": 43418.6,
+    "own_us": 43611.6,
+    "peak_us": 3650.1,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 12856.2,
-    "own_us": 12973.0,
-    "peak_us": 1368.1,
+    "total_us": 12199.5,
+    "own_us": 12315.6,
+    "peak_us": 1277.0,
     "class": "heavy"
    }
   },
@@ -1278,17 +1278,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 43758.2,
-    "own_us": 43905.1,
-    "peak_us": 3813.4,
+    "total_us": 43829.5,
+    "own_us": 44022.3,
+    "peak_us": 3658.9,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 14086.6,
-    "own_us": 14203.4,
-    "peak_us": 1421.0,
+    "total_us": 14032.1,
+    "own_us": 14146.6,
+    "peak_us": 1342.7,
     "class": "heavy"
    }
   },
@@ -1304,9 +1304,9 @@
    "up": {
     "status": "ok",
     "passes": 27,
-    "total_us": 606.0,
-    "own_us": 725.5,
-    "peak_us": 74.9,
+    "total_us": 669.3,
+    "own_us": 784.3,
+    "peak_us": 82.4,
     "class": "medium"
    }
   },
@@ -1322,9 +1322,9 @@
    "up": {
     "status": "ok",
     "passes": 15,
-    "total_us": 198.2,
-    "own_us": 316.7,
-    "peak_us": 75.8,
+    "total_us": 208.1,
+    "own_us": 323.5,
+    "peak_us": 78.9,
     "class": "light"
    }
   },
@@ -1336,17 +1336,17 @@
    "down": {
     "status": "ok",
     "passes": 28,
-    "total_us": 470.8,
-    "own_us": 470.4,
-    "peak_us": 43.8,
+    "total_us": 440.7,
+    "own_us": 481.2,
+    "peak_us": 44.2,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 28,
-    "total_us": 116.9,
-    "own_us": 115.5,
-    "peak_us": 10.7,
+    "total_us": 121.2,
+    "own_us": 116.0,
+    "peak_us": 10.0,
     "class": "light"
    }
   },
@@ -1358,17 +1358,17 @@
    "down": {
     "status": "ok",
     "passes": 26,
-    "total_us": 190.7,
-    "own_us": 187.2,
-    "peak_us": 35.6,
+    "total_us": 144.7,
+    "own_us": 185.9,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 26,
-    "total_us": 75.2,
-    "own_us": 72.0,
-    "peak_us": 8.6,
+    "total_us": 79.5,
+    "own_us": 72.5,
+    "peak_us": 8.7,
     "class": "light"
    }
   },
@@ -1380,16 +1380,16 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 311.7,
-    "own_us": 313.7,
-    "peak_us": 37.9,
+    "total_us": 277.1,
+    "own_us": 318.5,
+    "peak_us": 36.9,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 86.8,
-    "own_us": 84.7,
+    "total_us": 90.6,
+    "own_us": 85.7,
     "peak_us": 8.6,
     "class": "light"
    }
@@ -1402,17 +1402,17 @@
    "down": {
     "status": "ok",
     "passes": 18,
-    "total_us": 157.8,
-    "own_us": 153.1,
-    "peak_us": 35.7,
+    "total_us": 103.0,
+    "own_us": 148.9,
+    "peak_us": 35.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 18,
-    "total_us": 67.3,
-    "own_us": 64.5,
-    "peak_us": 8.4,
+    "total_us": 65.8,
+    "own_us": 62.3,
+    "peak_us": 8.2,
     "class": "light"
    }
   },
@@ -1424,17 +1424,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 628.5,
-    "own_us": 630.4,
-    "peak_us": 477.1,
+    "total_us": 546.0,
+    "own_us": 603.6,
+    "peak_us": 478.1,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 2,
     "total_us": 91.8,
-    "own_us": 88.2,
-    "peak_us": 60.5,
+    "own_us": 87.8,
+    "peak_us": 65.1,
     "class": "light"
    }
   },
@@ -1446,16 +1446,16 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 779.1,
-    "own_us": 776.5,
-    "peak_us": 285.8,
+    "total_us": 700.8,
+    "own_us": 754.7,
+    "peak_us": 286.1,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 157.7,
-    "own_us": 154.2,
+    "total_us": 156.2,
+    "own_us": 151.2,
     "peak_us": 50.3,
     "class": "light"
    }
@@ -1468,17 +1468,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 769.9,
-    "own_us": 769.6,
-    "peak_us": 286.0,
+    "total_us": 731.5,
+    "own_us": 773.5,
+    "peak_us": 286.4,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 158.8,
-    "own_us": 154.3,
-    "peak_us": 50.7,
+    "total_us": 162.3,
+    "own_us": 155.3,
+    "peak_us": 50.4,
     "class": "light"
    }
   },
@@ -1490,17 +1490,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 712.2,
-    "own_us": 735.5,
-    "peak_us": 271.8,
+    "total_us": 744.8,
+    "own_us": 788.5,
+    "peak_us": 271.4,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 147.7,
-    "own_us": 142.9,
-    "peak_us": 42.6,
+    "total_us": 147.6,
+    "own_us": 141.1,
+    "peak_us": 42.8,
     "class": "light"
    }
   },
@@ -1512,16 +1512,16 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 761.4,
-    "own_us": 769.9,
-    "peak_us": 272.2,
+    "total_us": 740.6,
+    "own_us": 784.7,
+    "peak_us": 273.0,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 141.9,
-    "own_us": 140.1,
+    "total_us": 148.4,
+    "own_us": 141.4,
     "peak_us": 42.7,
     "class": "light"
    }
@@ -1534,17 +1534,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 2525.5,
-    "own_us": 2530.4,
-    "peak_us": 1981.7,
+    "total_us": 2485.8,
+    "own_us": 2535.0,
+    "peak_us": 1991.2,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 412.4,
-    "own_us": 409.2,
-    "peak_us": 290.0,
+    "total_us": 413.3,
+    "own_us": 407.9,
+    "peak_us": 287.7,
     "class": "medium"
    }
   },
@@ -1556,17 +1556,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 2433.4,
-    "own_us": 2461.4,
-    "peak_us": 2190.1,
+    "total_us": 2363.8,
+    "own_us": 2439.0,
+    "peak_us": 2201.3,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 402.6,
-    "own_us": 405.0,
-    "peak_us": 297.3,
+    "total_us": 424.3,
+    "own_us": 416.4,
+    "peak_us": 297.4,
     "class": "medium"
    }
   },
@@ -1578,17 +1578,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 782.5,
-    "own_us": 783.7,
-    "peak_us": 272.4,
+    "total_us": 746.2,
+    "own_us": 789.3,
+    "peak_us": 271.0,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 144.6,
-    "own_us": 141.4,
-    "peak_us": 42.5,
+    "total_us": 152.1,
+    "own_us": 143.6,
+    "peak_us": 43.0,
     "class": "light"
    }
   },
@@ -1600,17 +1600,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 776.6,
-    "own_us": 778.9,
-    "peak_us": 270.9,
+    "total_us": 699.1,
+    "own_us": 752.7,
+    "peak_us": 271.3,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 146.4,
-    "own_us": 142.1,
-    "peak_us": 42.9,
+    "total_us": 147.0,
+    "own_us": 141.7,
+    "peak_us": 42.8,
     "class": "light"
    }
   },
@@ -1622,17 +1622,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 2468.2,
-    "own_us": 2478.5,
-    "peak_us": 1984.8,
+    "total_us": 2365.2,
+    "own_us": 2425.3,
+    "peak_us": 1986.6,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 403.9,
-    "own_us": 403.5,
-    "peak_us": 289.4,
+    "total_us": 413.9,
+    "own_us": 409.8,
+    "peak_us": 287.4,
     "class": "medium"
    }
   },
@@ -1644,17 +1644,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 2271.0,
-    "own_us": 2313.0,
-    "peak_us": 2191.9,
+    "total_us": 2743.5,
+    "own_us": 2788.9,
+    "peak_us": 2197.3,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 412.5,
-    "own_us": 410.3,
-    "peak_us": 297.4,
+    "total_us": 406.6,
+    "own_us": 405.0,
+    "peak_us": 296.9,
     "class": "medium"
    }
   },
@@ -1666,17 +1666,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 70.0,
-    "own_us": 68.7,
-    "peak_us": 35.3,
+    "total_us": 29.7,
+    "own_us": 70.0,
+    "peak_us": 36.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 6.8,
-    "own_us": 8.6,
-    "peak_us": 9.7,
+    "total_us": 9.7,
+    "own_us": 8.7,
+    "peak_us": 9.9,
     "class": "light"
    }
   },
@@ -1688,15 +1688,15 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 71.4,
-    "own_us": 69.0,
-    "peak_us": 35.4,
+    "total_us": 28.2,
+    "own_us": 69.6,
+    "peak_us": 35.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 6.4,
+    "total_us": 11.3,
     "own_us": 8.7,
     "peak_us": 9.8,
     "class": "light"
@@ -1710,17 +1710,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 71.7,
-    "own_us": 69.4,
-    "peak_us": 35.4,
+    "total_us": 21.9,
+    "own_us": 68.4,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 7.2,
+    "total_us": 8.3,
     "own_us": 8.7,
-    "peak_us": 9.8,
+    "peak_us": 10.0,
     "class": "light"
    }
   },
@@ -1732,17 +1732,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 71.8,
-    "own_us": 69.5,
-    "peak_us": 35.3,
+    "total_us": 27.0,
+    "own_us": 69.7,
+    "peak_us": 35.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 62.8,
-    "own_us": 9.1,
-    "peak_us": 11.2,
+    "total_us": 10.6,
+    "own_us": 8.9,
+    "peak_us": 10.0,
     "class": "light"
    }
   },
@@ -1754,17 +1754,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 72.3,
-    "own_us": 69.7,
-    "peak_us": 35.3,
+    "total_us": 72.7,
+    "own_us": 69.9,
+    "peak_us": 35.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 10.5,
-    "own_us": 9.7,
-    "peak_us": 11.0,
+    "total_us": 8.1,
+    "own_us": 8.9,
+    "peak_us": 9.9,
     "class": "light"
    }
   },
@@ -1776,17 +1776,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 15.1,
-    "own_us": 38.2,
-    "peak_us": 20.7,
+    "total_us": 20.0,
+    "own_us": 38.3,
+    "peak_us": 20.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 39.9,
-    "own_us": 121.8,
-    "peak_us": 72.1,
+    "total_us": 39.3,
+    "own_us": 111.3,
+    "peak_us": 71.8,
     "class": "light"
    }
   },
@@ -1798,16 +1798,16 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 34.0,
-    "own_us": 29.4,
-    "peak_us": 29.8,
+    "total_us": 33.9,
+    "own_us": 29.1,
+    "peak_us": 30.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 3.9,
+    "total_us": 8.8,
+    "own_us": 4.0,
     "peak_us": 4.1,
     "class": "light"
    }
@@ -1820,17 +1820,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 22.2,
-    "own_us": 39.4,
-    "peak_us": 20.8,
+    "total_us": 21.8,
+    "own_us": 38.8,
+    "peak_us": 20.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 44.3,
-    "own_us": 125.5,
-    "peak_us": 71.6,
+    "total_us": 39.1,
+    "own_us": 111.5,
+    "peak_us": 71.2,
     "class": "light"
    }
   },
@@ -1842,16 +1842,16 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 33.9,
-    "own_us": 31.3,
-    "peak_us": 31.8,
+    "total_us": 35.3,
+    "own_us": 31.1,
+    "peak_us": 31.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 4.7,
+    "total_us": 5.4,
+    "own_us": 4.6,
     "peak_us": 5.0,
     "class": "light"
    }
@@ -1864,17 +1864,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 125.7,
-    "own_us": 123.1,
-    "peak_us": 44.8,
+    "total_us": 125.3,
+    "own_us": 122.7,
+    "peak_us": 45.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 10.9,
+    "total_us": 18.1,
     "own_us": 21.0,
-    "peak_us": 12.1,
+    "peak_us": 12.0,
     "class": "light"
    }
   },
@@ -1886,17 +1886,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 36.0,
-    "own_us": 47.1,
-    "peak_us": 18.0,
+    "total_us": 34.0,
+    "own_us": 46.6,
+    "peak_us": 17.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 0.0,
-    "own_us": 15.9,
-    "peak_us": 9.8,
+    "total_us": 3.5,
+    "own_us": 15.3,
+    "peak_us": 9.4,
     "class": "light"
    }
   },
@@ -1908,17 +1908,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 73.1,
-    "own_us": 71.9,
-    "peak_us": 38.3,
+    "total_us": 73.6,
+    "own_us": 71.8,
+    "peak_us": 37.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.7,
-    "own_us": 10.5,
-    "peak_us": 11.6,
+    "total_us": 8.6,
+    "own_us": 10.2,
+    "peak_us": 11.4,
     "class": "light"
    }
   },
@@ -1930,17 +1930,17 @@
    "down": {
     "status": "ok",
     "passes": 5,
-    "total_us": 56.7,
-    "own_us": 78.6,
-    "peak_us": 30.6,
+    "total_us": 55.3,
+    "own_us": 78.0,
+    "peak_us": 30.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 47.2,
-    "own_us": 129.8,
-    "peak_us": 72.1,
+    "total_us": 54.6,
+    "own_us": 127.0,
+    "peak_us": 71.4,
     "class": "light"
    }
   },
@@ -1968,16 +1968,16 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 8.4,
-    "own_us": 7.3,
+    "total_us": 11.2,
+    "own_us": 7.4,
     "peak_us": 7.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 1.4,
+    "total_us": 0.8,
+    "own_us": 1.5,
     "peak_us": 1.6,
     "class": "light"
    }
@@ -1990,17 +1990,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 70.7,
-    "own_us": 69.2,
-    "peak_us": 35.2,
+    "total_us": 71.3,
+    "own_us": 69.5,
+    "peak_us": 35.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 9.5,
-    "peak_us": 10.5,
+    "total_us": 7.8,
+    "own_us": 9.0,
+    "peak_us": 9.9,
     "class": "light"
    }
   },
@@ -2012,17 +2012,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 72.6,
-    "own_us": 69.7,
-    "peak_us": 35.3,
+    "total_us": 69.4,
+    "own_us": 69.0,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 9.5,
-    "peak_us": 13.5,
+    "total_us": 7.4,
+    "own_us": 8.9,
+    "peak_us": 9.9,
     "class": "light"
    }
   },
@@ -2034,17 +2034,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 69.7,
-    "own_us": 69.5,
-    "peak_us": 35.7,
+    "total_us": 71.8,
+    "own_us": 70.2,
+    "peak_us": 36.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 2.6,
-    "own_us": 9.4,
-    "peak_us": 10.6,
+    "total_us": 11.6,
+    "own_us": 9.0,
+    "peak_us": 10.0,
     "class": "light"
    }
   },
@@ -2056,17 +2056,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 70.6,
-    "own_us": 69.1,
-    "peak_us": 35.4,
+    "total_us": 74.0,
+    "own_us": 69.9,
+    "peak_us": 35.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 5.8,
-    "own_us": 9.0,
-    "peak_us": 10.4,
+    "total_us": 14.2,
+    "own_us": 8.8,
+    "peak_us": 10.1,
     "class": "light"
    }
   },
@@ -2094,17 +2094,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 68.6,
-    "own_us": 69.8,
-    "peak_us": 36.6,
+    "total_us": 73.9,
+    "own_us": 71.0,
+    "peak_us": 36.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 5.1,
-    "own_us": 10.4,
-    "peak_us": 11.8,
+    "total_us": 13.9,
+    "own_us": 10.1,
+    "peak_us": 11.1,
     "class": "light"
    }
   },
@@ -2116,17 +2116,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 73.4,
-    "own_us": 71.0,
+    "total_us": 72.1,
+    "own_us": 70.6,
     "peak_us": 36.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 10.5,
-    "peak_us": 11.8,
+    "total_us": 10.4,
+    "own_us": 10.1,
+    "peak_us": 11.0,
     "class": "light"
    }
   },
@@ -2138,17 +2138,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 67.3,
-    "own_us": 69.7,
-    "peak_us": 36.9,
+    "total_us": 74.2,
+    "own_us": 71.2,
+    "peak_us": 37.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 10.5,
-    "peak_us": 11.8,
+    "total_us": 7.3,
+    "own_us": 9.8,
+    "peak_us": 11.2,
     "class": "light"
    }
   },
@@ -2160,17 +2160,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 71.1,
+    "total_us": 70.4,
     "own_us": 70.3,
-    "peak_us": 36.6,
+    "peak_us": 36.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.1,
-    "own_us": 10.6,
-    "peak_us": 11.7,
+    "total_us": 7.5,
+    "own_us": 9.8,
+    "peak_us": 11.1,
     "class": "light"
    }
   },
@@ -2183,16 +2183,16 @@
     "status": "ok",
     "passes": 2,
     "total_us": 68.2,
-    "own_us": 69.2,
-    "peak_us": 36.3,
+    "own_us": 69.1,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 1.3,
-    "own_us": 10.2,
-    "peak_us": 11.5,
+    "total_us": 5.6,
+    "own_us": 9.2,
+    "peak_us": 10.7,
     "class": "light"
    }
   },
@@ -2204,17 +2204,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 12.4,
-    "own_us": 30.9,
-    "peak_us": 18.3,
+    "total_us": 13.0,
+    "own_us": 31.3,
+    "peak_us": 18.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 207.8,
-    "own_us": 290.9,
-    "peak_us": 128.6,
+    "total_us": 218.3,
+    "own_us": 290.0,
+    "peak_us": 127.6,
     "class": "light"
    }
   },
@@ -2226,17 +2226,17 @@
    "down": {
     "status": "ok",
     "passes": 6,
-    "total_us": 129.3,
-    "own_us": 147.9,
-    "peak_us": 47.0,
+    "total_us": 125.6,
+    "own_us": 146.1,
+    "peak_us": 46.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 27.6,
-    "own_us": 108.8,
-    "peak_us": 57.3,
+    "total_us": 35.3,
+    "own_us": 107.1,
+    "peak_us": 57.0,
     "class": "light"
    }
   },
@@ -2252,9 +2252,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 6.9,
-    "own_us": 137.7,
-    "peak_us": 83.0,
+    "total_us": 16.0,
+    "own_us": 135.6,
+    "peak_us": 82.4,
     "class": "light"
    }
   },
@@ -2266,17 +2266,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 46.1,
-    "own_us": 63.4,
-    "peak_us": 35.4,
+    "total_us": 95.6,
+    "own_us": 73.2,
+    "peak_us": 37.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 119.7,
-    "own_us": 201.5,
-    "peak_us": 111.8,
+    "total_us": 121.4,
+    "own_us": 194.1,
+    "peak_us": 111.0,
     "class": "light"
    }
   },
@@ -2288,17 +2288,17 @@
    "down": {
     "status": "ok",
     "passes": 4,
-    "total_us": 310.8,
-    "own_us": 481.0,
-    "peak_us": 414.8,
+    "total_us": 347.4,
+    "own_us": 481.6,
+    "peak_us": 416.0,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 38.5,
-    "own_us": 81.3,
-    "peak_us": 55.8,
+    "total_us": 52.3,
+    "own_us": 82.1,
+    "peak_us": 56.2,
     "class": "light"
    }
   },
@@ -2308,19 +2308,15 @@
    "sha256": "d3aeef03c2016359a85438a79de3d371537048e7304843f59d40856f53291b6b",
    "class": "light",
    "down": {
-    "status": "ambiguous",
-    "passes": 0,
-    "total_us": 50.0,
-    "own_us": 0.0,
-    "peak_us": 0.0,
-    "class": "light"
+    "status": "notrun",
+    "class": "none"
    },
    "up": {
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 107.2,
-    "peak_us": 80.0,
+    "own_us": 106.3,
+    "peak_us": 82.6,
     "class": "light"
    }
   },
@@ -2332,17 +2328,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 95.4,
-    "own_us": 62.7,
-    "peak_us": 37.4,
+    "total_us": 92.7,
+    "own_us": 64.3,
+    "peak_us": 37.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 0.0,
+    "total_us": 4.7,
     "own_us": 12.4,
-    "peak_us": 9.1,
+    "peak_us": 9.2,
     "class": "light"
    }
   },
@@ -2350,11 +2346,11 @@
    "name": "nnedi3-nns128-win8x4",
    "file": "mpv-prescalers/compute/nnedi3-nns128-win8x4.hook",
    "sha256": "e8be269ac41c0344e169b4e36309a7cc949be12f11c38fb7f74c4c58c3b4ed94",
-   "class": "medium",
+   "class": "heavy",
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 43.7,
+    "total_us": 34.9,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2362,10 +2358,10 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 945.0,
-    "own_us": 1065.2,
-    "peak_us": 725.5,
-    "class": "medium"
+    "total_us": 1040.2,
+    "own_us": 1143.1,
+    "peak_us": 707.0,
+    "class": "heavy"
    }
   },
   {
@@ -2374,19 +2370,15 @@
    "sha256": "61bb55c4bde5c480592cb1ead6a7f5c7958024197f4540830926b2fd25454834",
    "class": "heavy",
    "down": {
-    "status": "ambiguous",
-    "passes": 0,
-    "total_us": 44.6,
-    "own_us": 0.0,
-    "peak_us": 0.0,
-    "class": "light"
+    "status": "notrun",
+    "class": "none"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 1791.3,
-    "own_us": 1912.6,
-    "peak_us": 1439.5,
+    "total_us": 2081.8,
+    "own_us": 2185.3,
+    "peak_us": 1405.0,
     "class": "heavy"
    }
   },
@@ -2396,19 +2388,15 @@
    "sha256": "6e79a13826abdccb40ecd6e34548e56fc38f4974cb8aafb09d65309a9b961ca9",
    "class": "light",
    "down": {
-    "status": "ambiguous",
-    "passes": 0,
-    "total_us": 44.9,
-    "own_us": 0.0,
-    "peak_us": 0.0,
-    "class": "light"
+    "status": "notrun",
+    "class": "none"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 71.2,
-    "own_us": 183.3,
-    "peak_us": 83.9,
+    "total_us": 85.5,
+    "own_us": 186.0,
+    "peak_us": 83.6,
     "class": "light"
    }
   },
@@ -2420,7 +2408,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 48.5,
+    "total_us": 37.2,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2428,9 +2416,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 122.7,
-    "own_us": 233.1,
-    "peak_us": 117.0,
+    "total_us": 133.9,
+    "own_us": 233.3,
+    "peak_us": 117.5,
     "class": "light"
    }
   },
@@ -2442,7 +2430,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 42.6,
+    "total_us": 36.1,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2450,9 +2438,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 1968.0,
-    "own_us": 2074.9,
-    "peak_us": 1393.3,
+    "total_us": 1974.4,
+    "own_us": 2073.5,
+    "peak_us": 1367.4,
     "class": "heavy"
    }
   },
@@ -2464,7 +2452,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 30.8,
+    "total_us": 39.7,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2472,9 +2460,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 3988.4,
-    "own_us": 4086.1,
-    "peak_us": 2791.6,
+    "total_us": 4126.3,
+    "own_us": 4227.3,
+    "peak_us": 2766.8,
     "class": "heavy"
    }
   },
@@ -2486,7 +2474,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 41.1,
+    "total_us": 34.8,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2494,9 +2482,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 186.4,
-    "own_us": 303.4,
-    "peak_us": 153.4,
+    "total_us": 186.1,
+    "own_us": 292.5,
+    "peak_us": 151.8,
     "class": "light"
    }
   },
@@ -2508,7 +2496,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 43.5,
+    "total_us": 39.5,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2516,9 +2504,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 304.5,
-    "own_us": 421.7,
-    "peak_us": 221.2,
+    "total_us": 300.0,
+    "own_us": 406.9,
+    "peak_us": 217.8,
     "class": "medium"
    }
   },
@@ -2530,7 +2518,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 46.1,
+    "total_us": 38.3,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2538,9 +2526,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 489.3,
-    "own_us": 606.9,
-    "peak_us": 375.9,
+    "total_us": 525.6,
+    "own_us": 631.8,
+    "peak_us": 365.6,
     "class": "medium"
    }
   },
@@ -2552,7 +2540,7 @@
    "down": {
     "status": "ambiguous",
     "passes": 0,
-    "total_us": 48.7,
+    "total_us": 38.2,
     "own_us": 0.0,
     "peak_us": 0.0,
     "class": "light"
@@ -2560,9 +2548,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 820.9,
-    "own_us": 940.0,
-    "peak_us": 591.2,
+    "total_us": 835.1,
+    "own_us": 939.0,
+    "peak_us": 567.3,
     "class": "medium"
    }
   },
@@ -2574,9 +2562,9 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 81.1,
-    "own_us": 34.1,
-    "peak_us": 35.2,
+    "total_us": 69.0,
+    "own_us": 34.6,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
@@ -2592,17 +2580,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 82.8,
+    "total_us": 70.9,
     "own_us": 149.1,
-    "peak_us": 116.0,
+    "peak_us": 116.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 0.3,
-    "own_us": 30.1,
-    "peak_us": 21.6,
+    "total_us": 10.8,
+    "own_us": 28.8,
+    "peak_us": 20.8,
     "class": "light"
    }
   },
@@ -2628,9 +2616,9 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 32.3,
-    "own_us": 34.1,
-    "peak_us": 35.2,
+    "total_us": 34.6,
+    "own_us": 34.9,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
@@ -2646,17 +2634,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 38.1,
-    "own_us": 150.6,
-    "peak_us": 123.5,
+    "total_us": 33.9,
+    "own_us": 148.9,
+    "peak_us": 116.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 11.3,
-    "own_us": 30.2,
-    "peak_us": 21.7,
+    "total_us": 13.1,
+    "own_us": 29.0,
+    "peak_us": 21.0,
     "class": "light"
    }
   },
@@ -2682,9 +2670,9 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 32.9,
-    "own_us": 34.1,
-    "peak_us": 35.1,
+    "total_us": 35.7,
+    "own_us": 34.9,
+    "peak_us": 35.7,
     "class": "light"
    },
    "up": {
@@ -2700,17 +2688,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 36.7,
-    "own_us": 149.8,
-    "peak_us": 116.1,
+    "total_us": 36.8,
+    "own_us": 150.6,
+    "peak_us": 116.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 12.6,
-    "own_us": 30.3,
-    "peak_us": 21.7,
+    "total_us": 9.9,
+    "own_us": 28.1,
+    "peak_us": 20.7,
     "class": "light"
    }
   },
@@ -2741,8 +2729,8 @@
     "status": "ok",
     "passes": 2,
     "total_us": 0.0,
-    "own_us": 89.3,
-    "peak_us": 76.9,
+    "own_us": 86.6,
+    "peak_us": 75.9,
     "class": "light"
    }
   },
@@ -2759,8 +2747,8 @@
     "status": "ok",
     "passes": 2,
     "total_us": 0.0,
-    "own_us": 96.9,
-    "peak_us": 77.2,
+    "own_us": 95.1,
+    "peak_us": 75.7,
     "class": "light"
    }
   },
@@ -2776,9 +2764,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 6.9,
-    "own_us": 114.7,
-    "peak_us": 76.8,
+    "total_us": 5.6,
+    "own_us": 108.6,
+    "peak_us": 76.1,
     "class": "light"
    }
   },
@@ -2795,8 +2783,8 @@
     "status": "ok",
     "passes": 2,
     "total_us": 0.0,
-    "own_us": 79.0,
-    "peak_us": 76.7,
+    "own_us": 78.8,
+    "peak_us": 76.6,
     "class": "light"
    }
   },
@@ -2813,8 +2801,8 @@
     "status": "ok",
     "passes": 2,
     "total_us": 0.0,
-    "own_us": 87.9,
-    "peak_us": 78.7,
+    "own_us": 86.7,
+    "peak_us": 78.0,
     "class": "light"
    }
   },
@@ -2831,8 +2819,8 @@
     "status": "ok",
     "passes": 2,
     "total_us": 0.0,
-    "own_us": 102.3,
-    "peak_us": 77.2,
+    "own_us": 99.1,
+    "peak_us": 76.1,
     "class": "light"
    }
   },
@@ -2844,17 +2832,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 33.6,
-    "own_us": 34.2,
-    "peak_us": 35.2,
+    "total_us": 37.5,
+    "own_us": 35.3,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 2.8,
-    "own_us": 104.1,
-    "peak_us": 57.5,
+    "total_us": 1.9,
+    "own_us": 101.2,
+    "peak_us": 56.1,
     "class": "light"
    }
   },
@@ -2866,17 +2854,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 32.4,
-    "own_us": 147.3,
-    "peak_us": 116.2,
+    "total_us": 35.3,
+    "own_us": 149.8,
+    "peak_us": 117.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 3.6,
-    "own_us": 123.8,
-    "peak_us": 57.4,
+    "total_us": 2.3,
+    "own_us": 120.0,
+    "peak_us": 56.4,
     "class": "light"
    }
   },
@@ -2893,8 +2881,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 101.5,
-    "peak_us": 76.5,
+    "own_us": 101.8,
+    "peak_us": 77.3,
     "class": "light"
    }
   },
@@ -2906,17 +2894,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 29.7,
-    "own_us": 33.7,
-    "peak_us": 35.2,
+    "total_us": 31.3,
+    "own_us": 34.4,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 27.7,
-    "own_us": 128.6,
-    "peak_us": 57.0,
+    "total_us": 27.6,
+    "own_us": 126.9,
+    "peak_us": 56.1,
     "class": "light"
    }
   },
@@ -2928,17 +2916,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 32.0,
-    "own_us": 147.3,
-    "peak_us": 116.1,
+    "total_us": 36.0,
+    "own_us": 150.0,
+    "peak_us": 116.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 22.8,
-    "own_us": 143.8,
-    "peak_us": 57.2,
+    "total_us": 29.3,
+    "own_us": 146.9,
+    "peak_us": 56.6,
     "class": "light"
    }
   },
@@ -2954,8 +2942,8 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 4.4,
-    "own_us": 113.2,
+    "total_us": 5.6,
+    "own_us": 112.6,
     "peak_us": 76.2,
     "class": "light"
    }
@@ -2968,17 +2956,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 29.5,
-    "own_us": 33.7,
-    "peak_us": 35.2,
+    "total_us": 30.1,
+    "own_us": 34.3,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 112.2,
-    "own_us": 212.6,
-    "peak_us": 117.0,
+    "total_us": 112.3,
+    "own_us": 210.9,
+    "peak_us": 116.2,
     "class": "light"
    }
   },
@@ -2990,17 +2978,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 31.1,
-    "own_us": 146.7,
-    "peak_us": 116.0,
+    "total_us": 32.2,
+    "own_us": 148.1,
+    "peak_us": 116.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 81.2,
-    "own_us": 201.6,
-    "peak_us": 89.2,
+    "total_us": 81.3,
+    "own_us": 199.1,
+    "peak_us": 86.1,
     "class": "light"
    }
   },
@@ -3016,9 +3004,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 48.9,
-    "own_us": 156.6,
-    "peak_us": 76.8,
+    "total_us": 48.8,
+    "own_us": 154.7,
+    "peak_us": 77.2,
     "class": "light"
    }
   },
@@ -3030,17 +3018,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.3,
-    "own_us": 34.4,
-    "peak_us": 35.2,
+    "total_us": 26.3,
+    "own_us": 33.8,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 140.2,
-    "own_us": 239.9,
-    "peak_us": 186.8,
+    "total_us": 134.3,
+    "own_us": 233.2,
+    "peak_us": 184.8,
     "class": "light"
    }
   },
@@ -3052,17 +3040,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 26.7,
-    "own_us": 144.0,
-    "peak_us": 116.1,
+    "total_us": 29.5,
+    "own_us": 146.5,
+    "peak_us": 116.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 133.1,
-    "own_us": 253.6,
-    "peak_us": 183.6,
+    "total_us": 135.5,
+    "own_us": 253.0,
+    "peak_us": 182.3,
     "class": "light"
    }
   },
@@ -3078,9 +3066,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 43.9,
-    "own_us": 148.9,
-    "peak_us": 75.7,
+    "total_us": 42.0,
+    "own_us": 145.8,
+    "peak_us": 75.5,
     "class": "light"
    }
   },
@@ -3092,17 +3080,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 28.4,
-    "own_us": 33.6,
-    "peak_us": 35.2,
+    "total_us": 30.0,
+    "own_us": 34.3,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 164.7,
-    "own_us": 266.4,
-    "peak_us": 220.7,
+    "total_us": 168.1,
+    "own_us": 267.2,
+    "peak_us": 220.9,
     "class": "light"
    }
   },
@@ -3114,17 +3102,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 35.7,
-    "own_us": 149.0,
-    "peak_us": 116.3,
+    "total_us": 30.6,
+    "own_us": 146.9,
+    "peak_us": 117.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 167.3,
-    "own_us": 287.6,
-    "peak_us": 216.4,
+    "total_us": 166.0,
+    "own_us": 283.9,
+    "peak_us": 214.9,
     "class": "light"
    }
   },
@@ -3140,9 +3128,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 56.1,
-    "own_us": 159.1,
-    "peak_us": 88.1,
+    "total_us": 56.8,
+    "own_us": 158.3,
+    "peak_us": 88.3,
     "class": "light"
    }
   },
@@ -3154,17 +3142,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 27.5,
-    "own_us": 33.3,
-    "peak_us": 35.2,
+    "total_us": 26.3,
+    "own_us": 33.8,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 15.8,
-    "own_us": 117.7,
-    "peak_us": 68.1,
+    "total_us": 21.3,
+    "own_us": 119.8,
+    "peak_us": 66.8,
     "class": "light"
    }
   },
@@ -3176,17 +3164,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 18.6,
-    "own_us": 139.7,
-    "peak_us": 116.4,
+    "total_us": 35.3,
+    "own_us": 149.8,
+    "peak_us": 116.7,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 16.5,
-    "own_us": 136.5,
-    "peak_us": 61.9,
+    "total_us": 18.1,
+    "own_us": 135.3,
+    "peak_us": 61.0,
     "class": "light"
    }
   },
@@ -3202,9 +3190,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 6.2,
-    "own_us": 114.2,
-    "peak_us": 77.8,
+    "total_us": 7.6,
+    "own_us": 113.2,
+    "peak_us": 76.6,
     "class": "light"
    }
   },
@@ -3216,17 +3204,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 20.6,
-    "own_us": 32.3,
-    "peak_us": 35.2,
+    "total_us": 28.5,
+    "own_us": 34.1,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 85.4,
-    "own_us": 185.7,
-    "peak_us": 135.4,
+    "total_us": 83.1,
+    "own_us": 181.9,
+    "peak_us": 132.2,
     "class": "light"
    }
   },
@@ -3238,17 +3226,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 32.4,
-    "own_us": 147.3,
-    "peak_us": 116.0,
+    "total_us": 33.9,
+    "own_us": 149.0,
+    "peak_us": 116.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 45.4,
-    "own_us": 165.4,
-    "peak_us": 91.5,
+    "total_us": 40.0,
+    "own_us": 158.3,
+    "peak_us": 89.9,
     "class": "light"
    }
   },
@@ -3264,9 +3252,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 26.4,
-    "own_us": 134.3,
-    "peak_us": 77.4,
+    "total_us": 26.0,
+    "own_us": 132.2,
+    "peak_us": 76.6,
     "class": "light"
    }
   },
@@ -3282,9 +3270,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 1141.5,
-    "own_us": 1261.2,
-    "peak_us": 766.6,
+    "total_us": 1033.0,
+    "own_us": 1151.8,
+    "peak_us": 762.7,
     "class": "heavy"
    }
   },
@@ -3300,9 +3288,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 1482.0,
-    "own_us": 1602.0,
-    "peak_us": 985.2,
+    "total_us": 1368.9,
+    "own_us": 1487.3,
+    "peak_us": 980.8,
     "class": "heavy"
    }
   },
@@ -3318,9 +3306,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 132.5,
-    "own_us": 252.0,
-    "peak_us": 98.1,
+    "total_us": 131.8,
+    "own_us": 248.5,
+    "peak_us": 96.9,
     "class": "light"
    }
   },
@@ -3336,9 +3324,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 192.9,
-    "own_us": 312.7,
-    "peak_us": 139.0,
+    "total_us": 189.8,
+    "own_us": 307.1,
+    "peak_us": 137.4,
     "class": "light"
    }
   },
@@ -3354,9 +3342,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 2035.2,
-    "own_us": 2157.2,
-    "peak_us": 1560.2,
+    "total_us": 1959.3,
+    "own_us": 2079.5,
+    "peak_us": 1542.4,
     "class": "heavy"
    }
   },
@@ -3372,9 +3360,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 2215.1,
-    "own_us": 2337.4,
-    "peak_us": 1633.6,
+    "total_us": 2083.0,
+    "own_us": 2203.0,
+    "peak_us": 1622.4,
     "class": "heavy"
    }
   },
@@ -3390,9 +3378,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 233.6,
-    "own_us": 355.3,
-    "peak_us": 166.2,
+    "total_us": 230.7,
+    "own_us": 349.7,
+    "peak_us": 166.5,
     "class": "light"
    }
   },
@@ -3408,9 +3396,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 395.0,
-    "own_us": 516.3,
-    "peak_us": 271.4,
+    "total_us": 381.4,
+    "own_us": 500.6,
+    "peak_us": 277.6,
     "class": "medium"
    }
   },
@@ -3426,9 +3414,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 563.2,
-    "own_us": 684.3,
-    "peak_us": 378.6,
+    "total_us": 536.3,
+    "own_us": 655.7,
+    "peak_us": 381.5,
     "class": "medium"
    }
   },
@@ -3444,9 +3432,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 687.1,
-    "own_us": 810.8,
-    "peak_us": 498.3,
+    "total_us": 715.6,
+    "own_us": 835.7,
+    "peak_us": 495.7,
     "class": "medium"
    }
   },
@@ -3463,8 +3451,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 114.9,
-    "peak_us": 84.4,
+    "own_us": 112.6,
+    "peak_us": 76.2,
     "class": "light"
    }
   },
@@ -3480,9 +3468,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 7.0,
-    "own_us": 128.1,
-    "peak_us": 76.7,
+    "total_us": 7.9,
+    "own_us": 126.5,
+    "peak_us": 76.0,
     "class": "light"
    }
   },
@@ -3498,9 +3486,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 26.2,
-    "own_us": 147.8,
-    "peak_us": 77.0,
+    "total_us": 27.3,
+    "own_us": 146.1,
+    "peak_us": 75.8,
     "class": "light"
    }
   },
@@ -3517,8 +3505,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 104.7,
-    "peak_us": 77.8,
+    "own_us": 102.0,
+    "peak_us": 75.8,
     "class": "light"
    }
   },
@@ -3535,8 +3523,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 115.4,
-    "peak_us": 78.9,
+    "own_us": 115.6,
+    "peak_us": 78.2,
     "class": "light"
    }
   },
@@ -3552,9 +3540,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 17.9,
-    "own_us": 138.7,
-    "peak_us": 77.0,
+    "total_us": 18.7,
+    "own_us": 137.0,
+    "peak_us": 76.8,
     "class": "light"
    }
   },
@@ -3570,9 +3558,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 11.8,
-    "own_us": 136.1,
-    "peak_us": 76.8,
+    "total_us": 10.7,
+    "own_us": 132.7,
+    "peak_us": 76.5,
     "class": "light"
    }
   },
@@ -3588,9 +3576,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 36.8,
-    "own_us": 161.2,
-    "peak_us": 76.3,
+    "total_us": 37.4,
+    "own_us": 159.1,
+    "peak_us": 75.6,
     "class": "light"
    }
   },
@@ -3606,9 +3594,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 61.8,
-    "own_us": 186.8,
-    "peak_us": 77.0,
+    "total_us": 69.1,
+    "own_us": 191.0,
+    "peak_us": 76.6,
     "class": "light"
    }
   },
@@ -3624,9 +3612,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 35.0,
-    "own_us": 147.7,
-    "peak_us": 76.8,
+    "total_us": 34.8,
+    "own_us": 146.5,
+    "peak_us": 75.6,
     "class": "light"
    }
   },
@@ -3642,9 +3630,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 87.8,
-    "own_us": 200.3,
-    "peak_us": 143.5,
+    "total_us": 89.3,
+    "own_us": 200.2,
+    "peak_us": 127.4,
     "class": "light"
    }
   },
@@ -3660,9 +3648,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 5.1,
-    "own_us": 117.3,
-    "peak_us": 76.2,
+    "total_us": 5.8,
+    "own_us": 116.8,
+    "peak_us": 76.4,
     "class": "light"
    }
   },
@@ -3678,9 +3666,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 57.2,
-    "own_us": 169.8,
-    "peak_us": 97.9,
+    "total_us": 58.1,
+    "own_us": 169.2,
+    "peak_us": 97.5,
     "class": "light"
    }
   },
@@ -3696,9 +3684,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 1000.5,
-    "own_us": 1125.7,
-    "peak_us": 752.3,
+    "total_us": 1083.5,
+    "own_us": 1203.8,
+    "peak_us": 746.0,
     "class": "heavy"
    }
   },
@@ -3714,9 +3702,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 1745.1,
-    "own_us": 1869.8,
-    "peak_us": 1269.7,
+    "total_us": 1942.6,
+    "own_us": 2061.9,
+    "peak_us": 1267.4,
     "class": "heavy"
    }
   },
@@ -3732,9 +3720,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 134.2,
-    "own_us": 256.7,
-    "peak_us": 99.4,
+    "total_us": 129.5,
+    "own_us": 249.3,
+    "peak_us": 98.4,
     "class": "light"
    }
   },
@@ -3750,9 +3738,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 177.6,
-    "own_us": 300.6,
-    "peak_us": 127.0,
+    "total_us": 182.9,
+    "own_us": 302.2,
+    "peak_us": 126.1,
     "class": "light"
    }
   },
@@ -3768,9 +3756,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 1895.0,
-    "own_us": 2020.3,
-    "peak_us": 1469.6,
+    "total_us": 1910.8,
+    "own_us": 2033.2,
+    "peak_us": 1456.8,
     "class": "heavy"
    }
   },
@@ -3786,9 +3774,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 3559.4,
-    "own_us": 3683.5,
-    "peak_us": 2478.7,
+    "total_us": 3644.5,
+    "own_us": 3765.2,
+    "peak_us": 2494.9,
     "class": "heavy"
    }
   },
@@ -3804,9 +3792,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 225.6,
-    "own_us": 348.4,
-    "peak_us": 162.3,
+    "total_us": 223.8,
+    "own_us": 343.7,
+    "peak_us": 161.7,
     "class": "light"
    }
   },
@@ -3822,9 +3810,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 337.8,
-    "own_us": 461.5,
-    "peak_us": 240.0,
+    "total_us": 343.8,
+    "own_us": 463.5,
+    "peak_us": 237.7,
     "class": "medium"
    }
   },
@@ -3840,9 +3828,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 495.7,
-    "own_us": 619.0,
-    "peak_us": 343.4,
+    "total_us": 506.7,
+    "own_us": 626.8,
+    "peak_us": 343.0,
     "class": "medium"
    }
   },
@@ -3858,9 +3846,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 704.5,
-    "own_us": 828.9,
-    "peak_us": 514.6,
+    "total_us": 743.8,
+    "own_us": 863.9,
+    "peak_us": 508.9,
     "class": "medium"
    }
   },
@@ -3877,8 +3865,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 115.0,
-    "peak_us": 77.2,
+    "own_us": 115.6,
+    "peak_us": 83.4,
     "class": "light"
    }
   },
@@ -3894,9 +3882,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 12.5,
-    "own_us": 134.1,
-    "peak_us": 77.2,
+    "total_us": 9.1,
+    "own_us": 128.5,
+    "peak_us": 75.8,
     "class": "light"
    }
   },
@@ -3912,9 +3900,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 44.3,
-    "own_us": 165.7,
-    "peak_us": 76.6,
+    "total_us": 44.8,
+    "own_us": 163.6,
+    "peak_us": 75.8,
     "class": "light"
    }
   },
@@ -3931,8 +3919,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 110.2,
-    "peak_us": 76.7,
+    "own_us": 107.3,
+    "peak_us": 75.9,
     "class": "light"
    }
   },
@@ -3948,9 +3936,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 8.8,
-    "own_us": 130.1,
-    "peak_us": 76.8,
+    "total_us": 8.7,
+    "own_us": 127.6,
+    "peak_us": 77.6,
     "class": "light"
    }
   },
@@ -3966,9 +3954,9 @@
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 37.4,
-    "own_us": 159.5,
-    "peak_us": 83.4,
+    "total_us": 42.2,
+    "own_us": 160.8,
+    "peak_us": 76.9,
     "class": "light"
    }
   },
@@ -3980,17 +3968,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 41.2,
+    "total_us": 33.2,
     "own_us": 34.4,
-    "peak_us": 35.2,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 50.1,
-    "own_us": 152.5,
-    "peak_us": 58.0,
+    "total_us": 42.6,
+    "own_us": 143.2,
+    "peak_us": 56.6,
     "class": "light"
    }
   },
@@ -4002,17 +3990,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 36.7,
-    "own_us": 146.5,
-    "peak_us": 116.0,
+    "total_us": 36.3,
+    "own_us": 149.0,
+    "peak_us": 116.5,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 43.6,
-    "own_us": 165.7,
-    "peak_us": 57.3,
+    "total_us": 37.8,
+    "own_us": 157.9,
+    "peak_us": 56.6,
     "class": "light"
    }
   },
@@ -4028,8 +4016,8 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 32.7,
-    "own_us": 156.9,
+    "total_us": 30.5,
+    "own_us": 152.4,
     "peak_us": 76.0,
     "class": "light"
    }
@@ -4042,17 +4030,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 42.6,
-    "own_us": 34.6,
-    "peak_us": 35.2,
+    "total_us": 31.3,
+    "own_us": 34.2,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 111.2,
-    "own_us": 213.4,
-    "peak_us": 57.8,
+    "total_us": 101.2,
+    "own_us": 202.2,
+    "peak_us": 57.0,
     "class": "light"
    }
   },
@@ -4064,17 +4052,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 42.7,
-    "own_us": 149.9,
-    "peak_us": 116.1,
+    "total_us": 32.5,
+    "own_us": 146.8,
+    "peak_us": 117.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 102.6,
-    "own_us": 224.8,
-    "peak_us": 57.4,
+    "total_us": 96.1,
+    "own_us": 216.3,
+    "peak_us": 56.6,
     "class": "light"
    }
   },
@@ -4090,9 +4078,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 91.0,
-    "own_us": 215.4,
-    "peak_us": 76.9,
+    "total_us": 89.0,
+    "own_us": 210.9,
+    "peak_us": 76.8,
     "class": "light"
    }
   },
@@ -4104,17 +4092,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 41.2,
-    "own_us": 34.4,
-    "peak_us": 35.2,
+    "total_us": 28.4,
+    "own_us": 33.6,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 206.8,
-    "own_us": 310.8,
-    "peak_us": 87.9,
+    "total_us": 212.1,
+    "own_us": 312.0,
+    "peak_us": 86.4,
     "class": "light"
    }
   },
@@ -4126,17 +4114,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 31.0,
-    "own_us": 147.5,
-    "peak_us": 116.2,
+    "total_us": 38.4,
+    "own_us": 147.6,
+    "peak_us": 116.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 6,
-    "total_us": 195.1,
-    "own_us": 315.8,
-    "peak_us": 82.2,
+    "total_us": 194.5,
+    "own_us": 314.8,
+    "peak_us": 82.0,
     "class": "light"
    }
   },
@@ -4152,9 +4140,9 @@
    "up": {
     "status": "ok",
     "passes": 5,
-    "total_us": 167.9,
-    "own_us": 290.6,
-    "peak_us": 76.0,
+    "total_us": 165.0,
+    "own_us": 287.1,
+    "peak_us": 75.4,
     "class": "light"
    }
   },
@@ -4166,17 +4154,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 32.6,
-    "own_us": 34.3,
-    "peak_us": 35.1,
+    "total_us": 20.0,
+    "own_us": 32.1,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 137.5,
-    "own_us": 237.7,
-    "peak_us": 185.9,
+    "total_us": 135.9,
+    "own_us": 236.7,
+    "peak_us": 184.4,
     "class": "light"
    }
   },
@@ -4188,17 +4176,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 26.2,
-    "own_us": 144.7,
-    "peak_us": 116.0,
+    "total_us": 37.3,
+    "own_us": 146.8,
+    "peak_us": 116.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 123.4,
-    "own_us": 244.3,
-    "peak_us": 176.9,
+    "total_us": 124.9,
+    "own_us": 245.3,
+    "peak_us": 175.5,
     "class": "light"
    }
   },
@@ -4214,9 +4202,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 81.2,
-    "own_us": 189.8,
-    "peak_us": 134.4,
+    "total_us": 77.9,
+    "own_us": 182.9,
+    "peak_us": 109.2,
     "class": "light"
    }
   },
@@ -4228,17 +4216,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 31.4,
-    "own_us": 34.1,
-    "peak_us": 35.1,
+    "total_us": 33.4,
+    "own_us": 33.8,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 206.3,
-    "own_us": 307.8,
-    "peak_us": 267.7,
+    "total_us": 209.8,
+    "own_us": 311.4,
+    "peak_us": 266.1,
     "class": "light"
    }
   },
@@ -4250,17 +4238,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 36.8,
-    "own_us": 150.7,
-    "peak_us": 117.2,
+    "total_us": 45.7,
+    "own_us": 151.6,
+    "peak_us": 118.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 205.7,
-    "own_us": 326.0,
-    "peak_us": 257.7,
+    "total_us": 202.0,
+    "own_us": 322.3,
+    "peak_us": 254.9,
     "class": "light"
    }
   },
@@ -4276,9 +4264,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 174.9,
-    "own_us": 284.5,
-    "peak_us": 221.1,
+    "total_us": 172.1,
+    "own_us": 283.2,
+    "peak_us": 217.6,
     "class": "light"
    }
   },
@@ -4290,17 +4278,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 32.9,
-    "own_us": 34.3,
-    "peak_us": 35.2,
+    "total_us": 34.0,
+    "own_us": 33.8,
+    "peak_us": 35.8,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 38.6,
-    "own_us": 139.6,
-    "peak_us": 88.5,
+    "total_us": 38.7,
+    "own_us": 139.8,
+    "peak_us": 88.4,
     "class": "light"
    }
   },
@@ -4312,17 +4300,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 32.0,
-    "own_us": 148.2,
-    "peak_us": 116.3,
+    "total_us": 32.5,
+    "own_us": 143.9,
+    "peak_us": 116.4,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 40.7,
-    "own_us": 160.8,
-    "peak_us": 87.2,
+    "total_us": 38.3,
+    "own_us": 158.3,
+    "peak_us": 85.8,
     "class": "light"
    }
   },
@@ -4338,9 +4326,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 44.0,
-    "own_us": 154.0,
-    "peak_us": 108.9,
+    "total_us": 43.0,
+    "own_us": 152.6,
+    "peak_us": 80.0,
     "class": "light"
    }
   },
@@ -4352,17 +4340,17 @@
    "down": {
     "status": "ok",
     "passes": 1,
-    "total_us": 35.3,
-    "own_us": 34.6,
-    "peak_us": 35.1,
+    "total_us": 32.3,
+    "own_us": 33.6,
+    "peak_us": 35.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 141.1,
-    "own_us": 242.1,
-    "peak_us": 196.3,
+    "total_us": 144.8,
+    "own_us": 245.5,
+    "peak_us": 194.3,
     "class": "light"
    }
   },
@@ -4374,17 +4362,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 36.7,
-    "own_us": 150.5,
-    "peak_us": 117.0,
+    "total_us": 35.5,
+    "own_us": 146.1,
+    "peak_us": 116.9,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 132.9,
-    "own_us": 253.9,
-    "peak_us": 191.3,
+    "total_us": 138.1,
+    "own_us": 258.6,
+    "peak_us": 188.1,
     "class": "light"
    }
   },
@@ -4400,9 +4388,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 126.1,
-    "own_us": 243.9,
-    "peak_us": 183.8,
+    "total_us": 137.5,
+    "own_us": 249.2,
+    "peak_us": 180.7,
     "class": "light"
    }
   },
@@ -4414,17 +4402,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 39.1,
-    "own_us": 93.6,
-    "peak_us": 41.4,
+    "total_us": 45.8,
+    "own_us": 93.5,
+    "peak_us": 41.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 88.2,
-    "own_us": 194.8,
-    "peak_us": 132.2,
+    "total_us": 94.6,
+    "own_us": 195.5,
+    "peak_us": 132.3,
     "class": "light"
    }
   },
@@ -4436,17 +4424,17 @@
    "down": {
     "status": "ok",
     "passes": 4,
-    "total_us": 44.8,
-    "own_us": 97.3,
-    "peak_us": 37.0,
+    "total_us": 42.1,
+    "own_us": 94.3,
+    "peak_us": 37.2,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 35.3,
-    "own_us": 147.5,
-    "peak_us": 79.3,
+    "total_us": 64.1,
+    "own_us": 165.0,
+    "peak_us": 79.0,
     "class": "light"
    }
   },
@@ -4458,17 +4446,17 @@
    "down": {
     "status": "ok",
     "passes": 4,
-    "total_us": 41.8,
-    "own_us": 94.6,
-    "peak_us": 34.4,
+    "total_us": 42.4,
+    "own_us": 92.2,
+    "peak_us": 35.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 4,
-    "total_us": 0.0,
-    "own_us": 106.5,
-    "peak_us": 58.0,
+    "total_us": 7.7,
+    "own_us": 109.4,
+    "peak_us": 58.2,
     "class": "light"
    }
   },
@@ -4494,16 +4482,16 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 88.0,
-    "own_us": 92.5,
-    "peak_us": 66.5,
+    "total_us": 87.3,
+    "own_us": 90.1,
+    "peak_us": 67.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 13.7,
+    "total_us": 3.2,
+    "own_us": 13.8,
     "peak_us": 15.1,
     "class": "light"
    }
@@ -4516,17 +4504,17 @@
    "down": {
     "status": "ok",
     "passes": 3,
-    "total_us": 27.1,
-    "own_us": 79.3,
-    "peak_us": 35.2,
+    "total_us": 24.7,
+    "own_us": 76.7,
+    "peak_us": 36.0,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
-    "total_us": 23.2,
-    "own_us": 130.0,
-    "peak_us": 68.2,
+    "total_us": 30.9,
+    "own_us": 131.8,
+    "peak_us": 67.5,
     "class": "light"
    }
   },
@@ -4546,9 +4534,9 @@
    "up": {
     "status": "ok",
     "passes": 2,
-    "total_us": 38.3,
-    "own_us": 140.7,
-    "peak_us": 174.2,
+    "total_us": 1.1,
+    "own_us": 101.8,
+    "peak_us": 57.5,
     "class": "light"
    }
   },
@@ -4560,17 +4548,17 @@
    "down": {
     "status": "ok",
     "passes": 9,
-    "total_us": 215.6,
-    "own_us": 271.2,
-    "peak_us": 119.8,
+    "total_us": 191.8,
+    "own_us": 268.7,
+    "peak_us": 122.6,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 9,
-    "total_us": 139.9,
-    "own_us": 250.4,
-    "peak_us": 80.9,
+    "total_us": 167.2,
+    "own_us": 268.5,
+    "peak_us": 81.8,
     "class": "light"
    }
   },
@@ -4582,17 +4570,17 @@
    "down": {
     "status": "ok",
     "passes": 15,
-    "total_us": 291.7,
-    "own_us": 388.2,
-    "peak_us": 115.9,
+    "total_us": 306.9,
+    "own_us": 386.9,
+    "peak_us": 117.0,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 15,
-    "total_us": 281.4,
-    "own_us": 386.8,
-    "peak_us": 110.2,
+    "total_us": 283.6,
+    "own_us": 385.3,
+    "peak_us": 79.8,
     "class": "medium"
    }
   },
@@ -4604,18 +4592,18 @@
    "down": {
     "status": "ok",
     "passes": 15,
-    "total_us": 291.7,
-    "own_us": 389.3,
-    "peak_us": 116.3,
+    "total_us": 306.1,
+    "own_us": 386.2,
+    "peak_us": 116.4,
     "class": "medium"
    },
    "up": {
     "status": "ok",
     "passes": 15,
-    "total_us": 246.1,
-    "own_us": 356.8,
-    "peak_us": 86.6,
-    "class": "light"
+    "total_us": 283.4,
+    "own_us": 385.0,
+    "peak_us": 78.9,
+    "class": "medium"
    }
   },
   {
@@ -4626,17 +4614,17 @@
    "down": {
     "status": "ok",
     "passes": 19,
-    "total_us": 1669.2,
-    "own_us": 1764.9,
-    "peak_us": 1068.0,
+    "total_us": 1562.7,
+    "own_us": 1645.5,
+    "peak_us": 1076.3,
     "class": "heavy"
    },
    "up": {
     "status": "ok",
     "passes": 19,
-    "total_us": 475.8,
-    "own_us": 586.3,
-    "peak_us": 150.0,
+    "total_us": 534.3,
+    "own_us": 636.5,
+    "peak_us": 148.2,
     "class": "medium"
    }
   },
@@ -4649,7 +4637,7 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 67.1,
+    "own_us": 67.0,
     "peak_us": 35.2,
     "class": "light"
    },
@@ -4657,8 +4645,8 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 90.7,
-    "peak_us": 59.2,
+    "own_us": 91.6,
+    "peak_us": 57.5,
     "class": "light"
    }
   },
@@ -4670,17 +4658,17 @@
    "down": {
     "status": "ok",
     "passes": 2,
-    "total_us": 23.0,
-    "own_us": 70.2,
-    "peak_us": 35.9,
+    "total_us": 43.7,
+    "own_us": 70.3,
+    "peak_us": 36.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 1,
-    "total_us": 0.0,
-    "own_us": 9.5,
-    "peak_us": 41.9,
+    "total_us": 7.8,
+    "own_us": 9.1,
+    "peak_us": 10.5,
     "class": "light"
    }
   },
@@ -4693,16 +4681,16 @@
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 69.1,
-    "peak_us": 35.1,
+    "own_us": 67.5,
+    "peak_us": 35.3,
     "class": "light"
    },
    "up": {
     "status": "ok",
     "passes": 3,
     "total_us": 0.0,
-    "own_us": 93.9,
-    "peak_us": 59.0,
+    "own_us": 95.2,
+    "peak_us": 57.4,
     "class": "light"
    }
   }
