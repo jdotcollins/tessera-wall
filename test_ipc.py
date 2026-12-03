@@ -1,6 +1,6 @@
 """Unit tests for ipc.py helpers that need no running mpv. Run: python test_ipc.py"""
 from ipc import gpu_lost_text
-from ipc import literal_osd
+from ipc import no_expansion
 
 
 def test_gpu_lost_is_recognised_in_mpv_error_messages():
@@ -17,18 +17,23 @@ def test_gpu_lost_is_recognised_in_mpv_error_messages():
     assert gpu_lost_text({"event": "property-change", "name": "x", "data": "0x887a0005"}) is None
 
 
-def test_show_text_is_literal():
-    """mpv expands ${...} in show-text; a title like "${working-directory}" must show as written."""
-    assert literal_osd(("show-text", "${working-directory}", 2000)) == ("show-text", "$>${working-directory}", 2000)
-    assert literal_osd(("show-text", "Volume: 50%")) == ("show-text", "$>Volume: 50%")
-    assert literal_osd(("show-text", "$>already literal", 1000)) == ("show-text", "$>already literal", 1000)
+def test_commands_go_as_written():
+    """mpv takes IPC commands literally, so text (a title like "${working-directory}", the start hint) is sent
+    as it is: no "$>" escape, which mpv would show on screen."""
+    for cmd in (("show-text", "${working-directory}", 2000), ("show-text", "Point at a video to hear it"),
+                ("set_property", "mute", True), ("loadfile", "${x}.mp4"), ({"name": "osd-overlay"},), ()):
+        assert no_expansion(cmd) == cmd
 
 
-def test_other_commands_are_unchanged():
-    assert literal_osd(("set_property", "mute", True)) == ("set_property", "mute", True)
-    assert literal_osd(("loadfile", "${x}.mp4")) == ("loadfile", "${x}.mp4")
-    assert literal_osd(({"name": "osd-overlay"},)) == ({"name": "osd-overlay"},)
-    assert literal_osd(()) == ()
+def test_property_expansion_is_refused():
+    for cmd in (("expand-properties", "show-text", "${working-directory}"),
+                ("osd-auto", "expand-properties", "show-text", "x"),
+                ({"name": "show-text", "text": "x", "_flags": ["expand-properties"]},)):
+        try:
+            no_expansion(cmd)
+            raise AssertionError(f"expected ValueError for {cmd}")
+        except ValueError:
+            pass
 
 
 if __name__ == "__main__":
