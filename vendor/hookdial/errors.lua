@@ -336,7 +336,9 @@ local function handle_line(self, prefix, line, events)
     -- A dump line belongs to the open dump.
     local n, text = line:match(DUMP_LINE)
     if n then
-        if p then
+        if not p and self.recent then
+            self.recent.cur.lines[#self.recent.cur.lines + 1] = { n = tonumber(n), text = text }
+        elseif p then
             n = tonumber(n)
             if p.kind == "compile" then
                 if not p.cur then
@@ -352,12 +354,21 @@ local function handle_line(self, prefix, line, events)
     end
 
     local trimmed = trim(line)
-    local structure = SECTIONS[trimmed] or trimmed:match("^shaderc compile status") ~= nil
+    local structure = SECTIONS[trimmed]
+        or trimmed:match("^shaderc compile status") ~= nil
+        or trimmed:match("^%a+ shader compile log %(status=%-?%d+%):$") ~= nil
+    local is_libplacebo = prefix == "vo/gpu-next/libplacebo"
+    local is_gpu_backend = prefix:sub(1, 7) == "vo/gpu/"
+    local en, emsg
+    if is_libplacebo or is_gpu_backend then
+        en, emsg = compile_start(line)
+    end
 
     -- A line that is not a dump line ends the dump that completes a pending event; the
-    -- compile dump's own section headers belong to it instead.
+    -- compile dump's own section headers belong to it instead. A compile error whose dump came
+    -- first (Mesa's OpenGL) stays open through the further errors of its compile log.
     if p and not structure then
-        if p.kind == "compile" and p.cur then
+        if p.kind == "compile" and p.cur and not (p.dumped_first and en) then
             emit_compile(self, p, events)
             self.pending = nil
         elseif p.kind == "parse" and p.open then
@@ -365,6 +376,12 @@ local function handle_line(self, prefix, line, events)
             self.pending = nil
         end
         p = self.pending
+    end
+
+    -- vo=gpu on Mesa's OpenGL prints a failed shader's source before its compile log: the dump
+    -- is kept until the error after it, and anything else in between means it was not one.
+    if not structure and not en then
+        self.recent = nil
     end
 
     if trimmed == "" or NOISE[trimmed] or trimmed:match(BACKTRACE_FRAME) then
@@ -375,22 +392,25 @@ local function handle_line(self, prefix, line, events)
         if SECTIONS[trimmed] and p and p.kind == "compile" then
             p.cur = { name = trimmed, lines = {} }
             p.sections[#p.sections + 1] = p.cur
+        elseif SECTIONS[trimmed] and not p and is_gpu_backend then
+            self.recent = self.recent or { sections = {} }
+            self.recent.cur = { name = trimmed, lines = {} }
+            self.recent.sections[#self.recent.sections + 1] = self.recent.cur
         end
         return
     end
 
-    local is_libplacebo = prefix == "vo/gpu-next/libplacebo"
-    local is_gpu_backend = prefix:sub(1, 7) == "vo/gpu/"
-
-    if is_libplacebo or is_gpu_backend then
-        local en, emsg = compile_start(line)
-        if en then
-            -- Keep the first error of a burst (usually the cause) until its dump arrives.
-            if not (p and p.kind == "compile" and not p.cur) then
-                self.pending = new_compile(is_libplacebo and "gpu-next" or "gpu", en, emsg)
+    if en then
+        -- Keep the first error of a burst (usually the cause) until its dump arrives.
+        if not (p and p.kind == "compile" and (not p.cur or p.dumped_first)) then
+            local c = new_compile(is_libplacebo and "gpu-next" or "gpu", en, emsg)
+            if self.recent and is_gpu_backend then
+                c.sections, c.cur, c.dumped_first = self.recent.sections, self.recent.cur, true
+                self.recent = nil
             end
-            return
+            self.pending = c
         end
+        return
     end
 
     if is_libplacebo and trimmed == "Failed to parse user shader:" then
@@ -432,6 +452,7 @@ function M.new(shaders, clock)
         clock = clock,
         seen = {},
         pending = nil,
+        recent = nil, -- a source dump that came before its error (vo=gpu on Mesa)
     }
     if type(c.clock) ~= "function" then
         c.clock = function()
@@ -473,6 +494,7 @@ end
 -- Close any open dump; main calls this 100 ms after the last message.
 function M.flush(self)
     local events = {}
+    self.recent = nil -- a dump still waiting for its error belongs to no later error
     local p = self.pending
     if p then
         self.pending = nil
