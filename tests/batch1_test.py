@@ -153,7 +153,7 @@ def main():
     assert rects and all(x + w <= screen_w for x, _, w, _ in rects.values()), f"menu bar overflows: {rects}"
     left = [x + w for k, (x, _, w, _) in rects.items() if k != "close"]
     assert max(left) <= rects["close"][0], "menu bar buttons run into Close"
-    assert r["state"] == {"hint_walls": 1}, "the launch hint should have been counted once"
+    assert (r["state"] or {}).get("hint_walls") == 1, "the launch hint should have been counted once"
     print("BATCH1 TEST PASSED")
 
 

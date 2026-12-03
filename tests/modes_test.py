@@ -85,7 +85,10 @@ def main():
     assert area(r["grow"][0]) > area(r["balanced"][0]) * 1.2, "grow: focused tile enlarges"
     assert r["flat"] == r["balanced"], "flat: focus must not move anything"
     assert r["mute_in_flat"] == [False, True, True, True], "flat: audio still follows focus"
-    assert r["grid"] == [(0, 0, 1280, 720), (1280, 0, 1280, 720), (0, 720, 1280, 720), (1280, 720, 1280, 720)]
+    # grid: 2 x 2 equal cells on any screen; an odd width or height splits with one pixel between the halves
+    g = r["grid"]
+    assert len(g) == 4 and len({q[0] for q in g}) == 2 and len({q[1] for q in g}) == 2, g
+    assert max(q[2] for q in g) - min(q[2] for q in g) <= 1 and max(q[3] for q in g) - min(q[3] for q in g) <= 1, g
     assert r["grow_again"] == r["grow"], "third press returns to grow"
     assert r["pan_fill"] == [1.0] * 4, "fill: every video cropped until no bars"
     assert r["pan_fit"] == [0.0] * 4, "fit: nothing cropped"

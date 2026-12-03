@@ -226,8 +226,25 @@ def test_an_existing_file_is_never_replaced():
         assert open(mine, "rb").read() == b"// the user's own CAS\n" and op.calls == [] and D.installed(cfg) == {}
         with open(mine, "wb") as f:
             f.write(BODY)                                  # the same file, put there by hand: counts as installed
+        own_notice = os.path.join(folder, "CAS.licence.txt")
+        with open(own_notice, "w", encoding="utf-8") as f:
+            f.write("my own notes on CAS\n")                # ... and its notice, the user's: kept
         D.install(e, cfg, "v", open_url=op)
         assert op.calls == [] and "CAS.glsl" in D.installed(cfg)
+        assert open(own_notice, encoding="utf-8").read() == "my own notes on CAS\n"
+        D.remove("CAS.glsl", cfg)
+        assert files_in(folder) == ["CAS.licence.txt"], "remove takes the shader, not the user's notice"
+
+
+def test_reinstalling_refreshes_our_own_notice():
+    with tempfile.TemporaryDirectory() as d:
+        cfg = config_in(d)
+        e = entry()
+        D.install(e, cfg, "v1", open_url=Opener())
+        notice = os.path.join(D.shaders_folder(cfg), "CAS.licence.txt")
+        e["licence"]["id"] = "BSD-2-Clause"                # the catalogue corrected it
+        D.install(e, cfg, "v2", open_url=Opener())
+        assert "Licence: BSD-2-Clause" in open(notice, encoding="utf-8").read()
 
 
 def test_remove_touches_only_what_was_installed_here():

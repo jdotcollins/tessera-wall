@@ -109,6 +109,50 @@ def test_set_user_values():
     reset()
 
 
+def test_set_user_values_finds_a_key_in_any_case():
+    reset()
+    path = write("# mine\nFOCUS_SCALE = 1.8\n")             # load() reads keys in any case
+    C.set_user_values(path, {"FOCUS_SCALE": 2.0})
+    assert open(path, encoding="utf-8").read() == "# mine\nfocus_scale = 2.0\n", "rewritten, not duplicated"
+    C.set_user_values(path, {"FOCUS_SCALE": None})
+    C.load(path)
+    assert C.FOCUS_SCALE == C.DEFAULTS["FOCUS_SCALE"], "a reset leaves no old value behind"
+    # Older versions left both spellings (the capitalised line, then an appended one); either order.
+    for text in ("FOCUS_SCALE = 1.8\nfocus_scale = 2.0\n", "focus_scale = 2.0\nFocus_Scale = 1.8\n"):
+        path = write(text)
+        C.set_user_values(path, {"FOCUS_SCALE": 3.0})
+        changed, problems = C.load(path)                  # raises if two lines now share a spelling
+        text = open(path, encoding="utf-8").read()
+        assert not problems and C.FOCUS_SCALE == 3.0, text
+        assert [ln for ln in text.splitlines() if not ln.startswith("#")] == ["focus_scale = 3.0"], text
+    reset()
+
+
+def test_set_user_values_replaces_a_value_spread_over_lines():
+    reset()
+    path = write('extra_mpv_args = [\n  "--volume=70",\n  "--hwdec=no",  # mine\n]\nfocus_scale = 1.2\n')
+    C.set_user_values(path, {"EXTRA_MPV_ARGS": ["--volume=50", "--deband=yes"]})
+    text = open(path, encoding="utf-8").read()
+    assert text == 'extra_mpv_args = ["--volume=50", "--deband=yes"]\nfocus_scale = 1.2\n', text
+    changed, problems = C.load(path)
+    assert not problems and C.EXTRA_MPV_ARGS == ["--volume=50", "--deband=yes"], "a list keeps its order"
+    reset()
+
+
+def test_settings_file_with_a_bom():
+    """Notepad's "UTF-8 with BOM" or PowerShell 5.1: the settings must still apply, and saving drops the BOM."""
+    reset()
+    path = os.path.join(tempfile.mkdtemp(prefix="tesserawall-cfg-"), "config.toml")
+    with open(path, "wb") as f:
+        f.write(b"\xef\xbb\xbffocus_scale = 1.7\n")
+    changed, problems = C.load(path)
+    assert not problems and changed == ["FOCUS_SCALE"] and C.FOCUS_SCALE == 1.7
+    C.set_user_values(path, {"DIM_UNFOCUSED": 30})
+    raw = open(path, "rb").read().replace(b"\r\n", b"\n")      # text mode writes CRLF on Windows
+    assert not raw.startswith(b"\xef\xbb\xbf") and b"focus_scale = 1.7\n" in raw and b"dim_unfocused = 30\n" in raw
+    reset()
+
+
 def test_find_mpv():
     reset()
     found = C.find_mpv()
@@ -132,6 +176,10 @@ def test_on_path_ignores_the_current_folder():
         assert C.on_path("fakeplayer") is None, "found in the current folder"
         os.environ["PATH"] = os.pathsep.join([".", f'"{elsewhere}"', old_path])
         assert C.on_path("fakeplayer") == os.path.join(elsewhere, "fakeplayer.exe")
+        os.makedirs(os.path.join(here, "sub"))
+        open(os.path.join(here, "sub", "otherplayer.exe"), "wb").close()
+        os.environ["PATH"] = os.pathsep.join(["sub", os.path.join(".", "sub"), old_path])
+        assert C.on_path("otherplayer") is None, "a relative PATH entry is the current folder too"
     finally:
         os.chdir(old_cwd)
         os.environ["PATH"] = old_path

@@ -26,6 +26,7 @@ import re
 import time
 import urllib.parse
 
+import userfiles as U
 import ytdlp
 
 log = logging.getLogger("tesserawall")
@@ -244,8 +245,7 @@ def recent_path(config_path: str) -> str:
 
 def _read_recent(config_path: str) -> list[dict]:
     try:
-        with open(recent_path(config_path), encoding="utf-8") as f:
-            data = json.load(f)
+        data = U.read_json(recent_path(config_path))
         return [d for d in data.get("sources", []) if isinstance(d, dict) and source_of(str(d.get("source", "")))]
     except (OSError, ValueError, AttributeError):
         return []

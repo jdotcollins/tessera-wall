@@ -59,6 +59,19 @@ def test_every_ytdlp_run_ignores_config_files():
     assert all(a.index(Y.IGNORE_CONFIG) < a.index("--") for a in seen if "--" in a), "an option, not the link"
 
 
+def test_version_of_ignores_a_warning_after_the_version():
+    saved = Y.run
+    try:
+        Y.run = lambda args, timeout, env=None: (0, "2026.11.03\nWARNING: something on stderr\n")
+        assert Y.version_of("yt-dlp.exe") == "2026.11.03", "it runs: a warning does not make it broken"
+        Y.run = lambda args, timeout, env=None: (0, "Traceback (most recent call last):\n  ...\n")
+        assert Y.version_of("yt-dlp.exe") is None
+        Y.run = lambda args, timeout, env=None: (1, "2026.11.03\n")
+        assert Y.version_of("yt-dlp.exe") is None, "an error exit is broken whatever it printed"
+    finally:
+        Y.run = saved
+
+
 def test_mpv_args():
     saved = C.YTDLP_PATH, C.STREAM_MAX_HEIGHT
     try:

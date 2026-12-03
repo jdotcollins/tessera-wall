@@ -15,6 +15,8 @@ import shutil
 import sys
 import tomllib
 
+import userfiles
+
 # (section, NAME, default, description). One entry per setting: this table is the single source for the
 # defaults, the type checks in load(), and the generated settings-file template.
 SETTINGS = [
@@ -144,8 +146,8 @@ def _toml(value) -> str:
         return "true" if value else "false"
     if isinstance(value, str):
         return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
-    if isinstance(value, (set, list)):
-        return "[" + ", ".join(_toml(v) for v in sorted(value)) + "]"
+    if isinstance(value, (set, list)):           # a list keeps its order (mpv applies extra_mpv_args in order)
+        return "[" + ", ".join(_toml(v) for v in (sorted(value) if isinstance(value, set) else value)) + "]"
     return repr(value)
 
 
@@ -209,8 +211,7 @@ def load(path: str) -> tuple[list[str], list[str]]:
     """
     data: dict = {}
     if os.path.exists(path):
-        with open(path, "rb") as f:
-            data = tomllib.load(f)
+        data = userfiles.read_toml(path)
     new, problems = dict(DEFAULTS), []
     for key, value in data.items():
         name = key.upper()
@@ -226,26 +227,51 @@ def load(path: str) -> tuple[list[str], list[str]]:
     return changed, problems
 
 
+def _value_end(text: str, m: re.Match) -> int:
+    """Where the setting whose line m matched ends: that line, or the line that completes a value spread over
+    several (an array, a multi-line string). If no later line completes it, just that line."""
+    end = m.end()
+    while True:
+        try:
+            tomllib.loads(text[m.start():end])
+            return end
+        except tomllib.TOMLDecodeError:
+            if end >= len(text):
+                return m.end()
+            nxt = text.find("\n", end + 1)
+            end = len(text) if nxt == -1 else nxt
+
+
 def set_user_values(path: str, values: dict) -> None:
     """Write settings into the user's file, touching only their own lines.
 
     values: {NAME: value}, or {NAME: None} to go back to the default. An existing line for the key is
     rewritten in place (the commented-out line from the template counts, so the file keeps its
     order and descriptions); a key with no line is appended. Everything else, including the user's
-    other settings and comments, is left exactly as it was. Only single-line values are supported.
+    other settings and comments, is left exactly as it was. A key is found in any case, as load() reads
+    it, and a value the user spread over several lines (an array) is replaced whole.
     """
     ensure_user_file(path)
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:      # a BOM is dropped: tomllib would reject it
             text = f.read()
     except OSError:
         text = ""
     for name, value in values.items():
         key = name.lower()
         line = f"# {key} = {_toml(DEFAULTS[name])}" if value is None else f"{key} = {_toml(value)}"
-        m = (re.search(rf"(?m)^[ \t]*{key}[ \t]*=.*$", text)            # the live line, if there is one
-             or re.search(rf"(?m)^[ \t]*#[ \t]*{key}[ \t]*=.*$", text))  # else the commented template line
-        if m:
+        spans = []                                                        # the live lines, if there are any
+        for m in re.finditer(rf"(?im)^[ \t]*{key}[ \t]*=.*$", text):
+            if not spans or m.start() >= spans[-1][1]:                    # not inside the previous value
+                spans.append((m.start(), _value_end(text, m)))
+        if spans:
+            # load() reads keys in any case and the last one wins. Older versions appended a lower-case line
+            # after a user's capitalised one, so there can be several: the last is rewritten, the others are
+            # commented out (two lines with the same spelling would make the file unreadable).
+            for n, (start, end) in reversed(list(enumerate(spans))):
+                old = "\n".join("# " + ln for ln in text[start:end].split("\n"))
+                text = text[:start] + (line if n == len(spans) - 1 else old) + text[end:]
+        elif m := re.search(rf"(?im)^[ \t]*#[ \t]*{key}[ \t]*=.*$", text):  # else the commented template line
             text = text[:m.start()] + line + text[m.end():]
         elif value is not None:
             text = text.rstrip("\n") + ("\n" if text.strip() else "") + line + "\n"
@@ -265,7 +291,7 @@ def on_path(name: str) -> str | None:
     yt-dlp.exe lying among downloaded videos would run (security audit S7)."""
     for folder in os.environ.get("PATH", "").split(os.pathsep):
         folder = folder.strip().strip('"')
-        if not folder or folder == ".":
+        if not os.path.isabs(folder):           # "", ".", "sub", "C:sub": all relative to the current folder
             continue
         candidate = os.path.join(folder, name + ".exe")
         if os.path.isfile(candidate):

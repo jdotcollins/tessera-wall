@@ -18,6 +18,7 @@ import random
 import tomllib
 from dataclasses import dataclass, field
 
+import userfiles
 from layout import choose_rows, layout, panscan_for
 
 FORMAT_VERSION = 1
@@ -290,8 +291,7 @@ def load_templates(path: str | None) -> tuple[list[Template], list[str], dict]:
     if not path or not os.path.exists(path):
         return templates, [], {}
     try:
-        with open(path, "rb") as f:
-            data = tomllib.load(f)
+        data = userfiles.read_toml(path)
     except (OSError, tomllib.TOMLDecodeError) as e:
         return templates, [f"templates file: {e}"], {}
     own, problems, options = parse(data)
