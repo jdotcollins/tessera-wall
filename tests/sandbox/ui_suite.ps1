@@ -73,7 +73,7 @@ $wsb = Join-Path $base 'suite.wsb'
   </LogonCommand>
 </Configuration>
 "@ | Set-Content $wsb -Encoding utf8
-Write-Host "Starting Windows Sandbox: $((Get-Content $Tests | Where-Object { $_.Trim() }).Count) tests from $Ref"
+Write-Host "Starting Windows Sandbox: $((Get-Content $Tests | Where-Object { $_.Trim() -and -not $_.StartsWith('#') }).Count) tests from $Ref"
 Start-Process "$env:SystemRoot\System32\WindowsSandbox.exe" -ArgumentList "`"$wsb`""
 $deadline = (Get-Date).AddMinutes($Minutes)
 while ((Get-Date) -lt $deadline -and -not (Test-Path (Join-Path $out 'done.txt'))) { Start-Sleep 15 }
