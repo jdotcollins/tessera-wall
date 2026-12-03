@@ -87,6 +87,15 @@ def test_respawn_resends_the_look():
     assert not t.aspect_known and not t.failed
 
 
+def test_a_link_retried_after_a_failed_restart_loads_normally():
+    t = playing_tile("https://example.com/v")
+    w = fake_wall(t)
+    w.restart(t, 1)                      # restarted after a crash ...
+    t.failed, t.ipc = True, None         # ... but its player never connected: failed in place, retried
+    w.respawn(t)
+    assert not t.reopened, "a retry is a new start, not a restart that must play at once"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

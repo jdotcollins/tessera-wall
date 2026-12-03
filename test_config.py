@@ -117,6 +117,14 @@ def test_set_user_values_finds_a_key_in_any_case():
     C.set_user_values(path, {"FOCUS_SCALE": None})
     C.load(path)
     assert C.FOCUS_SCALE == C.DEFAULTS["FOCUS_SCALE"], "a reset leaves no old value behind"
+    # Older versions left both spellings (the capitalised line, then an appended one); either order.
+    for text in ("FOCUS_SCALE = 1.8\nfocus_scale = 2.0\n", "focus_scale = 2.0\nFocus_Scale = 1.8\n"):
+        path = write(text)
+        C.set_user_values(path, {"FOCUS_SCALE": 3.0})
+        changed, problems = C.load(path)                  # raises if two lines now share a spelling
+        text = open(path, encoding="utf-8").read()
+        assert not problems and C.FOCUS_SCALE == 3.0, text
+        assert [ln for ln in text.splitlines() if not ln.startswith("#")] == ["focus_scale = 3.0"], text
     reset()
 
 

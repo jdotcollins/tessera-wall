@@ -260,10 +260,19 @@ def set_user_values(path: str, values: dict) -> None:
     for name, value in values.items():
         key = name.lower()
         line = f"# {key} = {_toml(DEFAULTS[name])}" if value is None else f"{key} = {_toml(value)}"
-        live = re.search(rf"(?im)^[ \t]*{key}[ \t]*=.*$", text)          # the live line, if there is one
-        m = live or re.search(rf"(?im)^[ \t]*#[ \t]*{key}[ \t]*=.*$", text)  # else the commented template line
-        if m:
-            text = text[:m.start()] + line + text[_value_end(text, m) if live else m.end():]
+        spans = []                                                        # the live lines, if there are any
+        for m in re.finditer(rf"(?im)^[ \t]*{key}[ \t]*=.*$", text):
+            if not spans or m.start() >= spans[-1][1]:                    # not inside the previous value
+                spans.append((m.start(), _value_end(text, m)))
+        if spans:
+            # load() reads keys in any case and the last one wins. Older versions appended a lower-case line
+            # after a user's capitalised one, so there can be several: the last is rewritten, the others are
+            # commented out (two lines with the same spelling would make the file unreadable).
+            for n, (start, end) in reversed(list(enumerate(spans))):
+                old = "\n".join("# " + ln for ln in text[start:end].split("\n"))
+                text = text[:start] + (line if n == len(spans) - 1 else old) + text[end:]
+        elif m := re.search(rf"(?im)^[ \t]*#[ \t]*{key}[ \t]*=.*$", text):  # else the commented template line
+            text = text[:m.start()] + line + text[m.end():]
         elif value is not None:
             text = text.rstrip("\n") + ("\n" if text.strip() else "") + line + "\n"
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)

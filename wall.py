@@ -596,6 +596,7 @@ class Wall:
         t.proc, t.pipe = started
         t.ipc, t.born, t.failed, t.gone_at = None, time.monotonic(), False, None
         t.aspect_known, t.idle_since, t.swapped, t.swap_seq = False, None, False, 0
+        t.reopened = False                             # a new start: tick's usual "could not open" check applies
         t.panscan = t.dim = t.skip = t.osd = None
         t.look_synced = None                           # the new player needs the look's values too
         t.pos_seen, t.look_from, t.look_ran = None, None, False
