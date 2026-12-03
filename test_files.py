@@ -89,6 +89,23 @@ def test_unreadable_state_is_kept_aside_not_lost():
         assert open(path + ".bad").read() == '{"hint_walls": 3,', "what the user had is still there"
 
 
+def test_save_retries_while_the_file_is_briefly_held():
+    import userfiles
+    with tempfile.TemporaryDirectory() as root:
+        path, real, calls = os.path.join(root, "state.json"), os.replace, []
+        def flaky(src, dst):
+            calls.append(dst)
+            if len(calls) < 3:
+                raise PermissionError("held by another process")
+            real(src, dst)
+        userfiles.os.replace = flaky
+        try:
+            userfiles.write_json(path, {"a": 1})
+        finally:
+            userfiles.os.replace = real
+        assert len(calls) == 3 and userfiles.read_json(path) == {"a": 1}
+
+
 def test_session_with_a_bom():
     with tempfile.TemporaryDirectory() as root:
         path = os.path.join(root, "session.json")
