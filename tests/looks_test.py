@@ -133,7 +133,7 @@ def pick_from_list(index):
 
 
 def main():
-    print("WARNING: this test controls mouse, keyboard and screen for ~45 seconds.")
+    print("WARNING: this test controls mouse, keyboard and screen for ~75 seconds.")
     sw, sh = user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)
     home = tempfile.mkdtemp(prefix="tesserawall-looks-")
     cfg = os.path.join(home, "config.toml")
@@ -164,6 +164,7 @@ def main():
         time.sleep(0.4)
         wait_for(r"look panel layout: chooser=[1-9]")
         pick_from_list(gain_entry)
+        chosen_at = time.monotonic()
         r["shader_on_every_player"] = wait_until(lambda: all(
             [os.path.normcase(p) for p in (c.get("glsl-shaders") or [])] == [os.path.normcase(shader)]
             for c in ipc.values()))
@@ -186,6 +187,9 @@ def main():
         key("space")                                            # typed in the panel: must not pause the wall
         r["no_pause_from_panel"] = [c.get("pause") for c in ipc.values()] == [False] * 4
 
+        # A crash within Wall.LOOK_FRESH_S (30 s) of choosing a look switches it off (a shader too heavy for the
+        # card: look_crashed, unit-tested in test_looks.py). This checks the ordinary case, a later crash.
+        time.sleep(max(0.0, 31 - (time.monotonic() - chosen_at)))
         crash(player_pid(wall.pid, 2))                          # a crash restart gets the look back
         restarted = wait_for(r"tile restarted \(mpv exited with 1\) at [\d.]+s pipe=\S+-(\d+):", 1, 10)
         r["restarted"] = bool(restarted)
