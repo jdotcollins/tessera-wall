@@ -16,6 +16,7 @@ from tkinter import filedialog
 
 import looks
 import ui
+from shaders_window import shaders_window
 from winapi import monitor_under_cursor
 
 log = logging.getLogger("tesserawall")
@@ -98,6 +99,18 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
 
     # ---- the list of shaders -------------------------------------------------------------------------
     def choose(path):
+        problem = looks.problem_for(wall.config_path, path) if path else None
+        if problem:
+            # A shader the wall switched off before is put back only by a deliberate choice (plan 2.4a), every time.
+            wall.dialog_open = True
+            try:
+                again = ui.ask_confirm(win, "Use this shader again?", looks.problem_text(problem), "Use it",
+                                       topmost=True)
+            finally:
+                wall.dialog_open = False
+            log.info("shader with a problem record %s: %s", looks.shader_name(path), "used" if again else "not used")
+            if not again:
+                return
         flush()
         wall.set_look(path)
         chooser.set_text(current_name() + "  ▾")
@@ -122,6 +135,15 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         else:
             os.startfile(folder)
 
+    def open_more():
+        if state.get("more") is not None:
+            try:
+                state["more"].lift()
+                return
+            except tk.TclError:
+                pass
+        state["more"] = shaders_window(win, wall, topmost=True)
+
     def open_list():
         current = wall.look["shader"]
         found = looks.list_shaders(looks.shader_folders(wall.config_path))
@@ -131,7 +153,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
                      lambda p=path: choose(p)) for name, path in found]
         if current and all(os.path.normcase(p) != os.path.normcase(current) for _, p in found):
             entries.append((looks.shader_name(current), "✓", lambda: None))
-        entries += [("Choose a file…", "", add_file), ("Open the shaders folder", "", open_folder)]
+        entries += [("Get more shaders…", "", open_more), ("Choose a file…", "", add_file),
+                    ("Open the shaders folder", "", open_folder)]
         log.info("look list: %d shader(s)", len(found))
         ui.popup_list(win, chooser.winfo_rootx(), chooser.winfo_rooty() + chooser.winfo_height() + 4, entries, m)
 

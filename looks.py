@@ -98,6 +98,63 @@ def save(config_path: str, look: dict) -> None:
     write_state(config_path, look={"shader": look.get("shader") or "", "values": look.get("values") or {}})
 
 
+# ---- after a shader broke the graphics card (plan 2.4a, decision 4) ---------------------------------------
+# A forced power-off gives the wall no chance to switch a look off, and a second driver reset can leave the
+# driver unstable until Windows restarts. So a look in use is noted in state.json and the note is cleared on a
+# clean exit; a note still there at the next start means the wall stops short of putting that look back. And
+# a shader the wall switched off is remembered by its file's hash, so choosing it again asks first, every time.
+
+def mark_in_use(config_path: str, shader: str) -> None:
+    """Note the look now on the players ("" = none, which clears the note)."""
+    write_state(config_path, look_in_use=shader or "")
+
+
+def start_look(config_path: str) -> tuple[dict, str | None]:
+    """The saved look to start with, and the shader left out because the last run did not end cleanly while it
+    was on (None when there was nothing to leave out). The note is then set for this run."""
+    look = load(config_path)
+    unclean = read_state(config_path).get("look_in_use")
+    held_back = None
+    if isinstance(unclean, str) and unclean and look["shader"]:
+        held_back, look["shader"] = look["shader"], ""
+        save(config_path, look)
+    mark_in_use(config_path, look["shader"])
+    return look, held_back
+
+
+def record_problem(config_path: str, shader: str, what: str, date: str) -> None:
+    """Remember that `shader` was switched off because the videos `what` ("crashed", "froze", "went black")."""
+    digest = file_sha256(shader) if shader else None
+    if not digest:
+        return
+    problems = read_state(config_path).get("look_problems")
+    problems = dict(problems) if isinstance(problems, dict) else {}
+    problems[digest] = {"name": shader_name(shader), "what": what, "date": date}
+    write_state(config_path, look_problems=problems)
+
+
+def problem_for(config_path: str, shader: str) -> dict | None:
+    """The record of this shader being switched off, or None: {"name", "what", "date" (YYYY-MM-DD)}."""
+    digest = file_sha256(shader) if shader else None
+    problems = read_state(config_path).get("look_problems")
+    entry = problems.get(digest) if digest and isinstance(problems, dict) else None
+    return entry if isinstance(entry, dict) else None
+
+
+def problem_text(entry: dict) -> str:
+    """The warning shown before such a shader is used again."""
+    import datetime
+    try:
+        when = datetime.date.fromisoformat(entry.get("date") or "").strftime("%d %b %Y").lstrip("0")
+    except ValueError:
+        when = "an earlier day"
+    because = {"crashed": "the videos crashed", "froze": "the videos froze",
+               "went black": "the graphics driver reset"}.get(entry.get("what"), "the videos stopped")
+    return (f"{entry.get('name') or 'This shader'} was switched off on {when} because {because} while it was on. "
+            "A shader too heavy for the graphics card can do that, and another driver reset can leave the "
+            "graphics driver unstable until Windows restarts.")
+
+
 def player_args(look: dict, hookdial: str | None) -> list[str]:
     """mpv options for a new player: hookdial always (it reads nothing until asked, so it costs nothing on a wall
     without a look), and the look's shader. -append takes one path as it is: a ';' in it is no separator."""

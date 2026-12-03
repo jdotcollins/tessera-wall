@@ -704,6 +704,60 @@ def ask_text(parent, title: str, prompt: str, ok: str, initial: str = "", topmos
     return answer[0] if answer else None
 
 
+def ask_confirm(parent, title: str, text: str, ok: str, cancel: str = "Cancel", topmost: bool = False) -> bool:
+    """Fluent's content dialog with a message and two buttons: `ok` (accent) and `cancel`. Modal over `parent`;
+    True if `ok` was chosen. Enter is `ok`, Esc is `cancel`. TESSERAWALL_CONFIRM=yes|no answers it without a
+    window (end-to-end tests)."""
+    preset = os.environ.get("TESSERAWALL_CONFIRM")
+    if preset in ("yes", "no"):
+        log.info("confirm dialog answered %s: %s", preset, title)
+        return preset == "yes"
+    m = metrics_for(parent)
+    win = tk.Toplevel(parent)
+    win.withdraw()
+    win.transient(parent)
+    win.title(title)
+    win.configure(bg=BG, padx=m.f(24), pady=m.f(20))
+    win.resizable(False, False)
+    answer = [False]
+    tk.Label(win, text=title, bg=BG, fg=TITLE, font=m.subtitle).pack(anchor="w", pady=(0, m.f(12)))
+    tk.Label(win, text=text, bg=BG, fg=FG, font=m.body, justify="left", anchor="w",
+             wraplength=m.f(420)).pack(anchor="w")
+    row = tk.Frame(win, bg=BG)
+    row.pack(fill="x", pady=(m.f(24), 0))
+    row.grid_columnconfigure(0, weight=1, uniform="b")
+    row.grid_columnconfigure(1, weight=1, uniform="b")
+
+    def done(yes=False):
+        answer[0] = yes
+        win.grab_release()
+        win.destroy()
+    Button(row, ok, lambda: done(True), m, kind="accent", width="fill").grid(row=0, column=0, sticky="ew",
+                                                                              padx=(0, m.f(4)))
+    Button(row, cancel, done, m, width="fill").grid(row=0, column=1, sticky="ew", padx=(m.f(4), 0))
+    win.bind("<Return>", lambda e: (done(True), "break")[1])
+    win.bind("<Escape>", lambda e: (done(), "break")[1])
+    win.protocol("WM_DELETE_WINDOW", done)
+    win.update_idletasks()
+    w, h = win.winfo_reqwidth(), win.winfo_reqheight()
+    px, py = parent.winfo_rootx(), parent.winfo_rooty()
+    pw, ph = parent.winfo_width(), parent.winfo_height()
+    if pw < w or ph < h:
+        px, py, pw, ph = monitor_under_cursor()
+    win.geometry(f"+{px + (pw - w) // 2}+{py + (ph - h) // 3}")
+    win.deiconify()
+    dark_title_bar(win)
+    if topmost:
+        win.attributes("-topmost", True)
+    win.lift()
+    win.update()
+    win.grab_set()
+    win.focus_force()
+    log.info("confirm dialog shown: %s", title)
+    parent.wait_window(win)
+    return answer[0]
+
+
 def popup_list(parent, x: int, y: int, entries: list, m: Metrics, on_close=None, mark_font=None):
     """A themed drop-down list at screen x, y (Fluent's menu flyout), kept inside the monitor. Entries are
     (text, mark, action), (text, mark, action, on_mark) or (text, mark, action, on_mark, shortcut): mark is

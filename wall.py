@@ -34,7 +34,7 @@ import looks
 import templates
 import ytdlp
 from look_panel import look_window
-from ui import (ACCENT, BG, CTL, DIM, EDGE, FG, TITLE, Button, ask_text, fade, hover, icon_font, key_chip,
+from ui import (ACCENT, BG, CTL, DIM, EDGE, FG, TITLE, Button, ask_confirm, ask_text, fade, hover, icon_font, key_chip,
                 metrics_for, motion, paste_async, popup_list, round_corners, settings_window)
 from winapi import GA_ROOT, end_with_app, pictures_folder, user32
 
@@ -234,6 +234,7 @@ class Wall:
         self.settings: tk.Toplevel | None = None
         self.hookdial = looks.hookdial_dir()      # the shader script every player loads; None: no looks
         self._look: dict | None = None            # read on first use: main sets config_path after this
+        self.look_held_back: str | None = None    # a look left out at the start (looks.start_look), to offer back
         self.look_panel: tk.Toplevel | None = None
         self.look_ref: Tile | None = None         # the player publishing the shader's values to the panel
         self.look_save_due = None                 # after() id of a pending state.json write
@@ -1678,11 +1679,37 @@ class Wall:
         """{"shader": path or "", "values": {path: {name: value}}}, from state.json beside the settings file in
         use. Read on first use, because main sets config_path (--config) after the wall is made."""
         if self._look is None:
-            self._look = looks.load(self.config_path)
+            self._look, self.look_held_back = looks.start_look(self.config_path)
             self.look_since = time.monotonic()   # a crash soon after starting with a saved look counts as fresh
             if self._look["shader"]:
                 log.info("look: %s", self._look["shader"])
+            if self.look_held_back:
+                log.warning("look held back: the last run did not end cleanly while it was on: %s",
+                            self.look_held_back)
         return self._look
+
+    def offer_held_back_look(self):
+        """Every tick, until done once: a look left out at the start (looks.start_look) is offered back, once
+        the wall is up and no other dialog is open. It stays off unless the user says otherwise."""
+        shader = self.look_held_back
+        if not shader or self.dialog_open or not self.tiles:
+            return
+        self.look_held_back = None
+
+        def ask():
+            name = looks.shader_name(shader)
+            self.dialog_open = True
+            try:
+                again = ask_confirm(self.root, "Look left off",
+                                    f"Tessera Wall did not close properly last time while the look {name} was "
+                                    "on, so it started without it. A shader too heavy for the graphics card "
+                                    "can cause that.", "Turn it back on", "Keep it off", topmost=True)
+            finally:
+                self.dialog_open = False
+            log.info("held-back look %s: %s", name, "turned back on" if again else "kept off")
+            if again and os.path.isfile(shader):
+                self.set_look(shader)
+        self.root.after(500, ask)
 
     def toggle_look(self):
         if self.look_panel:
@@ -1759,6 +1786,7 @@ class Wall:
     def look_off(self, why: str, what: str):
         name = looks.shader_name(self.look["shader"])
         log.warning("look switched off after %s: %s", why, name)
+        looks.record_problem(self.config_path, self.look["shader"], what, time.strftime("%Y-%m-%d"))
         self.set_look("")
         self.announce(f"Look {name} switched off: videos {what}, which a shader too heavy for the graphics "
                       "card can cause. Choose it again in the Look panel (V) if it was something else.",
@@ -1840,6 +1868,7 @@ class Wall:
         self.look_since, self.look_crashes = time.monotonic(), []
         self.look["shader"] = shader
         looks.save(self.config_path, self.look)
+        looks.mark_in_use(self.config_path, shader)
         for t in self.tiles:
             if t.ipc and t.ipc.alive:
                 t.ipc.set_async("glsl-shaders", looks.shaders_value(shader))
@@ -2161,6 +2190,7 @@ class Wall:
         self.show_update_notice()
         self.keep_in_sync(now)
         self.update_look()
+        self.offer_held_back_look()
         self.renderer_lost()
         self.look_stalls(now)
         self.report_refused()
@@ -2654,6 +2684,8 @@ class Wall:
             self.root.after_cancel(self.look_save_due)
             self.look_save_due = None
             looks.save(self.config_path, self.look)
+        if self._look is not None:
+            looks.mark_in_use(self.config_path, "")   # a clean exit: the look may come back at the next start
         self.save_session()
         for t in self.tiles:                 # ask all at once, then wait on one shared deadline: a few frozen
             if t.ipc:                        # players must not hold the full-screen window up for seconds each

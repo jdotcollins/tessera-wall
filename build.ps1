@@ -246,6 +246,8 @@ install it. It is open source (Apache 2.0 and MIT); its licence follows at the e
 
 Tessera Wall also includes hookdial $HookdialVersion (hookdial\), an mpv script every player loads for the Look
 panel: it gives a shader's tunable values to Tessera Wall and applies changes. MIT licence (hookdial\LICENSE).
+data\shader-catalogue.json is hookdial's shader catalogue (MIT); the shaders it lists are not included and keep
+their own licences, shown before each download and saved beside each downloaded shader.
   Project:        https://github.com/jdotcollins/mpv-hookdial
 
 Tessera Wall also includes Python (PSF licence), Tcl/Tk (BSD-style licence), tkinterdnd2 (MIT), tkdnd (BSD) and
@@ -260,6 +262,7 @@ Copy-Item probe.lua $app -Force                                 # mpv script use
 Copy-Item vendor\hookdial (Join-Path $app 'hookdial') -Recurse -Force   # mpv script for looks (looks.py)
 New-Item -ItemType Directory -Force (Join-Path $app 'data') | Out-Null
 Copy-Item data\shader-costs.json (Join-Path $app 'data') -Force   # GPU cost per shader, for the Look panel (looks.py)
+Copy-Item data\shader-catalogue.json (Join-Path $app 'data') -Force   # hookdial's catalogue, for Get more shaders (shader_downloads.py)
 Copy-Item LICENSE (Join-Path $app 'LICENSE.txt') -Force
 Copy-Item VERSION (Join-Path $app 'VERSION') -Force     # read by the update check (updates.current_version)
 Copy-Item README.md (Join-Path $app 'README.md') -Force

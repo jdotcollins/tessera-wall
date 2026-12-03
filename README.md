@@ -126,7 +126,8 @@ All of them, with templates, channels and settings explained: **[the user guide]
 No account, no tracking, nothing about you or your videos is sent anywhere. Tessera Wall goes online
 only for the links you open, a weekly check for a newer release (it asks GitHub for the latest version
 number), and keeping its copy of yt-dlp current so web links keep working. `update_check = false` in the
-settings file stops both checks. **Copy diagnostics**, for bug reports, only puts text on your clipboard.
+settings file stops both checks. *Get more shaders* contacts GitHub only when you click a preview or
+*Install*; its list ships with the app. **Copy diagnostics**, for bug reports, only puts text on your clipboard.
 
 ## Questions
 

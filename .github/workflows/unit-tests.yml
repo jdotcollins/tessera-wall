@@ -42,6 +42,8 @@ jobs:
         run: python test_looks.py
       - name: Shader costs
         run: python test_shader_costs.py
+      - name: Get more shaders
+        run: python test_shader_downloads.py
       - name: Memory guard
         run: python test_resources.py
       - name: Diagnostics report
@@ -54,3 +56,17 @@ jobs:
         run: python test_instance.py
       - name: Drawing helpers across Tk roots
         run: python test_ui.py
+
+  # Every shader in the bundled catalogue still downloads and matches its sha256, and release-asset redirects
+  # land on an allowed host (shader_downloads.ALLOWED_HOSTS). Uses the network, so it is its own job.
+  catalogue-live:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Catalogue downloads (live)
+        env:
+          TESSERAWALL_LIVE: "1"
+        run: python test_catalogue_live.py
