@@ -105,10 +105,37 @@ def host_ok(url: str) -> bool:
 
 
 def preview_url(entry: dict, kind: str) -> str | None:
-    """The address of an entry's preview clip ("wall" or "tuning"), if it has one from hookdial's releases."""
+    """The address of an entry's preview clip ("wall" or "tuning"), if it has one from hookdial's releases with
+    a checksum and size to verify it by."""
     p = (entry.get("previews") or {}).get(kind)
-    url = p.get("url") if isinstance(p, dict) else None
-    return url if isinstance(url, str) and url.startswith(PREVIEW_PREFIX) and host_ok(url) else None
+    if not isinstance(p, dict):
+        return None
+    url, size = p.get("url"), p.get("size")
+    if not (isinstance(url, str) and url.startswith(PREVIEW_PREFIX) and host_ok(url)):
+        return None
+    if not (isinstance(p.get("sha256"), str) and SHA_RE.fullmatch(p["sha256"]) and isinstance(size, int)
+            and not isinstance(size, bool) and 0 < size <= MAX_SIZE):
+        return None
+    return url
+
+
+def preview_cache() -> str:
+    return os.path.join(tempfile.gettempdir(), "TesseraWall", "previews")
+
+
+def fetch_preview(entry: dict, kind: str, cache: str | None = None, open_url=None) -> str:
+    """Download an entry's preview clip (checked like a shader: hosts, size, sha256) into the cache folder and
+    return its path; a clip already there with the right checksum is used as it is. mpv then plays the local
+    file: its own HTTPS check fails on a fresh Windows that has not yet fetched GitHub's root certificate."""
+    url = preview_url(entry, kind)
+    name = file_name(entry)
+    if not url or not name:
+        raise DownloadError("This shader has no preview clip.")
+    p = entry["previews"][kind]
+    path = os.path.join(cache or preview_cache(), f"{os.path.splitext(name)[0]}.{kind}.mp4")
+    if raw_sha256(path) != p["sha256"]:
+        fetch(url, p["size"], p["sha256"], path, open_url=open_url)
+    return path
 
 
 def user_agent() -> str:

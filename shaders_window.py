@@ -67,7 +67,8 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
     foot.pack(fill="x", pady=(f(18), 0))
     status = tk.Label(foot, text="", bg=ui.BG, fg=ui.DIM, font=m.caption, anchor="w", justify="left",
                       wraplength=f(440))
-    ui.Button(foot, "Done", lambda: close(), m, kind="accent").pack(side="right")
+    done_b = ui.Button(foot, "Done", lambda: close(), m, kind="accent")
+    done_b.pack(side="right")
     status.pack(side="left", fill="x", expand=True)
 
     def say(text, problem=False):
@@ -91,17 +92,48 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
     def refresh_all():
         for name in rows:
             refresh(name)
+        win.after(200, log_layout)
+
+    def log_layout():          # the end-to-end test clicks at these (tests/shaders_ui_test.py)
+        try:
+            items = [f"done={done_b.winfo_rootx()},{done_b.winfo_rooty()},{done_b.winfo_width()},"
+                     f"{done_b.winfo_height()}"]
+            for name, row in rows.items():
+                for key, w in row["buttons"].items():
+                    items.append(f"{key}:{name}={w.winfo_rootx()},{w.winfo_rooty()},{w.winfo_width()},"
+                                 f"{w.winfo_height()}")
+            log.info("shaders window layout: %s", " ".join(items))
+        except tk.TclError:    # closed meanwhile
+            pass
 
     def preview(entry, kind):
+        """Download the clip (checked, cached) on a worker thread; play() opens it once it is there."""
         url = D.preview_url(entry, kind)
         if not url or not wall.mpv:
             return
         log.info("shader preview (%s): %s", kind, url)
+        say(f"Getting the {entry['name']} preview…")
+
+        def work():
+            try:
+                results.put(("preview", (entry, kind), D.fetch_preview(entry, kind), None))
+            except (D.DownloadError, OSError) as e:
+                results.put(("preview", (entry, kind), None, str(e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def play(entry, kind, path):
+        say("")
+        log.info("shader preview playing: %s", path)
         if os.environ.get("TESSERAWALL_NO_DIALOGS") == "1":
             return
-        subprocess.Popen([wall.mpv, "--no-config", "--force-window=yes", "--loop-file=inf", "--mute=yes",
-                          f"--user-agent={D.user_agent()}", f"--title={entry['name']} ({kind} preview)",
-                          "--autofit=60%", url])
+        args = [wall.mpv, "--no-config", "--force-window=yes", "--loop-file=inf", "--mute=yes",
+                "--ontop",                              # above this window, which stays on top of the wall
+                f"--user-agent={D.user_agent()}", f"--title={entry['name']} ({kind} preview)", "--autofit=60%"]
+        log_dir = os.environ.get("TESSERAWALL_MPV_LOG_DIR")
+        if log_dir:                                     # as the wall's players: for diagnosing
+            os.makedirs(log_dir, exist_ok=True)
+            args.append("--log-file=" + os.path.join(log_dir, f"preview-{kind}.log"))
+        subprocess.Popen(args + [path])
 
     def act(entry):
         name = D.file_name(entry)
@@ -125,9 +157,9 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
         def work():
             try:
                 path = D.install(entry, wall.config_path, cat["version"])
-                results.put((name, path, None))
+                results.put(("install", name, path, None))
             except (D.DownloadError, OSError) as e:
-                results.put((name, None, str(e)))
+                results.put(("install", name, None, str(e)))
         threading.Thread(target=work, daemon=True).start()
 
     def poll():
@@ -136,7 +168,14 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
             return
         try:
             while True:
-                name, path, err = results.get_nowait()
+                what, name, path, err = results.get_nowait()
+                if what == "preview":
+                    if err:
+                        say(err, problem=True)
+                        log.warning("shader preview failed: %s", err)
+                    else:
+                        play(*name, path)
+                    continue
                 state["busy"] = None
                 if err:
                     say(err, problem=True)
@@ -184,13 +223,16 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
             link(line, "Source", source).pack(side="left")
         right = tk.Frame(inner, bg=ui.CARD)
         right.grid(row=0, column=1, sticky="e", padx=(f(12), 0))
+        buttons = {}
         for kind, label in (("wall", "Preview"), ("tuning", "Tuning clip")):
             if D.preview_url(entry, kind) and wall.mpv:
-                ui.Button(right, label, lambda e=entry, k=kind: preview(e, k), m, kind="subtle",
-                          behind=ui.CARD).pack(side="left", padx=(0, f(4)))
+                buttons[kind] = ui.Button(right, label, lambda e=entry, k=kind: preview(e, k), m, kind="subtle",
+                                          behind=ui.CARD)
+                buttons[kind].pack(side="left", padx=(0, f(4)))
         action = ui.Button(right, "Install", lambda e=entry: act(e), m, behind=ui.CARD)
         action.pack(side="left")
-        rows[name] = {"action": action, "entry": entry}
+        buttons["action"] = action
+        rows[name] = {"action": action, "entry": entry, "buttons": buttons}
         cv.wire()
     refresh_all()
 

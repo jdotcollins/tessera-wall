@@ -732,9 +732,19 @@ def ask_confirm(parent, title: str, text: str, ok: str, cancel: str = "Cancel", 
         answer[0] = yes
         win.grab_release()
         win.destroy()
-    Button(row, ok, lambda: done(True), m, kind="accent", width="fill").grid(row=0, column=0, sticky="ew",
-                                                                              padx=(0, m.f(4)))
-    Button(row, cancel, done, m, width="fill").grid(row=0, column=1, sticky="ew", padx=(m.f(4), 0))
+    ok_b = Button(row, ok, lambda: done(True), m, kind="accent", width="fill")
+    ok_b.grid(row=0, column=0, sticky="ew", padx=(0, m.f(4)))
+    cancel_b = Button(row, cancel, done, m, width="fill")
+    cancel_b.grid(row=0, column=1, sticky="ew", padx=(m.f(4), 0))
+
+    def log_layout():          # end-to-end tests click at these
+        try:
+            log.info("confirm dialog layout: %s", " ".join(
+                f"{k}={b.winfo_rootx()},{b.winfo_rooty()},{b.winfo_width()},{b.winfo_height()}"
+                for k, b in (("ok", ok_b), ("cancel", cancel_b))))
+        except tk.TclError:
+            pass
+    win.after(200, log_layout)
     win.bind("<Return>", lambda e: (done(True), "break")[1])
     win.bind("<Escape>", lambda e: (done(), "break")[1])
     win.protocol("WM_DELETE_WINDOW", done)

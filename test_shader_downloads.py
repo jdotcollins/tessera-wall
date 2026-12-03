@@ -259,12 +259,40 @@ def test_showing_the_catalogue_makes_no_request():
         urllib.request.urlopen, D.opener = real_urlopen, real_opener
 
 
-def test_previews_come_only_from_hookdials_releases():
+CLIP = b"\x00\x00\x00\x18ftypmp42 a tiny stand-in clip"
+
+
+def clip(url):
+    return {"url": url, "sha256": hashlib.sha256(CLIP).hexdigest(), "size": len(CLIP)}
+
+
+def test_previews_come_only_from_hookdials_releases_with_a_checksum():
     e = entry()
-    e["previews"] = {"wall": {"url": D.PREVIEW_PREFIX + "catalogue-x/CAS.wall.mp4"},
-                     "tuning": {"url": "https://example.com/CAS.tuning.mp4"}}
+    e["previews"] = {"wall": clip(D.PREVIEW_PREFIX + "catalogue-x/CAS.wall.mp4"),
+                     "tuning": clip("https://example.com/CAS.tuning.mp4")}
     assert D.preview_url(e, "wall").endswith("CAS.wall.mp4") and D.preview_url(e, "tuning") is None
     assert D.preview_url(entry(), "wall") is None
+    e["previews"]["wall"].pop("sha256")
+    assert D.preview_url(e, "wall") is None                          # nothing to verify it by
+    assert all(D.preview_url(x, "wall") for x in D.load_catalogue()["entries"])   # every bundled entry has one
+
+
+def test_preview_clips_are_downloaded_checked_and_reused():
+    with tempfile.TemporaryDirectory() as d:
+        e = entry()
+        e["previews"] = {"wall": clip(D.PREVIEW_PREFIX + "catalogue-x/CAS.wall.mp4")}
+        op = Opener(CLIP)
+        path = D.fetch_preview(e, "wall", cache=d, open_url=op)
+        assert path == os.path.join(d, "CAS.wall.mp4") and open(path, "rb").read() == CLIP and len(op.calls) == 1
+        D.fetch_preview(e, "wall", cache=d, open_url=op)                # already there and right: no request
+        assert len(op.calls) == 1
+        os.remove(path)
+        try:
+            D.fetch_preview(e, "wall", cache=d, open_url=Opener(CLIP + b"x"))
+            raise AssertionError("expected DownloadError")
+        except D.DownloadError:
+            pass
+        assert files_in(d) == []
 
 
 if __name__ == "__main__":
