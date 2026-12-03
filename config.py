@@ -15,6 +15,8 @@ import shutil
 import sys
 import tomllib
 
+import userfiles
+
 # (section, NAME, default, description). One entry per setting: this table is the single source for the
 # defaults, the type checks in load(), and the generated settings-file template.
 SETTINGS = [
@@ -209,8 +211,7 @@ def load(path: str) -> tuple[list[str], list[str]]:
     """
     data: dict = {}
     if os.path.exists(path):
-        with open(path, "rb") as f:
-            data = tomllib.load(f)
+        data = userfiles.read_toml(path)
     new, problems = dict(DEFAULTS), []
     for key, value in data.items():
         name = key.upper()
@@ -236,7 +237,7 @@ def set_user_values(path: str, values: dict) -> None:
     """
     ensure_user_file(path)
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:      # a BOM is dropped: tomllib would reject it
             text = f.read()
     except OSError:
         text = ""

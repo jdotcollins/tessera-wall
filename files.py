@@ -1,13 +1,13 @@
 """Turning command-line arguments into video paths, Explorer's sort order, and the saved session."""
 import ctypes
 import functools
-import json
 import logging
 import os
 import tempfile
 from ctypes import wintypes
 
 import config as C
+import userfiles as U
 
 log = logging.getLogger("tesserawall")
 
@@ -52,24 +52,24 @@ def expand(args: list[str]) -> list[str]:
     return out
 
 
+def state_path(config_path: str) -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(config_path)), "state.json")
+
+
 def read_state(config_path: str) -> dict:
     """Small things the app remembers between runs (not settings): state.json beside the settings file."""
     try:
-        with open(os.path.join(os.path.dirname(os.path.abspath(config_path)), "state.json"), encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
+        return U.read_json_dict(state_path(config_path))
+    except OSError:
         return {}
 
 
 def write_state(config_path: str, **values) -> None:
-    path = os.path.join(os.path.dirname(os.path.abspath(config_path)), "state.json")
-    data = read_state(config_path)
-    data.update(values)
+    path = state_path(config_path)
     try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f)
+        data = U.read_json_dict(path)          # there but unopenable: do not save over it
+        data.update(values)
+        U.write_json(path, data)
     except OSError as e:
         log.info("could not save %s: %s", path, e)
 
@@ -89,8 +89,7 @@ def save_wall(config_path: str, name: str, items: list) -> str:
     folder = walls_dir(config_path)
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, safe + ".json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"name": name.strip()[:60], "videos": items}, f, indent=1)
+    U.write_json(path, {"name": name.strip()[:60], "videos": items}, indent=1)
     return path
 
 
@@ -107,8 +106,7 @@ def list_walls(config_path: str, limit: int = 4) -> list[tuple[str, list]]:
         items = load_session(path)
         if items:
             try:
-                with open(path, encoding="utf-8") as f:
-                    name = json.load(f).get("name") or os.path.splitext(os.path.basename(path))[0]
+                name = U.read_json(path).get("name") or os.path.splitext(os.path.basename(path))[0]
             except (OSError, ValueError):
                 name = os.path.splitext(os.path.basename(path))[0]
             out.append((str(name), items))
@@ -119,8 +117,7 @@ def load_session(path: str) -> list[tuple]:
     """Videos from the last saved session as (path, position) pairs, or (path, position, source) for a
     video picked from a channel or playlist (sources.py); files that are gone are skipped."""
     try:
-        with open(path, encoding="utf-8") as f:
-            videos = json.load(f)["videos"]
+        videos = U.read_json(path)["videos"]
         return [(v["path"], float(v.get("pos") or 0)) + ((v["pool"],) if v.get("pool") else ())
                 for v in videos if "://" in v["path"] or os.path.isfile(v["path"])]
     except (OSError, ValueError, KeyError, TypeError):

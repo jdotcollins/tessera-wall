@@ -109,6 +109,20 @@ def test_set_user_values():
     reset()
 
 
+def test_settings_file_with_a_bom():
+    """Notepad's "UTF-8 with BOM" or PowerShell 5.1: the settings must still apply, and saving drops the BOM."""
+    reset()
+    path = os.path.join(tempfile.mkdtemp(prefix="tesserawall-cfg-"), "config.toml")
+    with open(path, "wb") as f:
+        f.write(b"\xef\xbb\xbffocus_scale = 1.7\n")
+    changed, problems = C.load(path)
+    assert not problems and changed == ["FOCUS_SCALE"] and C.FOCUS_SCALE == 1.7
+    C.set_user_values(path, {"DIM_UNFOCUSED": 30})
+    raw = open(path, "rb").read().replace(b"\r\n", b"\n")      # text mode writes CRLF on Windows
+    assert not raw.startswith(b"\xef\xbb\xbf") and b"focus_scale = 1.7\n" in raw and b"dim_unfocused = 30\n" in raw
+    reset()
+
+
 def test_find_mpv():
     reset()
     found = C.find_mpv()

@@ -26,6 +26,7 @@ from layout import layout
 from layout import clamp_pan, drawn_size, hover_label_left, magnify_at, panscan_for
 import config as C
 import updates
+import userfiles
 from files import expand, read_state, save_wall, write_state
 import probe
 import resources
@@ -2054,9 +2055,7 @@ class Wall:
         if not items:
             return
         try:
-            os.makedirs(os.path.dirname(self.session_path), exist_ok=True)
-            with open(self.session_path, "w", encoding="utf-8") as f:
-                json.dump({"videos": items}, f, indent=1)
+            userfiles.write_json(self.session_path, {"videos": items}, indent=1)
             log.info("session saved (%d videos) to %s", len(items), self.session_path)
         except OSError as e:
             log.error("could not save session: %s", e)

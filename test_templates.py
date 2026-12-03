@@ -198,6 +198,14 @@ def test_probe_cache_round_trip():
     assert P.cached([clip], cache) == {}, "a changed file is read again"
 
 
+
+def test_templates_file_with_a_bom():
+    path = os.path.join(tempfile.mkdtemp(prefix="tesserawall-tpl-"), "templates.toml")
+    with open(path, "wb") as f:
+        f.write(b'\xef\xbb\xbf[[template]]\nname = "BOM test"\nrows = [["4:3", "4:3"]]\n')
+    ts, problems, _ = T.load_templates(path)
+    assert not problems and T.find(ts, "BOM test").rows == [["4:3", "4:3"]]
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

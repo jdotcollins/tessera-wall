@@ -27,6 +27,7 @@ import threading
 import time
 
 import config as C
+import userfiles as U
 
 log = logging.getLogger("tesserawall")
 UPDATE_INTERVAL = 24 * 3600          # routine check
@@ -82,20 +83,16 @@ def parse_version(v) -> tuple | None:
 
 def read_state() -> dict:
     try:
-        with open(state_path(), encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
+        return U.read_json_dict(state_path())
+    except OSError:
         return {}
 
 
 def write_state(**changes):
-    data = read_state()
-    data.update(changes)
     try:
-        os.makedirs(state_dir(), exist_ok=True)
-        with open(state_path(), "w", encoding="utf-8") as f:
-            json.dump(data, f)
+        data = U.read_json_dict(state_path())
+        data.update(changes)
+        U.write_json(state_path(), data)
     except OSError as e:
         log.info("yt-dlp: could not save state: %s", e)
 

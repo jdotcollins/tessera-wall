@@ -66,6 +66,36 @@ def test_state_round_trip_and_bad_file():
         assert files.read_state(cfg) == {}
 
 
+
+def test_state_with_a_bom_is_read_and_kept():
+    """An editor or PowerShell 5.1 may save state.json with a BOM: it must be read, and a save must keep it."""
+    with tempfile.TemporaryDirectory() as root:
+        cfg, path = os.path.join(root, "config.toml"), os.path.join(root, "state.json")
+        with open(path, "wb") as f:
+            f.write(b'\xef\xbb\xbf{"look": {"shader": "a.glsl", "values": {}}, "hint_walls": 3}')
+        assert files.read_state(cfg)["hint_walls"] == 3
+        files.write_state(cfg, look_in_use="")
+        assert files.read_state(cfg) == {"look": {"shader": "a.glsl", "values": {}}, "hint_walls": 3, "look_in_use": ""}
+        assert not os.path.exists(path + ".new")
+
+
+def test_unreadable_state_is_kept_aside_not_lost():
+    with tempfile.TemporaryDirectory() as root:
+        cfg, path = os.path.join(root, "config.toml"), os.path.join(root, "state.json")
+        with open(path, "w") as f:
+            f.write('{"hint_walls": 3,')                  # cut short
+        files.write_state(cfg, other=True)
+        assert files.read_state(cfg) == {"other": True}
+        assert open(path + ".bad").read() == '{"hint_walls": 3,', "what the user had is still there"
+
+
+def test_session_with_a_bom():
+    with tempfile.TemporaryDirectory() as root:
+        path = os.path.join(root, "session.json")
+        with open(path, "wb") as f:
+            f.write(b'\xef\xbb\xbf{"videos": [{"path": "https://example.invalid/v", "pos": 2}]}')
+        assert files.load_session(path) == [("https://example.invalid/v", 2.0)]
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
