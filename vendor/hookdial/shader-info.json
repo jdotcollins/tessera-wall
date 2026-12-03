@@ -1,0 +1,718 @@
+{
+ "schema": 1,
+ "catalogue": "2026.12.02.2",
+ "measured": {
+  "gpu": "AMD Radeon RX 9070 XT",
+  "driver": "32.0.32029.2010",
+  "mpv": "v0.42.0-38-gbcde6b93c",
+  "vo": "gpu-next",
+  "date": "2026-12-01"
+ },
+ "hash": "hookdial reload.hash of the file's text with CRLF line endings as LF",
+ "shaders": {
+  "0055b21d2786c965": {
+   "cost": "light"
+  },
+  "00cc4ab7288fc315": {
+   "cost": "light"
+  },
+  "020b06a610e5fbe6": {
+   "cost": "heavy"
+  },
+  "03b10c0eef0d6696": {
+   "cost": "light"
+  },
+  "045268f5eba8b373": {
+   "cost": "medium",
+   "desc": "Edge-directed neural upscaler (nnedi3, 64 neurons); prescaler that runs only when enlarging"
+  },
+  "0517d9abfee98aa3": {
+   "cost": "medium"
+  },
+  "0535297e37a1bc82": {
+   "cost": "light"
+  },
+  "0625abcd262fef79": {
+   "cost": "light"
+  },
+  "0db487cc789304e0": {
+   "cost": "light"
+  },
+  "0ef0c414711c59bc": {
+   "cost": "light"
+  },
+  "11f3da6ee6ae7278": {
+   "cost": "heavy"
+  },
+  "120d7ca3bea15abf": {
+   "cost": "light"
+  },
+  "126ed3d8567a2b32": {
+   "cost": "light"
+  },
+  "12fffc21b74778a7": {
+   "cost": "light"
+  },
+  "1344cccb380f8f99": {
+   "cost": "light"
+  },
+  "158bb8f0f53763ca": {
+   "cost": "light"
+  },
+  "17062299532a11e7": {
+   "cost": "light"
+  },
+  "18369a01394331b7": {
+   "cost": "light"
+  },
+  "18923f85df8032b5": {
+   "cost": "light"
+  },
+  "18c81e1fa84d2c3d": {
+   "cost": "light"
+  },
+  "18e34d0a0915848a": {
+   "cost": "light"
+  },
+  "1a10cc588ff99abe": {
+   "cost": "medium"
+  },
+  "1a4c336b2bf4eae9": {
+   "cost": "light"
+  },
+  "1a5a1bb890b32bb8": {
+   "cost": "heavy"
+  },
+  "1a7e1ec219659dc0": {
+   "cost": "light"
+  },
+  "1bcac4ca56ca8c7e": {
+   "cost": "light"
+  },
+  "1c99dab390f2ac85": {
+   "cost": "light"
+  },
+  "1d590f95cf1509e1": {
+   "cost": "medium"
+  },
+  "1e9f6129f1e7cc77": {
+   "cost": "medium"
+  },
+  "1ebaf41ecb2106c4": {
+   "cost": "medium"
+  },
+  "2445b42e5c2fd3e6": {
+   "cost": "light"
+  },
+  "282e4a987901cf76": {
+   "cost": "light"
+  },
+  "2c90eea038b33cd4": {
+   "cost": "medium",
+   "desc": "High-end CRT emulation with phosphor mask, scanlines and bloom; many settings"
+  },
+  "2ef409bd8b24581d": {
+   "cost": "medium"
+  },
+  "2f3e8200d450528a": {
+   "cost": "light"
+  },
+  "2fe8461eb901fd1c": {
+   "cost": "light",
+   "desc": "Small 3x3 or 5x5 Gaussian blur to soften compression noise or harsh detail"
+  },
+  "3077b2cb58e32c33": {
+   "cost": "heavy"
+  },
+  "3289bdc9a5fe41a5": {
+   "cost": "heavy"
+  },
+  "34cfcfaa921afbb2": {
+   "cost": "light",
+   "desc": "Adds film grain at output resolution; strength and grain shape are tunable"
+  },
+  "35af702e52aaeb6e": {
+   "cost": "heavy"
+  },
+  "38ffce06fc12be9a": {
+   "cost": "medium"
+  },
+  "393862fa1f62815c": {
+   "cost": "none"
+  },
+  "39c494ffa430ee0d": {
+   "cost": "heavy"
+  },
+  "3aa6c8c9a63d02df": {
+   "cost": "light"
+  },
+  "3ae331bcc4ea3698": {
+   "cost": "light"
+  },
+  "3afde2e4bed4be26": {
+   "cost": "light"
+  },
+  "3b8b94fd9db205ad": {
+   "cost": "light"
+  },
+  "3baadb1b66239081": {
+   "cost": "light"
+  },
+  "3c29e8ae4b2cb322": {
+   "cost": "heavy"
+  },
+  "3c55749f22ce1ac9": {
+   "cost": "medium",
+   "desc": "Bilateral anime denoiser that smooths flat areas while keeping lines"
+  },
+  "3d2ec1eeb9a215c6": {
+   "cost": "medium"
+  },
+  "3da26ad9b5e6ab71": {
+   "cost": "light",
+   "desc": "Lifts blacks for a faded, low-contrast film look"
+  },
+  "3e29ba2c028c01ba": {
+   "cost": "light"
+  },
+  "3ef8b00aee0f622e": {
+   "cost": "light"
+  },
+  "414cb69f30cb3aad": {
+   "cost": "light",
+   "desc": "SSIM-weighted sharpening with anti-ringing after upscaling; only runs when enlarging"
+  },
+  "4312ade73d986d8f": {
+   "cost": "light"
+  },
+  "443519fec556973a": {
+   "cost": "light"
+  },
+  "44423e16ba39b9f6": {
+   "cost": "light"
+  },
+  "44e219917f5ebaf3": {
+   "cost": "medium"
+  },
+  "46beeae6e8d0f8ea": {
+   "cost": "light"
+  },
+  "48f678dd416a7741": {
+   "cost": "light"
+  },
+  "4a968f893ddde3f7": {
+   "cost": "medium"
+  },
+  "4b1c905c56dbdb5c": {
+   "cost": "light",
+   "desc": "Anime4K's balanced 2x CNN upscaler; rebuilds clean line art only when a tile enlarges the video"
+  },
+  "4b645cef5b526f53": {
+   "cost": "light"
+  },
+  "4ba216f6c93549a4": {
+   "cost": "light"
+  },
+  "4bfd1beb4d5b6c1d": {
+   "cost": "light",
+   "desc": "Tones down already-saturated colours (-0.15 by default); a positive value boosts dull colours instead"
+  },
+  "4c1d221dae2190bf": {
+   "cost": "light"
+  },
+  "4ce01ad8af66a412": {
+   "cost": "light"
+  },
+  "4ed4b37bc731787b": {
+   "cost": "medium"
+  },
+  "4f3876d54e7509d7": {
+   "cost": "heavy"
+  },
+  "51af6b1f41b61fbf": {
+   "cost": "light"
+  },
+  "53ff4e6337ab5d57": {
+   "cost": "heavy"
+  },
+  "54a7c69fd57b1767": {
+   "cost": "light"
+  },
+  "552763e1857d419b": {
+   "cost": "medium",
+   "desc": "Small, fast neural luma doubler for anime; only runs when the tile is enlarged"
+  },
+  "562a164924ea4ea1": {
+   "cost": "medium"
+  },
+  "5657a989f4eba40d": {
+   "cost": "light"
+  },
+  "57465cdc535fe5ba": {
+   "cost": "light"
+  },
+  "58e6739dc7ef18ab": {
+   "cost": "medium"
+  },
+  "5a365fdfdbe27727": {
+   "cost": "light"
+  },
+  "5a9cda4fa16416d3": {
+   "cost": "light"
+  },
+  "5d9e141a7c31b2cc": {
+   "cost": "light",
+   "desc": "AMD contrast-adaptive sharpening that adds detail without obvious halos"
+  },
+  "5ea918b41918e5ca": {
+   "cost": "medium"
+  },
+  "605ded8a1e676c32": {
+   "cost": "light"
+  },
+  "617a7ce08a62dde2": {
+   "cost": "light"
+  },
+  "620b445fa693555d": {
+   "cost": "light"
+  },
+  "6382049ec2c47fa6": {
+   "cost": "light",
+   "desc": "Adaptive sharpening that strengthens edges while holding back halos; applied after resizing"
+  },
+  "64b5e3245e84b670": {
+   "cost": "light"
+  },
+  "6682da673453679b": {
+   "cost": "heavy"
+  },
+  "67bd77ceac7ee394": {
+   "cost": "heavy"
+  },
+  "680e8cf48cec3bc2": {
+   "cost": "light"
+  },
+  "68903b112fa52d5d": {
+   "cost": "medium",
+   "desc": "Non-local-means denoiser tuned for light grain and compression noise"
+  },
+  "6a1299659a8f33b3": {
+   "cost": "heavy"
+  },
+  "6b4bc9f3d1cd7a37": {
+   "cost": "medium"
+  },
+  "6b579f119aef0749": {
+   "cost": "light"
+  },
+  "6ca1b46165a877bd": {
+   "cost": "heavy"
+  },
+  "6cb2c0b346c7ff8f": {
+   "cost": "light"
+  },
+  "6e6852f94aa977cb": {
+   "cost": "light"
+  },
+  "6e6eba7d28a27853": {
+   "cost": "light"
+  },
+  "6e828b703a3c606a": {
+   "cost": "medium",
+   "desc": "Rebuilds chroma guided by luma, reducing colour smearing on 4:2:0 video"
+  },
+  "6edb2b18bbb8b13e": {
+   "cost": "light"
+  },
+  "6ee457ceb7d7db08": {
+   "cost": "light"
+  },
+  "706a546f52023161": {
+   "cost": "light"
+  },
+  "7193e49484e687e8": {
+   "cost": "light",
+   "desc": "Classic CRT look with scanlines, shadow mask and optional curvature"
+  },
+  "73a4791cbb9e8830": {
+   "cost": "medium"
+  },
+  "74991724aac318d6": {
+   "cost": "light"
+  },
+  "74ac1f9292e45f02": {
+   "cost": "light"
+  },
+  "7506def7d9d9764b": {
+   "cost": "light"
+  },
+  "756f7c8fe461246d": {
+   "cost": "light"
+  },
+  "756faa8348765ed9": {
+   "cost": "medium"
+  },
+  "759d6613de2f6231": {
+   "cost": "light"
+  },
+  "782b9ba4df4cbea2": {
+   "cost": "light"
+  },
+  "788e353d9b108d5f": {
+   "cost": "heavy"
+  },
+  "79b4b7527bbeacf8": {
+   "cost": "medium"
+  },
+  "7a05f50277a74246": {
+   "cost": "light"
+  },
+  "7dae5f7069bf73ae": {
+   "cost": "medium"
+  },
+  "7f0c968b9a34d20b": {
+   "cost": "heavy"
+  },
+  "8054ad8efb8fb704": {
+   "cost": "light"
+  },
+  "811e7ef09cfbf9be": {
+   "cost": "light"
+  },
+  "820c3b7f66b3bdbb": {
+   "cost": "light"
+  },
+  "8242b73a877f0aae": {
+   "cost": "light"
+  },
+  "8242d7696ea6d5d9": {
+   "cost": "light"
+  },
+  "82c9ba692234b783": {
+   "cost": "light"
+  },
+  "84af1a2cfb4de374": {
+   "cost": "light"
+  },
+  "869389e302a8c6d3": {
+   "cost": "light"
+  },
+  "86f90402bd90b18e": {
+   "cost": "none"
+  },
+  "875fc274ed1d57de": {
+   "cost": "light"
+  },
+  "8796381cf119d164": {
+   "cost": "light"
+  },
+  "8821df43f59114cb": {
+   "cost": "light"
+  },
+  "888c7e73f2c33b3d": {
+   "cost": "light"
+  },
+  "889db585cd0dd755": {
+   "cost": "light"
+  },
+  "895aeedf10be54a3": {
+   "cost": "light"
+  },
+  "89ddd7e6f53bd692": {
+   "cost": "light",
+   "desc": "Lowers midtone contrast while raising it at black and white; for over-contrasted video"
+  },
+  "8a6671b5e3a1dd4b": {
+   "cost": "light",
+   "desc": "Detailed NTSC CRT emulation with afterglow, scanlines, mask and 100+ settings"
+  },
+  "8bdd708253193082": {
+   "cost": "medium"
+  },
+  "8be3d043fc406f8f": {
+   "cost": "light"
+  },
+  "8be7d8c89b570866": {
+   "cost": "light",
+   "desc": "Deblurs anime line art using a difference-of-Gaussians edge mask"
+  },
+  "8bf185aab29ab898": {
+   "cost": "light"
+  },
+  "8cb0ca501ff86d12": {
+   "cost": "light"
+  },
+  "8e004ce0155482e4": {
+   "cost": "medium"
+  },
+  "8f481713c2e5b3a5": {
+   "cost": "heavy"
+  },
+  "919dc5fbfc82879f": {
+   "cost": "heavy"
+  },
+  "920b92f5995831c7": {
+   "cost": "heavy"
+  },
+  "92eb03ab61144f7b": {
+   "cost": "medium"
+  },
+  "93ce5df93cfb0487": {
+   "cost": "medium",
+   "desc": "Debands flat gradients by blending neighbouring bands; run before other shaders"
+  },
+  "956a4d3f65afffe5": {
+   "cost": "light"
+  },
+  "98fcdf97059f8185": {
+   "cost": "light"
+  },
+  "990023e711340b47": {
+   "cost": "heavy"
+  },
+  "9ad69f4da0dd2287": {
+   "cost": "light",
+   "desc": "Game Boy Advance colour response for a handheld screen look"
+  },
+  "9b32e3a41e5ce17c": {
+   "cost": "heavy"
+  },
+  "9c54f7ba497376a0": {
+   "cost": "none"
+  },
+  "9d8813870c60e5e7": {
+   "cost": "medium"
+  },
+  "9ec555cffcadaa7d": {
+   "cost": "light"
+  },
+  "a0711b5e6380d518": {
+   "cost": "light"
+  },
+  "a0b7843035e810e4": {
+   "cost": "light"
+  },
+  "a3077edf6d8a7a09": {
+   "cost": "light"
+  },
+  "a38c4320628456be": {
+   "cost": "light"
+  },
+  "a4bd3a704d989a52": {
+   "cost": "medium"
+  },
+  "a73cb5e439c5474c": {
+   "cost": "light"
+  },
+  "a7c349617f76a4a1": {
+   "cost": "medium"
+  },
+  "a7de482801583eba": {
+   "cost": "none"
+  },
+  "a916f7f1ef732ad1": {
+   "cost": "light"
+  },
+  "a9f7e6da3bb387fa": {
+   "cost": "heavy"
+  },
+  "aaf8cbe66bb15ee6": {
+   "cost": "light"
+  },
+  "ab883b1a0d1af31e": {
+   "cost": "medium"
+  },
+  "ae1608fba581e6dd": {
+   "cost": "heavy"
+  },
+  "aea06dca53683022": {
+   "cost": "light"
+  },
+  "af94410766ada5a7": {
+   "cost": "light"
+  },
+  "afd7c04320d08a6b": {
+   "cost": "heavy"
+  },
+  "b086bec417600d78": {
+   "cost": "medium",
+   "desc": "Noise-resistant sharpening without denoising, for lightly noisy video"
+  },
+  "b0f8e1dacc5d5398": {
+   "cost": "light"
+  },
+  "b1f96ee3d8eb139d": {
+   "cost": "heavy"
+  },
+  "b402a073f7dedca9": {
+   "cost": "heavy"
+  },
+  "b446f0fa01a44860": {
+   "cost": "light",
+   "desc": "Fast self-guided edge-preserving filter that smooths noise, keeps edges"
+  },
+  "b5ee351d926f30ff": {
+   "cost": "light"
+  },
+  "b67d6cc4f72a1bd8": {
+   "cost": "light"
+  },
+  "b92f943ea7861684": {
+   "cost": "heavy"
+  },
+  "b9af7e63bf8c9ab7": {
+   "cost": "medium",
+   "desc": "CNN luma upscaler for live-action and mixed content; only runs when the tile is enlarged"
+  },
+  "bc16d7d765842c29": {
+   "cost": "light"
+  },
+  "bd2f6d9461210db4": {
+   "cost": "medium"
+  },
+  "bf53c6773def9535": {
+   "cost": "light"
+  },
+  "c0ddfc8507353b73": {
+   "cost": "heavy"
+  },
+  "c0fba3744d5a1644": {
+   "cost": "light"
+  },
+  "c1789b29f9ed0269": {
+   "cost": "light"
+  },
+  "c1fea608dbf68d34": {
+   "cost": "light"
+  },
+  "c34a1926a14cbdc0": {
+   "cost": "light"
+  },
+  "c5a34bbbe99c5503": {
+   "cost": "medium"
+  },
+  "c864b8accd6abbce": {
+   "cost": "light"
+  },
+  "c98b37428a325c06": {
+   "cost": "light"
+  },
+  "c98f2d3468d15576": {
+   "cost": "light"
+  },
+  "c9fc613bee886e51": {
+   "cost": "heavy"
+  },
+  "ca7e328412f0038a": {
+   "cost": "heavy"
+  },
+  "ccc806de6ed6702a": {
+   "cost": "light"
+  },
+  "cd15a11115253b67": {
+   "cost": "light"
+  },
+  "cef789429912d89e": {
+   "cost": "light"
+  },
+  "cf2b67741ecd28b8": {
+   "cost": "heavy"
+  },
+  "cfc3c95c736bccd2": {
+   "cost": "light"
+  },
+  "d26a811242f80448": {
+   "cost": "light"
+  },
+  "d34a10b101d64f31": {
+   "cost": "light"
+  },
+  "d3ab4355562e43bf": {
+   "cost": "heavy"
+  },
+  "d47c52c875951870": {
+   "cost": "light",
+   "desc": "Sigmoid S-curve that raises midtone contrast without clipping black or white"
+  },
+  "d51d944d78d4f695": {
+   "cost": "light"
+  },
+  "d5613f34babb0646": {
+   "cost": "light",
+   "desc": "Fast anti-ringing luma prescaler; sharpens edges only when the tile enlarges the video"
+  },
+  "d7c3f5a1917725c3": {
+   "cost": "medium"
+  },
+  "d7d0d8f30223115f": {
+   "cost": "light"
+  },
+  "d8d48e4420586dac": {
+   "cost": "heavy"
+  },
+  "dba03eeee26e3fc2": {
+   "cost": "light"
+  },
+  "dd70c8d4f2242866": {
+   "cost": "light"
+  },
+  "dd7bf3171f228511": {
+   "cost": "light"
+  },
+  "e067038ece0217a4": {
+   "cost": "medium"
+  },
+  "e4887bc8c955c768": {
+   "cost": "light"
+  },
+  "e8ca95b61b10b6c2": {
+   "cost": "light"
+  },
+  "e92d674ca71713a2": {
+   "cost": "medium"
+  },
+  "ee0ffb238fce689f": {
+   "cost": "heavy"
+  },
+  "ee5a4659ed4bb29d": {
+   "cost": "medium"
+  },
+  "f1b19f00eeb61ffe": {
+   "cost": "light"
+  },
+  "f1b3a425048f4521": {
+   "cost": "heavy"
+  },
+  "f3115305aa41d603": {
+   "cost": "light"
+  },
+  "f3f468963b8debda": {
+   "cost": "light"
+  },
+  "f46ee76c71f05f92": {
+   "cost": "light"
+  },
+  "f5ddd2be8bf23700": {
+   "cost": "light"
+  },
+  "f61ad6e2887cc438": {
+   "cost": "light",
+   "desc": "SSIM-guided downscaling that keeps detail when a large video shrinks into a tile"
+  },
+  "f6394df3f9c3742b": {
+   "cost": "medium"
+  },
+  "f6430b686a0cf8b0": {
+   "cost": "light"
+  },
+  "fa79e937d5e3c3df": {
+   "cost": "light"
+  },
+  "fc0a3e26a22e1ae8": {
+   "cost": "medium"
+  },
+  "fc489cb049066e02": {
+   "cost": "light"
+  }
+ }
+}

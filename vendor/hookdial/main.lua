@@ -11,6 +11,7 @@ local model = require("model")
 local presets = require("presets")
 local errors = require("errors")
 local reload = require("reload")
+local info = require("info")
 local ui_osd = require("ui_osd")
 local api = require("api")
 
@@ -21,6 +22,7 @@ local o = {
     defines = "auto",
     copy_dir = "",
     shader_dir = "~~/shaders",
+    picker_info = true,
     font_size = 22,
     max_rows = 18,
 }
@@ -814,6 +816,39 @@ local function set_shaders(edit)
     return true
 end
 
+-- What the picker knows about shaders (info.lua, shader-info.json beside this script): read on first
+-- use; false when there is none. Files are hashed once per size and time while mpv runs.
+local shader_info = nil
+local info_keys = {} -- path -> { size, mtime, key }
+
+local function info_suffix(entry)
+    if not o.picker_info then
+        return ""
+    end
+    if shader_info == nil then
+        local dir = mp.get_script_directory and mp.get_script_directory()
+        shader_info = dir and info.load(r:read(utils.join_path(dir, "shader-info.json")), utils.parse_json) or false
+    end
+    if not shader_info then
+        return ""
+    end
+    local path = r:expand(entry)
+    local st = utils.file_info(path)
+    if not st or not st.is_file or st.size > info.MAX_BYTES then
+        return ""
+    end
+    local known = info_keys[path]
+    if not known or known.size ~= st.size or known.mtime ~= st.mtime then
+        local text = r:read(path)
+        if not text then
+            return ""
+        end
+        known = { size = st.size, mtime = st.mtime, key = info.key(text, reload.hash) }
+        info_keys[path] = known
+    end
+    return info.suffix(shader_info[known.key])
+end
+
 -- Lists the shader files in shader_dir with mp.input.select and calls on_pick with the
 -- chosen file's glsl-shaders entry; with none_label, a first item of that name calls
 -- on_pick(false). current (a path) is preselected. The menu, when it was open, comes back
@@ -839,7 +874,7 @@ local function pick_shader(prompt, current, none_label, on_pick)
     for _, rel in ipairs(names) do
         local entry = shader_entry(rel)
         local key = same_file_key(entry)
-        items[#items + 1] = rel .. (loaded[key] and "  (loaded)" or "")
+        items[#items + 1] = rel .. (loaded[key] and "  (loaded)" or "") .. info_suffix(entry)
         entries[#entries + 1] = entry
         if key == want then
             default = #items

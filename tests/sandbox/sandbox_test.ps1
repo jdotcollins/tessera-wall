@@ -35,6 +35,16 @@ foreach ($f in 'TesseraWall.exe', 'mpv\mpv.exe', 'mpv\vulkan-1.dll', 'yt-dlp\yt-
 Note 'start_menu_shortcut' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Tessera Wall.lnk")
 Note 'sendto_shortcuts' (@(Get-ChildItem "$env:APPDATA\Microsoft\Windows\SendTo" -Filter 'Tessera Wall*.lnk').Count)
 Note 'menu_video' (Test-Path 'HKCU:\Software\Classes\SystemFileAssociations\video\shell\tesserawall\command')
+# What the release carries (plan 3.3): hookdial and hookdial's shader data, by sha256, and their notices
+foreach ($f in 'hookdial\main.lua', 'hookdial\info.lua', 'hookdial\shader-info.json', 'data\shader-catalogue.json', 'data\shader-costs.json') {
+    $p = Join-Path $app $f
+    Note "sha256 $f" $(if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() } else { 'MISSING' })
+}
+Note 'catalogue_version' ((Get-Content (Join-Path $app 'data\shader-catalogue.json') -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json).version)
+$notices = Get-Content (Join-Path $app 'THIRD-PARTY-NOTICES.txt') -Raw -ErrorAction SilentlyContinue
+Note 'notices_hookdial' ($notices -match 'hookdial v\d+\.\d+\.\d+')
+Note 'notices_catalogue' ($notices -match 'shader-catalogue\.json')
+Note 'notices_mpv' ($notices -match '(?i)\bmpv\b')
 Note 'menu_mp4' (Test-Path 'HKCU:\Software\Classes\SystemFileAssociations\.mp4\shell\tesserawall\command')
 Note 'menu_folder' (Test-Path 'HKCU:\Software\Classes\Directory\shell\tesserawall\command')
 Note 'mpv_runs' ((& (Join-Path $app 'mpv\mpv.exe') --version 2>&1 | Select-Object -First 1) -join '')

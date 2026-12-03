@@ -35,7 +35,7 @@ folder on the development PC still has the old name; nothing depends on it.
 | `ipc.py` | mpv JSON-IPC client over a Windows named pipe: pushed property values, non-blocking sends |
 | `looks.py` | Looks (V): finding shaders, the saved look in state.json, player options and hookdial commands, sliders from hookdial's published values |
 | `look_panel.py` | The Look panel: shader list, sliders, Reset; talks only to `Wall.set_look` / `set_look_value` / `reset_look` / `look_published` |
-| `vendor/hookdial/` | hookdial v0.1.2 (MIT), the mpv script every player loads for looks; how to update it is in `vendor/README.md` |
+| `vendor/hookdial/` | hookdial v0.1.3 (MIT), the mpv script every player loads for looks; how to update it is in `vendor/README.md` |
 | `data/shader-catalogue.json`, `data/shader-costs.json` | hookdial's shader catalogue (Get more shaders, `shader_downloads.py`) and GPU cost per frame of 228 common mpv shaders measured on one GPU (RX 9070 XT), classed light / medium / heavy against a 60 Hz frame budget (the Look panel's cost line, `looks.py`). Both are hookdial's, unmodified; how to update them is in `vendor/README.md` |
 | `config.py` | Setting defaults (`SETTINGS` table), the user's TOML file, locating mpv |
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
