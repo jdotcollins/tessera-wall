@@ -40,8 +40,6 @@ jobs:
         run: python test_files.py
       - name: Looks
         run: python test_looks.py
-      - name: Shader costs
-        run: python test_shader_costs.py
       - name: Get more shaders
         run: python test_shader_downloads.py
       - name: Memory guard

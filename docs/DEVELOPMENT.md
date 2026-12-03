@@ -36,7 +36,7 @@ folder on the development PC still has the old name; nothing depends on it.
 | `looks.py` | Looks (V): finding shaders, the saved look in state.json, player options and hookdial commands, sliders from hookdial's published values |
 | `look_panel.py` | The Look panel: shader list, sliders, Reset; talks only to `Wall.set_look` / `set_look_value` / `reset_look` / `look_published` |
 | `vendor/hookdial/` | hookdial v0.1.2 (MIT), the mpv script every player loads for looks; how to update it is in `vendor/README.md` |
-| `data/shader-costs.json`, `tools/shader_costs.py` | GPU cost per frame of 228 common mpv shaders, measured on one GPU (RX 9070 XT) with hookdial's cost tool, classed light / medium / heavy against a 60 Hz frame budget; for the Look panel's cost warning (not used yet). To regenerate: run hookdial's `tests/tools/cost.ps1 -Dir <corpus>`, then `python tools/shader_costs.py` (its docstring has the options) with the same corpus |
+| `data/shader-catalogue.json`, `data/shader-costs.json` | hookdial's shader catalogue (Get more shaders, `shader_downloads.py`) and GPU cost per frame of 228 common mpv shaders measured on one GPU (RX 9070 XT), classed light / medium / heavy against a 60 Hz frame budget (the Look panel's cost line, `looks.py`). Both are hookdial's, unmodified; how to update them is in `vendor/README.md` |
 | `config.py` | Setting defaults (`SETTINGS` table), the user's TOML file, locating mpv |
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
 | `test_layout.py`, `test_config.py` | Unit tests; no display needed |
@@ -47,8 +47,8 @@ folder on the development PC still has the old name; nothing depends on it.
 **Players and input**
 - One `mpv.exe` per video, embedded with `--wid` into a tkinter `Frame` inside one full-screen window.
   Each mpv has its own named pipe `\\.\pipe\tesserawall-<pid>-<random>-<n>`; all control goes through it.
-  Every `show-text` is sent with mpv's `$>` prefix (`ipc.literal_osd`), so `${...}` in a title, file
-  name or path is shown as written instead of being expanded by mpv. mpv and yt-dlp found on PATH come
+  mpv takes commands sent over IPC literally (it expands `${...}` only with an `expand-properties` prefix,
+  which `ipc.no_expansion` refuses), so `${...}` in a title, file name or path is shown as written. mpv and yt-dlp found on PATH come
   from `config.on_path`, which never looks in the current folder (an Explorer verb starts the app in the
   clicked folder). The app itself moves to its own folder at start (`os.chdir(C.app_dir())` in
   tesserawall.pyw, after making command-line paths absolute), so nothing it starts inherits the folder of
