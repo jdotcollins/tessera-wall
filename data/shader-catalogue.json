@@ -1,0 +1,1071 @@
+{
+ "schema": 1,
+ "version": "2026.12.02.2",
+ "tested": {
+  "mpv": "v0.42.0-38-gbcde6b93c",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "driver": "32.0.32029.2010",
+  "vo": "gpu-next"
+ },
+ "note": "Files are not hosted here: each entry links to its upstream file at a pinned commit. Check the sha256 before using a download.",
+ "shaders": [
+  {
+   "id": "Anime4K/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
+   "name": "Anime4K_Upscale_CNN_x2_M",
+   "description": "Anime4K's balanced 2x CNN upscaler; rebuilds clean line art only when a tile enlarges the video",
+   "category": "upscale",
+   "download": {
+    "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl",
+    "sha256": "716e02098a68f0d648761f2b96b4dd139e1cb09b174bb369fca3aa34328fff7e",
+    "size": 37685
+   },
+   "source": {
+    "page": "https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Upscale/Anime4K_Upscale_CNN_x2_M.glsl"
+   },
+   "licence": {
+    "id": "MIT",
+    "authors": [
+     "bloc97"
+    ],
+    "copyright": "Copyright (c) 2019-2021 bloc97; copyright notice and this permission notice shall be included in all"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "light",
+    "down_us": 30.7,
+    "up_us": 115.9
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/Anime4K_Upscale_CNN_x2_M.wall.mp4",
+     "sha256": "edbe3be5fb3ae2cc9754d5895f6595e042e8b688ac342a47524cffa48f8bab99",
+     "size": 1750286
+    }
+   }
+  },
+  {
+   "id": "FSRCNNX/FSRCNNX_x2_16-0-4-1.glsl",
+   "name": "FSRCNNX_x2_16-0-4-1",
+   "description": "CNN luma upscaler for live-action and mixed content; only runs when the tile is enlarged",
+   "category": "upscale",
+   "download": {
+    "url": "https://github.com/igv/FSRCNN-TensorFlow/releases/download/1.1/FSRCNNX_x2_16-0-4-1.glsl",
+    "sha256": "d5a24a271e5d9a3f7f7a053b150c460a44c25b3cf7f770857d57cc3a2e1c9965",
+    "size": 246868
+   },
+   "source": {
+    "page": "https://github.com/igv/FSRCNN-TensorFlow/releases/tag/1.1"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "igv"
+    ],
+    "copyright": "Copyright (C) 2017-2021 igv"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "medium",
+    "down_us": null,
+    "up_us": 669.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/FSRCNNX_x2_16-0-4-1.wall.mp4",
+     "sha256": "4e06c6a048afaa55970c804f475352e1b24b6afab0808f464655a96a50ea6af9",
+     "size": 1789193
+    }
+   }
+  },
+  {
+   "id": "mpv-prescalers/gather/nnedi3-nns64-win8x6.hook",
+   "name": "nnedi3-nns64-win8x6",
+   "description": "Edge-directed neural upscaler (nnedi3, 64 neurons); prescaler that runs only when enlarging",
+   "category": "upscale",
+   "download": {
+    "url": "https://raw.githubusercontent.com/bjin/mpv-prescalers/b3f0a59d68f33b7162051ea5970a5169558f0ea2/gather/nnedi3-nns64-win8x6.hook",
+    "sha256": "2c5fb64598645e73348fc6a5cdbf18ef0aacde2cc1bb3b9cca3f62c7966324f4",
+    "size": 167195
+   },
+   "source": {
+    "page": "https://github.com/bjin/mpv-prescalers/blob/b3f0a59d68f33b7162051ea5970a5169558f0ea2/gather/nnedi3-nns64-win8x6.hook"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "bjin"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "medium",
+    "down_us": null,
+    "up_us": 715.6
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/nnedi3-nns64-win8x6.wall.mp4",
+     "sha256": "a9294d7b9a7e663c1dad6b6dc93af42fb1dca15a664acde2decc478327e4f0f8",
+     "size": 1683643
+    }
+   }
+  },
+  {
+   "id": "mpv-prescalers/gather/ravu-lite-ar-r3.hook",
+   "name": "ravu-lite-ar-r3",
+   "description": "Fast anti-ringing luma prescaler; sharpens edges only when the tile enlarges the video",
+   "category": "upscale",
+   "download": {
+    "url": "https://raw.githubusercontent.com/bjin/mpv-prescalers/b3f0a59d68f33b7162051ea5970a5169558f0ea2/gather/ravu-lite-ar-r3.hook",
+    "sha256": "59c7a71f24f1dc666f5a3865f180616fac564cc20f2223b0fb74db98bab0136d",
+    "size": 127727
+   },
+   "source": {
+    "page": "https://github.com/bjin/mpv-prescalers/blob/b3f0a59d68f33b7162051ea5970a5169558f0ea2/gather/ravu-lite-ar-r3.hook"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "bjin"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "unsupported"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "light",
+    "down_us": null,
+    "up_us": 7.9
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/ravu-lite-ar-r3.wall.mp4",
+     "sha256": "c89528f14aeda843abc7566d71cc0f579bca4d2ce9951ebdc0084d8b96315cef",
+     "size": 1742940
+    }
+   }
+  },
+  {
+   "id": "ArtCNN/GLSL/ArtCNN_C4F16.glsl",
+   "name": "ArtCNN_C4F16",
+   "description": "Small, fast neural luma doubler for anime; only runs when the tile is enlarged",
+   "category": "upscale",
+   "download": {
+    "url": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/0837e5326e710f49e2ab0a8d995da0708047442e/GLSL/ArtCNN_C4F16.glsl",
+    "sha256": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e",
+    "size": 212905
+   },
+   "source": {
+    "page": "https://github.com/Artoriuz/ArtCNN/blob/0837e5326e710f49e2ab0a8d995da0708047442e/GLSL/ArtCNN_C4F16.glsl"
+   },
+   "licence": {
+    "id": "MIT",
+    "authors": [
+     "Artoriuz"
+    ],
+    "copyright": "Copyright (c) 2024 Joao Chrisostomo, Kacper Michajłow; copyright notice and this permission notice shall be included in all"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "failed"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "medium",
+    "down_us": null,
+    "up_us": 628.1
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/ArtCNN_C4F16.wall.mp4",
+     "sha256": "f669668358ca7ca88d8956dcf36caab03d7cf7bdc5c1400105524981bab0b23b",
+     "size": 1778082
+    }
+   }
+  },
+  {
+   "id": "gist-2364ffa6e81540f29cb7ab4c9bc05b6b/SSimSuperRes.glsl",
+   "name": "SSimSuperRes",
+   "description": "SSIM-weighted sharpening with anti-ringing after upscaling; only runs when enlarging",
+   "category": "upscale",
+   "download": {
+    "url": "https://gist.githubusercontent.com/igv/2364ffa6e81540f29cb7ab4c9bc05b6b/raw/15d93440d0a24fc4b8770070be6a9fa2af6f200b/SSimSuperRes.glsl",
+    "sha256": "a8b27115840c60045250411b375e0188000217258ad776eeb51724c97815460f",
+    "size": 5965
+   },
+   "source": {
+    "page": "https://gist.github.com/igv/2364ffa6e81540f29cb7ab4c9bc05b6b/15d93440d0a24fc4b8770070be6a9fa2af6f200b"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "igv"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 1,
+   "cost": {
+    "class": "light",
+    "down_us": 13.0,
+    "up_us": 218.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/SSimSuperRes.wall.mp4",
+     "sha256": "0015f1d58340c6fe2a1aa64115051521de61390eb1c1e1ddae7b4113365c99d4",
+     "size": 1870022
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/SSimSuperRes.tuning.mp4",
+     "sha256": "b60301fdb0f51897f1c4e76346f60cb126aef00c84e05676118b9d1f672a2130",
+     "size": 94251
+    }
+   }
+  },
+  {
+   "id": "gist-a015fc885d5c22e6891820ad89555637/KrigBilateral.glsl",
+   "name": "KrigBilateral",
+   "description": "Rebuilds chroma guided by luma, reducing colour smearing on 4:2:0 video",
+   "category": "upscale",
+   "download": {
+    "url": "https://gist.githubusercontent.com/igv/a015fc885d5c22e6891820ad89555637/raw/038064821c5f768dfc6c00261535018d5932cdd5/KrigBilateral.glsl",
+    "sha256": "8a4798abb77b83646fce0d71985ddfd14c9806e3be486e8fc7f5a5a8bd940cb0",
+    "size": 12188
+   },
+   "source": {
+    "page": "https://gist.github.com/igv/a015fc885d5c22e6891820ad89555637/038064821c5f768dfc6c00261535018d5932cdd5"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "igv"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 1,
+   "cost": {
+    "class": "medium",
+    "down_us": 347.4,
+    "up_us": 52.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/KrigBilateral.wall.mp4",
+     "sha256": "12f2026cb2e1c52e756f090b06b2662eb65d63ee36f983752dd071ecb15884f3",
+     "size": 1664645
+    }
+   }
+  },
+  {
+   "id": "gist-8a77e4eb8276753b54bb94c1c50c317e/adaptive-sharpen.glsl",
+   "name": "adaptive-sharpen",
+   "description": "Adaptive sharpening that strengthens edges while holding back halos; applied after resizing",
+   "category": "sharpen",
+   "download": {
+    "url": "https://gist.githubusercontent.com/igv/8a77e4eb8276753b54bb94c1c50c317e/raw/572f59099cd0e3eb5e321a6da0a3d90a7382e2dc/adaptive-sharpen.glsl",
+    "sha256": "827fb3d662ac9a91b4075e9117fe6e1dbc1c06d85959ba719cdb954dfb7fb8e4",
+    "size": 10446
+   },
+   "source": {
+    "page": "https://gist.github.com/igv/8a77e4eb8276753b54bb94c1c50c317e/572f59099cd0e3eb5e321a6da0a3d90a7382e2dc"
+   },
+   "licence": {
+    "id": "BSD",
+    "authors": [
+     "igv"
+    ],
+    "copyright": "Copyright (c) 2015-2021, bacondither; copyright"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 9,
+   "cost": {
+    "class": "light",
+    "down_us": 95.6,
+    "up_us": 121.4
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/adaptive-sharpen.wall.mp4",
+     "sha256": "54b2ecc1609f1d41d1fa5c52ac4606e68ff2bb11f9acd5bd5d6810d5ad91d16f",
+     "size": 1993517
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/adaptive-sharpen.tuning.mp4",
+     "sha256": "bcd44421ec94c68e2426c5da87ac35872e97ad4e8b71bec4e0c5cb45afe3ee2f",
+     "size": 144407
+    }
+   }
+  },
+  {
+   "id": "gist-bbb4e58298b2f86aa24da3032a0d2ee6/CAS.glsl",
+   "name": "CAS",
+   "description": "AMD contrast-adaptive sharpening that adds detail without obvious halos",
+   "category": "sharpen",
+   "download": {
+    "url": "https://gist.githubusercontent.com/agyild/bbb4e58298b2f86aa24da3032a0d2ee6/raw/99d7dbeb02b2f03bdc1bbef3449a70a14db00fd6/CAS.glsl",
+    "sha256": "e57728f44280244f0f4ff8e83d75f565da0dd3172de08aa611206bb72cfc9119",
+    "size": 7120
+   },
+   "source": {
+    "page": "https://gist.github.com/agyild/bbb4e58298b2f86aa24da3032a0d2ee6/99d7dbeb02b2f03bdc1bbef3449a70a14db00fd6"
+   },
+   "licence": {
+    "id": "MIT",
+    "authors": [
+     "agyild"
+    ],
+    "copyright": "Copyright (c) 2017-2019 Advanced Micro Devices, Inc. All rights reserved.; copyright notice and this permission notice shall be included in all copies or substa"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "unsupported"
+   },
+   "sliders": 3,
+   "cost": {
+    "class": "light",
+    "down_us": 92.7,
+    "up_us": 4.7
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/CAS.wall.mp4",
+     "sha256": "984816bde120f4ba4638252f0a709892a09d24743a537d10c35636868c59d1b8",
+     "size": 2049586
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/CAS.tuning.mp4",
+     "sha256": "fc40301de0a9e421101cacdc0454df06cf3e859e1249bcf8578e470650572946",
+     "size": 113409
+    }
+   }
+  },
+  {
+   "id": "Anime4K/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
+   "name": "Anime4K_Deblur_DoG",
+   "description": "Deblurs anime line art using a difference-of-Gaussians edge mask",
+   "category": "sharpen",
+   "download": {
+    "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
+    "sha256": "480367048caca7520b6f66d4db731c96103677d0e5bad69d72adf46f58a59532",
+    "size": 4552
+   },
+   "source": {
+    "page": "https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Deblur/Anime4K_Deblur_DoG.glsl"
+   },
+   "licence": {
+    "id": "MIT",
+    "authors": [
+     "bloc97"
+    ],
+    "copyright": "Copyright (c) 2019-2021 bloc97; copyright notice and this permission notice shall be included in all"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 4,
+   "cost": {
+    "class": "light",
+    "down_us": 192.2,
+    "up_us": 37.9
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/Anime4K_Deblur_DoG.wall.mp4",
+     "sha256": "662fbf5a802593b9d247aa3e9a02c5f8919b05a2fc590b5d92eebf648b41af7d",
+     "size": 2119106
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/Anime4K_Deblur_DoG.tuning.mp4",
+     "sha256": "678cc3c57d2c8cf82db9ad3fa9f370470ac09a14c310a03bc04dcd98a4027942",
+     "size": 145838
+    }
+   }
+  },
+  {
+   "id": "an3223/nlmeans_light_sharpen_only.glsl",
+   "name": "nlmeans_light_sharpen_only",
+   "description": "Noise-resistant sharpening without denoising, for lightly noisy video",
+   "category": "sharpen",
+   "download": {
+    "url": "https://raw.githubusercontent.com/AN3223/dotfiles/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/nlmeans_light_sharpen_only.glsl",
+    "sha256": "3250cd3b1dbb47d1655bada2f440bb928615fba56eecc36026b2897eeac97809",
+    "size": 73590
+   },
+   "source": {
+    "page": "https://github.com/AN3223/dotfiles/blob/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/nlmeans_light_sharpen_only.glsl"
+   },
+   "licence": {
+    "id": "LGPL-2.1-or-later",
+    "authors": [
+     "AN3223"
+    ],
+    "copyright": "Copyright (c) 2016 Clément Bœsch <u pkh me>; Copyright (c) 2022 an3223"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 36,
+   "cost": {
+    "class": "medium",
+    "down_us": 740.6,
+    "up_us": 148.4
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/nlmeans_light_sharpen_only.wall.mp4",
+     "sha256": "3e8fe748c13d924cceca4f9aa0bca08c4f7b51d9df17ccd15ca8b93f08e6bcff",
+     "size": 2259186
+    }
+   }
+  },
+  {
+   "id": "an3223/nlmeans_light.glsl",
+   "name": "nlmeans_light",
+   "description": "Non-local-means denoiser tuned for light grain and compression noise",
+   "category": "denoise",
+   "download": {
+    "url": "https://raw.githubusercontent.com/AN3223/dotfiles/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/nlmeans_light.glsl",
+    "sha256": "f2ccb53072e0d42699e285a0dee7ce7980fc58173531e4d7292aff5ab7106e4b",
+    "size": 73273
+   },
+   "source": {
+    "page": "https://github.com/AN3223/dotfiles/blob/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/nlmeans_light.glsl"
+   },
+   "licence": {
+    "id": "LGPL-2.1-or-later",
+    "authors": [
+     "AN3223"
+    ],
+    "copyright": "Copyright (c) 2016 Clément Bœsch <u pkh me>; Copyright (c) 2022 an3223"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 40,
+   "cost": {
+    "class": "medium",
+    "down_us": 731.5,
+    "up_us": 162.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/nlmeans_light.wall.mp4",
+     "sha256": "48223c5fae06335c1232a2a740e9ac754734821c0d115f0085fcb9990e31c6a0",
+     "size": 1857149
+    }
+   }
+  },
+  {
+   "id": "Anime4K/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl",
+   "name": "Anime4K_Denoise_Bilateral_Mean",
+   "description": "Bilateral anime denoiser that smooths flat areas while keeping lines",
+   "category": "denoise",
+   "download": {
+    "url": "https://raw.githubusercontent.com/bloc97/Anime4K/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl",
+    "sha256": "bdcbc73cecdbc2fda879824cad822c70cc89c9e93d747fa740c1301c3d270dee",
+    "size": 2782
+   },
+   "source": {
+    "page": "https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Denoise/Anime4K_Denoise_Bilateral_Mean.glsl"
+   },
+   "licence": {
+    "id": "MIT",
+    "authors": [
+     "bloc97"
+    ],
+    "copyright": "Copyright (c) 2019-2021 bloc97; copyright notice and this permission notice shall be included in all"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 3,
+   "cost": {
+    "class": "medium",
+    "down_us": 316.5,
+    "up_us": 42.1
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/Anime4K_Denoise_Bilateral_Mean.wall.mp4",
+     "sha256": "25ff3f4357b454bc6e16868cfb951309d9fa7315d46f0f64117e5d09682c9085",
+     "size": 1836819
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/Anime4K_Denoise_Bilateral_Mean.tuning.mp4",
+     "sha256": "e28261dea2956d1ca83f7e8af0d0e37634b82b4311a8f97b234197a22a067953",
+     "size": 116878
+    }
+   }
+  },
+  {
+   "id": "an3223/guided_s_fast.glsl",
+   "name": "guided_s_fast",
+   "description": "Fast self-guided edge-preserving filter that smooths noise, keeps edges",
+   "category": "denoise",
+   "download": {
+    "url": "https://raw.githubusercontent.com/AN3223/dotfiles/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/guided_s_fast.glsl",
+    "sha256": "a3a952df46264b6b5802a705ff7d46fbe022cdbc0ea3a3ea2d603f7f9b383bfb",
+    "size": 2837
+   },
+   "source": {
+    "page": "https://github.com/AN3223/dotfiles/blob/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/guided_s_fast.glsl"
+   },
+   "licence": {
+    "id": "LGPL-2.1-or-later",
+    "authors": [
+     "AN3223"
+    ],
+    "copyright": "Copyright (c) 2022 an3223"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "light",
+    "down_us": 103.0,
+    "up_us": 65.8
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/guided_s_fast.wall.mp4",
+     "sha256": "87d21683a09c1431bbf0985b902d3f24ffb67770c5606007631b0fb8dc6c512c",
+     "size": 1689227
+    }
+   }
+  },
+  {
+   "id": "an3223/hdeband.glsl",
+   "name": "hdeband",
+   "description": "Debands flat gradients by blending neighbouring bands; run before other shaders",
+   "category": "deband",
+   "download": {
+    "url": "https://raw.githubusercontent.com/AN3223/dotfiles/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/hdeband.glsl",
+    "sha256": "bcca060b5bf46caf7dac7b74392bc2817b9cc3d4fc5fcade49af35e2b0432b3d",
+    "size": 6633
+   },
+   "source": {
+    "page": "https://github.com/AN3223/dotfiles/blob/37ae05f9b627bd21278127390f954912fdb3f5c1/.config/mpv/shaders/hdeband.glsl"
+   },
+   "licence": {
+    "id": "LGPL-2.1-or-later",
+    "authors": [
+     "AN3223"
+    ],
+    "copyright": "Copyright (c) 2023 an3223"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 9,
+   "cost": {
+    "class": "medium",
+    "down_us": 546.0,
+    "up_us": 91.8
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/hdeband.wall.mp4",
+     "sha256": "244d9f2a7c5cf7288dc00234ff80be49bcfc7bd3d883ea6363b80124654399ff",
+     "size": 1882916
+    }
+   }
+  },
+  {
+   "id": "mpv-retro-shaders/crt-lottes.glsl",
+   "name": "crt-lottes",
+   "description": "Classic CRT look with scanlines, shadow mask and optional curvature",
+   "category": "crt",
+   "download": {
+    "url": "https://raw.githubusercontent.com/hhirtz/mpv-retro-shaders/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-lottes.glsl",
+    "sha256": "5359bb5efd7a650e268784a2a2f4da26900ff84ad22ab0323ca1daaf7ed244f8",
+    "size": 6684
+   },
+   "source": {
+    "page": "https://github.com/hhirtz/mpv-retro-shaders/blob/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-lottes.glsl"
+   },
+   "licence": {
+    "id": "ISC-style notice (port); original public domain",
+    "authors": [
+     "hhirtz"
+    ],
+    "copyright": "Copyright (c) 2022, The mpv-retro-shaders Contributors; copyright notice and this permission notice appear in all copies."
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 7,
+   "cost": {
+    "class": "light",
+    "down_us": 0.0,
+    "up_us": 1.1
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-lottes.wall.mp4",
+     "sha256": "7760565de69add26a0a5718b02d7a133409b1d700fc5a4a4446507987cf6b9cb",
+     "size": 4269934
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-lottes.tuning.mp4",
+     "sha256": "04e0bc2fccfca4d3dcb92c6a8d97cb9b075b817b328948553c601caddf00a4a6",
+     "size": 434069
+    }
+   }
+  },
+  {
+   "id": "mpv-retro-shaders/crt-guest-advanced-ntsc.glsl",
+   "name": "crt-guest-advanced-ntsc",
+   "description": "Detailed NTSC CRT emulation with afterglow, scanlines, mask and 100+ settings",
+   "category": "crt",
+   "download": {
+    "url": "https://raw.githubusercontent.com/hhirtz/mpv-retro-shaders/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-guest-advanced-ntsc.glsl",
+    "sha256": "58ccee1670463f48fbcf4078e98f8d8cc0cbcc327d2a2bfeef4e284b8ff5e035",
+    "size": 75867
+   },
+   "source": {
+    "page": "https://github.com/hhirtz/mpv-retro-shaders/blob/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-guest-advanced-ntsc.glsl"
+   },
+   "licence": {
+    "id": "GPL-2.0 (original) + ISC-style notice (port)",
+    "authors": [
+     "hhirtz"
+    ],
+    "copyright": "Copyright (c) 2018-2023 guest(r); Copyright (c) 2019-2022 guest(r) and Dr. Venom; Copyright (c) 2023, The mpv-retro-shaders Contributors"
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 136,
+   "cost": {
+    "class": "light",
+    "down_us": 87.3,
+    "up_us": 3.2
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-guest-advanced-ntsc.wall.mp4",
+     "sha256": "94906700481fdd2e9f68d392d26a498729e046232db7098b11a78218553e7e2a",
+     "size": 4018002
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-guest-advanced-ntsc.tuning.mp4",
+     "sha256": "bda93dd5c5fffdd2cc2231f8fc85f24703877f59833961daac49695af2fe1936",
+     "size": 132994
+    }
+   }
+  },
+  {
+   "id": "mpv-retro-shaders/crt-royale-kurozumi.glsl",
+   "name": "crt-royale-kurozumi",
+   "description": "High-end CRT emulation with phosphor mask, scanlines and bloom; many settings",
+   "category": "crt",
+   "download": {
+    "url": "https://raw.githubusercontent.com/hhirtz/mpv-retro-shaders/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-royale-kurozumi.glsl",
+    "sha256": "a52e3de30c75a63092e26e0984284bacc1dfa52ab128491ef324615c2cfa3fc0",
+    "size": 8598286
+   },
+   "source": {
+    "page": "https://github.com/hhirtz/mpv-retro-shaders/blob/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/crt-royale-kurozumi.glsl"
+   },
+   "licence": {
+    "id": "GPL-2.0-or-later + MIT passes (crt-royale by TroggleMonkey; grade by Dogway, GPL-2.0+)",
+    "authors": [
+     "hhirtz"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "unsupported"
+   },
+   "sliders": 99,
+   "cost": {
+    "class": "medium",
+    "down_us": 306.1,
+    "up_us": 283.4
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-royale-kurozumi.wall.mp4",
+     "sha256": "5811cbb3e52793957c27dde124ff5e238e77fbe54066b51f02af87cd4782ecac",
+     "size": 6311411
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/crt-royale-kurozumi.tuning.mp4",
+     "sha256": "c7684e10b6d72ea208a06b0a7fde5944caae8f4ba2f27406ca7f63bb2f5922c1",
+     "size": 893673
+    }
+   }
+  },
+  {
+   "id": "mpv-retro-shaders/gba.glsl",
+   "name": "gba",
+   "description": "Game Boy Advance colour response for a handheld screen look",
+   "category": "retro",
+   "download": {
+    "url": "https://raw.githubusercontent.com/hhirtz/mpv-retro-shaders/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/gba.glsl",
+    "sha256": "b8d0432251b924852c7759a7714b1486541b463068a011f9d87ee8bb4db6a232",
+    "size": 2372
+   },
+   "source": {
+    "page": "https://github.com/hhirtz/mpv-retro-shaders/blob/f4ea211db4e2afb5f5dc5a3daf816749c9cd7f03/gba.glsl"
+   },
+   "licence": {
+    "id": "ISC-style notice (port); original public domain",
+    "authors": [
+     "hhirtz"
+    ],
+    "copyright": "Copyright (c) 2022, The mpv-retro-shaders Contributors; copyright notice and this permission notice appear in all copies."
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 3,
+   "cost": {
+    "class": "light",
+    "down_us": 43.7,
+    "up_us": 7.8
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/gba.wall.mp4",
+     "sha256": "60fa63e5ffae74d89bb650bf63284f1b678b6cd04cc27d27d7274bb4657e7b4c",
+     "size": 3524144
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/gba.tuning.mp4",
+     "sha256": "58ea62b1259d6170547a0ea384e3338928c23d8be656ea560bf247b17294cdde",
+     "size": 403577
+    }
+   }
+  },
+  {
+   "id": "bShaders/A-pack/mpv/vibrance-15.hook",
+   "name": "vibrance-15",
+   "description": "Tones down already-saturated colours (-0.15 by default); a positive value boosts dull colours instead",
+   "category": "colour",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/vibrance-15.hook",
+    "sha256": "429e282c7301d06df357072e69ff5cc8b745e78042239db1525a7d906667cea6",
+    "size": 711
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/vibrance-15.hook"
+   },
+   "licence": {
+    "id": "GPL-3",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 1,
+   "cost": {
+    "class": "light",
+    "down_us": 72.7,
+    "up_us": 8.1
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/vibrance-15.wall.mp4",
+     "sha256": "eb813a0a065186f02710b92873b63491e2e287e40f350b1f8d11c191e8eaeebc",
+     "size": 1833205
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/vibrance-15.tuning.mp4",
+     "sha256": "c1a48dcd4981f41a9be3730c3fac6f0f84d8ea41c3bfb435e9f254a938d95d19",
+     "size": 341015
+    }
+   }
+  },
+  {
+   "id": "bShaders/A-pack/mpv/sCurve.hk.glsl",
+   "name": "sCurve.hk",
+   "description": "Sigmoid S-curve that raises midtone contrast without clipping black or white",
+   "category": "colour",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/sCurve.hk.glsl",
+    "sha256": "861531af124afbdf4d1e8a6529e255fa06f1b6c632b018c081331907602c178e",
+    "size": 2002
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/sCurve.hk.glsl"
+   },
+   "licence": {
+    "id": "GPL-3",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 1,
+   "cost": {
+    "class": "light",
+    "down_us": 27.0,
+    "up_us": 10.6
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/sCurve.hk.wall.mp4",
+     "sha256": "7ae612185a5b537e8a416b884880c66df756862b2c8a3ca1e1058bc521dbed52",
+     "size": 1917983
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/sCurve.hk.tuning.mp4",
+     "sha256": "e560324f923bc95e074dca6a08dc4e7c9c53579c64ac3c45e7abc37f47154853",
+     "size": 303827
+    }
+   }
+  },
+  {
+   "id": "bShaders/A-pack/mpv/bLift.hook",
+   "name": "bLift",
+   "description": "Lifts blacks for a faded, low-contrast film look",
+   "category": "colour",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/bLift.hook",
+    "sha256": "e8a2281b199d44309ddd64c670f8dd6217bd1dae5a1f256e8436626288caab3f",
+    "size": 399
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/bLift.hook"
+   },
+   "licence": {
+    "id": "GPL-3",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 1,
+   "cost": {
+    "class": "light",
+    "down_us": 28.2,
+    "up_us": 11.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/bLift.wall.mp4",
+     "sha256": "eb88f021f1308dd9467d29e74004e175a600b6aa2bfa2896f0d363302ede722f",
+     "size": 1864501
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/bLift.tuning.mp4",
+     "sha256": "ca1f8d4be873d62d1421fbfa29e3aeee882db7b75ce84c9c2a92f8169cd64343",
+     "size": 290245
+    }
+   }
+  },
+  {
+   "id": "bShaders/A-pack/mpv/deContrast.glsl",
+   "name": "deContrast",
+   "description": "Lowers midtone contrast while raising it at black and white; for over-contrasted video",
+   "category": "colour",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/deContrast.glsl",
+    "sha256": "3bb7ce5e02e9c4a9c8c99ae2ee5841dd2325c0935cc6fcb3b5fe0116764f3b2d",
+    "size": 2398
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/A-pack/mpv/deContrast.glsl"
+   },
+   "licence": {
+    "id": "GPL-3",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 2,
+   "cost": {
+    "class": "light",
+    "down_us": 21.9,
+    "up_us": 8.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/deContrast.wall.mp4",
+     "sha256": "c1b3c3481be45bdb8731799580f6798d2ac31c67c46c1037871e6e25ccbc9a10",
+     "size": 1848326
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/deContrast.tuning.mp4",
+     "sha256": "b9790fde9f733820762b932aa9b94474eb0b14312ad9f5747be2cd380b0f8f17",
+     "size": 296335
+    }
+   }
+  },
+  {
+   "id": "bShaders/FilmGrain_Noise/mpv/grain.glsl",
+   "name": "grain",
+   "description": "Adds film grain at output resolution; strength and grain shape are tunable",
+   "category": "effect",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/FilmGrain_Noise/mpv/grain.glsl",
+    "sha256": "15c67c275c5aa2aaffbb197c8dd8a1fb46ef5d19ead9a546de498adbd80c1302",
+    "size": 3848
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/FilmGrain_Noise/mpv/grain.glsl"
+   },
+   "licence": {
+    "id": "GPL-3 (butterw) + a GPLv2 noise function (Jan-Willem Krans)",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 4,
+   "cost": {
+    "class": "light",
+    "down_us": 21.8,
+    "up_us": 39.1
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/grain.wall.mp4",
+     "sha256": "7adaa82d0f6393d79c5880081626389e2e2fc9cbc73bfaff7019dca64c0c29d3",
+     "size": 1925492
+    },
+    "tuning": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/grain.tuning.mp4",
+     "sha256": "fc6c6f37ee016cbfa355d0f112eec821a19b81631e40bb86f90427fdd0b270b1",
+     "size": 576472
+    }
+   }
+  },
+  {
+   "id": "bShaders/blur/gSmooth.hook.glsl",
+   "name": "gSmooth.hook",
+   "description": "Small 3x3 or 5x5 Gaussian blur to soften compression noise or harsh detail",
+   "category": "effect",
+   "download": {
+    "url": "https://raw.githubusercontent.com/butterw/bShaders/d7c79b23b39a0f354faec5e9cb86901d7badc331/blur/gSmooth.hook.glsl",
+    "sha256": "9be8b4e2fa37d3bf40b9c2fd127c5bc2ceebb1cc59f6550efbad091647b95fad",
+    "size": 2506
+   },
+   "source": {
+    "page": "https://github.com/butterw/bShaders/blob/d7c79b23b39a0f354faec5e9cb86901d7badc331/blur/gSmooth.hook.glsl"
+   },
+   "licence": {
+    "id": "GPL-3",
+    "authors": [
+     "butterw"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 0,
+   "cost": {
+    "class": "light",
+    "down_us": 73.6,
+    "up_us": 8.6
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/gSmooth.hook.wall.mp4",
+     "sha256": "c1aaf124d8b8830f6017773df32dee6302d92a2f57cb2ab52f12c7017ff730e2",
+     "size": 1658141
+    }
+   }
+  },
+  {
+   "id": "gist-36508af3ffc84410fe39761d6969be10/SSimDownscaler.glsl",
+   "name": "SSimDownscaler",
+   "description": "SSIM-guided downscaling that keeps detail when a large video shrinks into a tile",
+   "category": "other",
+   "download": {
+    "url": "https://gist.githubusercontent.com/igv/36508af3ffc84410fe39761d6969be10/raw/38992bce7f9ff844f800820df0908692b65bb74a/SSimDownscaler.glsl",
+    "sha256": "f46f4710a162d17058b9d82ed8610588b0c04d7be07cef6bf2a8c4077828f804",
+    "size": 5656
+   },
+   "source": {
+    "page": "https://gist.github.com/igv/36508af3ffc84410fe39761d6969be10/38992bce7f9ff844f800820df0908692b65bb74a"
+   },
+   "licence": {
+    "id": "LGPL-3.0-or-later",
+    "authors": [
+     "igv"
+    ],
+    "copyright": null
+   },
+   "renderers": {
+    "gpu-next": "ok",
+    "gpu": "ok"
+   },
+   "sliders": 2,
+   "cost": {
+    "class": "light",
+    "down_us": 125.6,
+    "up_us": 35.3
+   },
+   "previews": {
+    "wall": {
+     "url": "https://github.com/jdotcollins/mpv-hookdial/releases/download/catalogue-2026.12.02.2/SSimDownscaler.wall.mp4",
+     "sha256": "11af8565bf457fb561f449c159bc8a7489006601dc876bbd8bd374bccfa1fafd",
+     "size": 1910219
+    }
+   }
+  }
+ ]
+}

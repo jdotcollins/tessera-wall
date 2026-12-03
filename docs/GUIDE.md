@@ -196,6 +196,13 @@ anywhere. Shaders are not included with Tessera Wall; libplacebo's
 [custom shader page](https://libplacebo.org/custom-shaders/) and mpv's
 [User Scripts wiki](https://github.com/mpv-player/mpv/wiki/User-Scripts#user-shaders) list many.
 
+*Get more shaders…*, at the end of the list, shows a catalogue of shaders chosen and checked for Tessera
+Wall, with a description, the GPU cost, the licence and a link to the source of each, and a short preview
+clip. *Install* downloads one into Tessera Wall's shaders folder; it then appears in the list. Each download
+is checked against the catalogue that came with your version, and a file that differs is not kept. A file
+with the same name already in the folder is never replaced, and *Remove* only removes shaders installed
+this way. Each installed shader gets a `.licence.txt` file beside it with its licence and source.
+
 The sliders are the values the shader's author made tunable (its `//!PARAM` lines, or the numeric
 `#define`s of a shader that has none). Your values are remembered per shader, so switching back to one
 brings its tuning back, and new videos join with them. *Reset values* goes back to the shader's own.
@@ -207,6 +214,11 @@ Things to know:
 - Some shaders (many CRT ones) only work with mpv's default renderer, which Tessera Wall uses. A shader
   that fails shows why at the bottom of the panel.
 - The look replaces any shaders your own mpv config adds (`use_user_mpv_config`).
+- If the videos crash, freeze or go black while a look is on (a shader too heavy for the graphics card can
+  make Windows reset the graphics driver), the look is switched off at once. That shader is not put back by
+  itself: choosing it again shows what happened and asks first. If Tessera Wall did not close properly
+  while a look was on (for example a forced power-off), it starts without the look and offers to turn it
+  back on.
 
 The sliders come from [hookdial](https://github.com/jdotcollins/mpv-hookdial), an mpv script included with
 Tessera Wall.

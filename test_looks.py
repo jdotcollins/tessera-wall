@@ -265,6 +265,7 @@ class FakeWall:
     def __init__(self, since):
         self.look = {"shader": "C:/s/heavy.glsl", "values": {}}
         self.look_since, self.look_crashes, self.said = since, [], []
+        self.config_path = os.path.join(tempfile.mkdtemp(), "settings.toml")   # look_off records the problem
 
     def set_look(self, shader):
         self.look["shader"] = shader
@@ -417,6 +418,50 @@ def test_paused_or_buffering_is_not_a_stall():
         t.ipc.props["core-idle"] = True              # paused, buffering a link, or at the end
     play(w, 5.5, 5 + 2 * S, moving=set())
     assert w.look["shader"] and not any(t.proc.killed for t in w.tiles)
+
+
+def test_a_look_in_use_at_an_unclean_exit_is_held_back_at_the_next_start():
+    with tempfile.TemporaryDirectory() as root:
+        cfg = os.path.join(root, "settings.toml")
+        shader = os.path.join(root, "shaders", "heavy.glsl")
+        touch(shader)
+        looks.save(cfg, {"shader": shader, "values": {}})
+        look, held = looks.start_look(cfg)                 # first start: no note yet, the look comes back
+        assert look["shader"] == looks.norm_path(shader) and held is None
+        assert looks.read_state(cfg)["look_in_use"] == looks.norm_path(shader)
+        look, held = looks.start_look(cfg)                 # no clean exit since: held back, and saved off
+        assert look["shader"] == "" and held == looks.norm_path(shader)
+        assert looks.load(cfg)["shader"] == "" and looks.read_state(cfg)["look_in_use"] == ""
+        looks.save(cfg, {"shader": shader, "values": {}})
+        looks.mark_in_use(cfg, "")                         # what a clean quit does
+        look, held = looks.start_look(cfg)
+        assert look["shader"] == looks.norm_path(shader) and held is None
+
+
+def test_a_shader_switched_off_is_remembered_by_its_contents():
+    with tempfile.TemporaryDirectory() as root:
+        cfg = os.path.join(root, "settings.toml")
+        a, b = os.path.join(root, "a.glsl"), os.path.join(root, "copy-of-a.glsl")
+        touch(a, "//!HOOK MAIN\n// heavy\n")
+        touch(b, "//!HOOK MAIN\n// heavy\n")
+        assert looks.problem_for(cfg, a) is None
+        looks.record_problem(cfg, a, "went black", "2026-12-02")
+        assert looks.problem_for(cfg, a) == {"name": "a", "what": "went black", "date": "2026-12-02"}
+        assert looks.problem_for(cfg, b)["name"] == "a"        # same file under another name: still known
+        text = looks.problem_text(looks.problem_for(cfg, a))
+        assert "2 Dec 2026" in text and "graphics driver reset" in text
+        looks.record_problem(cfg, os.path.join(root, "gone.glsl"), "crashed", "2026-12-02")   # no file: nothing
+        assert len(looks.read_state(cfg)["look_problems"]) == 1
+
+
+def test_look_off_records_the_problem():
+    import wall
+    w = FakeWall(since=0.0)
+    shader = os.path.join(os.path.dirname(w.config_path), "heavy.glsl")
+    touch(shader)
+    w.look["shader"] = shader
+    wall.Wall.look_off(w, "a graphics driver reset", "went black")
+    assert w.look["shader"] == "" and looks.problem_for(w.config_path, shader)["what"] == "went black"
 
 
 def lost_wall(n, shader):
