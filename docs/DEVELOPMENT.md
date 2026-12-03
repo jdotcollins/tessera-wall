@@ -674,6 +674,11 @@ python tests/controls_test.py   # 1-9, + / -, Ctrl+B blackout (screen pixels), C
 powershell -ExecutionPolicy Bypass -File tests\sandbox\run.ps1   # clean PC in Windows Sandbox (~3 min, opens a
                                 # Sandbox window; this PC is not changed): install, a wall with a file, a clip and
                                 # YouTube, first yt-dlp update, update check, uninstall. Report: build\sandbox\out\
+powershell -ExecutionPolicy Bypass -File tests\sandbox\ui_suite.ps1   # EVERY end-to-end test below, one after
+                                # another in one Sandbox (~2-3 h), so they never take this PC's mouse and keys.
+                                # Runs the committed source (-Ref HEAD); build.ps1 first for sources/streams.
+                                # Report: build\sandbox-suite\out\summary.tsv. Re-run timing failures with
+                                # -SlowSleep -Tests <a list of them>. The look and economy tests need this PC's GPU.
 powershell -ExecutionPolicy Bypass -File tests\vm\run.ps1      # the same on Windows 10, in the Hyper-V VM TW-Win10
                                 # (from its "clean" checkpoint; its own screen, this PC's is not used).
                                 # One-time setup: tests\vm\enable-hyperv.ps1 elevated + restart, then

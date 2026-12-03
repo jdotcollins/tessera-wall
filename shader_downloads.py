@@ -265,7 +265,7 @@ def status(entry: dict, config_path: str) -> str:
 def notice_text(entry: dict) -> str:
     lic = entry.get("licence") if isinstance(entry.get("licence"), dict) else {}
     source = (entry.get("source") or {}).get("page") or entry["download"]["url"]
-    lines = [f"{entry['name']}, installed by Tessera Wall from hookdial's shader catalogue.", ""]
+    lines = [f"{entry['name']}{NOTICE_MARK}", ""]
     if lic.get("copyright"):
         lines.append(str(lic["copyright"]))
     if lic.get("authors"):
@@ -277,6 +277,21 @@ def notice_text(entry: dict) -> str:
 
 def notice_name(file: str) -> str:
     return os.path.splitext(file)[0] + ".licence.txt"
+
+
+NOTICE_MARK = ", installed by Tessera Wall from hookdial's shader catalogue."   # notice_text's first line ends so
+
+
+def _our_notice(path: str) -> bool:
+    """True if the notice at path is missing or one this module wrote: only those are (re)written or removed, so
+    a notice the user keeps beside their own copy of a shader is never replaced."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.readline().rstrip("\r\n").endswith(NOTICE_MARK)
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return False
 
 
 def install(entry: dict, config_path: str, catalogue_version: str | None, open_url=None) -> str:
@@ -294,8 +309,10 @@ def install(entry: dict, config_path: str, catalogue_version: str | None, open_u
                                 "installed.")
     else:
         fetch(d["url"], d["size"], d["sha256"], path, open_url=open_url)
-    with open(os.path.join(folder, notice_name(name)), "w", encoding="utf-8") as f:
-        f.write(notice_text(entry))
+    notice = os.path.join(folder, notice_name(name))
+    if _our_notice(notice):
+        with open(notice, "w", encoding="utf-8") as f:
+            f.write(notice_text(entry))
     _record(config_path, name, {"sha256": d["sha256"], "catalogue": catalogue_version})
     return path
 
@@ -313,6 +330,6 @@ def remove(name: str, config_path: str) -> None:
             raise DownloadError(f"{name} has changed since it was installed, so it was left as it is.")
         os.remove(path)
     notice = os.path.join(folder, notice_name(name))
-    if os.path.exists(notice):
+    if os.path.exists(notice) and _our_notice(notice):
         os.remove(notice)
     _record(config_path, name, None)

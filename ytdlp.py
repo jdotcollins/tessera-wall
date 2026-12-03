@@ -336,8 +336,10 @@ def loadfile_options(r: dict) -> str:
 def version_of(exe: str) -> str | None:
     """The version a yt-dlp.exe reports, or None if it does not run properly."""
     code, out = run([exe, "--version", IGNORE_CONFIG], 60)
-    lines = [l.strip() for l in out.splitlines() if l.strip()]
-    return lines[-1] if code == 0 and lines and VERSION.match(lines[-1]) else None
+    if code != 0:
+        return None
+    # The version is stdout's line; run() puts stderr after it, where a warning does not mean it is broken.
+    return next((l.strip() for l in out.splitlines() if VERSION.match(l.strip())), None)
 
 
 def updates_allowed() -> bool:

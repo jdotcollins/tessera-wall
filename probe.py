@@ -70,10 +70,20 @@ def load_cache(cache_path: str) -> dict:
         with open(cache_path, encoding="utf-8") as f:
             data = json.load(f)
         if data.get("version") == CACHE_VERSION and isinstance(data.get("shapes"), dict):
-            return data["shapes"]
+            return {k: v for k, v in data["shapes"].items() if _good_entry(v)}
     except (OSError, ValueError, AttributeError):
         pass
     return {}
+
+
+def _good_entry(v) -> bool:
+    """[size, mtime_ns, shape]: shape is width/height (positive and finite) or None (not a video). Anything else
+    (a damaged or hand-edited file) is dropped and probed again, instead of reaching the template planner."""
+    if not (isinstance(v, list) and len(v) == 3):
+        return False
+    shape = v[2]
+    return shape is None or (isinstance(shape, (int, float)) and not isinstance(shape, bool)
+                             and 0 < shape < float("inf"))
 
 
 def save_cache(cache_path: str, shapes: dict) -> None:

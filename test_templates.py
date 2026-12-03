@@ -198,6 +198,20 @@ def test_probe_cache_round_trip():
     assert P.cached([clip], cache) == {}, "a changed file is read again"
 
 
+def test_probe_cache_drops_damaged_entries():
+    d = tempfile.mkdtemp(prefix="tesserawall-shapes-")
+    clips = [os.path.join(d, f"{n}.mp4") for n in "abcdef"]
+    for c in clips:
+        with open(c, "wb") as f:
+            f.write(b"x")
+    cache = os.path.join(d, "shapes.json")
+    stamp = P._stamp(clips[0])
+    P.save_cache(cache, {P._key(clips[0]): stamp + [0], P._key(clips[1]): stamp + [-1.5],
+                         P._key(clips[2]): stamp + ["wide"], P._key(clips[3]): 7,
+                         P._key(clips[4]): stamp + [None], P._key(clips[5]): stamp + [1.5]})
+    assert P.cached(clips, cache) == {clips[4]: None, clips[5]: 1.5}, "only sound entries are used"
+
+
 
 def test_templates_file_with_a_bom():
     path = os.path.join(tempfile.mkdtemp(prefix="tesserawall-tpl-"), "templates.toml")

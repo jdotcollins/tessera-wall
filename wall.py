@@ -151,6 +151,7 @@ class Tile:
     volume: float = 100.0        # this video's own volume (Up/Down); survives focus changes
     gain: float = 0.0            # crossfade position: 0 = silent and muted, 1 = full volume
     idle_since: float | None = None   # when mpv was first seen idle (file failed to open)
+    reopened: bool = False       # restarted after a crash and not playing again yet (its size is already known)
     swapped: bool = False        # file was replaced with `n`; wait for mpv to report the new one
     swap_seq: int = 0            # ipc.seq when the replacement was requested; only newer news counts
     restarts: list = field(default_factory=list)   # times this tile's player was restarted after a crash
@@ -445,6 +446,9 @@ class Wall:
         t.pos_seen, t.look_from, t.look_ran = None, None, False
         if self.look_ref is t:
             self.look_ref = None
+        # aspect_known stays True (the size is the same, and look_crashed must still count a second crash),
+        # so the "could not open" check in tick looks at reopened instead: the file may have gone meanwhile.
+        t.reopened, t.idle_since = True, None
         t.gain = 0.0                                   # starts muted; the crossfade brings sound back
         self.need_layout = True
         log.info("tile restarted (mpv exited with %s) at %.1fs pipe=%s: %s", code, pos, t.pipe, t.path)
@@ -566,6 +570,24 @@ class Wall:
         self.failed_shown.add(t.path)
         log.info("could not play: %s (shown in its place)", t.path)
 
+    def watch_reopened(self, t: Tile, now: float) -> bool:
+        """tick, for a player restart() started. Its file may have gone meanwhile (deleted, drive removed): mpv
+        then sits idle in a black window, as for a file it never opened, and aspect_known (kept from before the
+        crash) hides that from tick's usual check. Seen idle twice, 0.6 s apart, it fails in place. True while
+        it is idle, so tick checks nothing else for it."""
+        if t.ipc.value("time-pos") is not None:
+            t.reopened, t.idle_since = False, None       # playing again
+            return False
+        if not t.ipc.value("idle-active"):
+            t.idle_since = None                          # still opening (a link can take a while)
+            return False
+        if t.idle_since is None:
+            t.idle_since = now
+        elif now - t.idle_since > 0.6:
+            t.reopened = False
+            self.fail_in_place(t, "mpv could not reopen the file")
+        return True
+
     def respawn(self, t: Tile) -> bool:
         """A failed link's retry, in the place it already has (see take_link_retries)."""
         started = self.spawn(t.frame, t.path, t.opened_at)
@@ -575,6 +597,10 @@ class Wall:
         t.ipc, t.born, t.failed, t.gone_at = None, time.monotonic(), False, None
         t.aspect_known, t.idle_since, t.swapped, t.swap_seq = False, None, False, 0
         t.panscan = t.dim = t.skip = t.osd = None
+        t.look_synced = None                           # the new player needs the look's values too
+        t.pos_seen, t.look_from, t.look_ran = None, None, False
+        if self.look_ref is t:
+            self.look_ref = None
         self.show_loading(t)
         self.need_layout = True
         log.info("tile retried in place pipe=%s: %s", t.pipe, t.path)
@@ -1103,6 +1129,7 @@ class Wall:
         if announce:
             t.ipc.post("show-text", self.title_of.get(new) or os.path.basename(new), 2500)
         t.path, t.swapped, t.aspect_known, t.born = new, True, False, time.monotonic()
+        t.reopened = False
         t.opened_at = 0.0                            # a link starts at 0 (start= above), for link_stalled
         self.bar_next = 0.0
 
@@ -2120,6 +2147,8 @@ class Wall:
                     log.warning("lost the connection to a running player; restarting it: %s", t.path)
                     t.lost_at = None
                     t.proc.kill()
+            elif t.reopened and self.watch_reopened(t, now):
+                pass
             elif "://" in t.path and t.aspect_known and self.link_stalled(t, now):
                 self.fail_in_place(t, "the link ended without playing")
             elif t.aspect_known and self.mode_of(t) in MOVES_ON and t.ipc.value("eof-reached") \

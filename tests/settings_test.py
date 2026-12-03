@@ -117,7 +117,9 @@ def main():
         click(w["LAYOUT_MODE:grid"])
         time.sleep(0.8)
         last = re.findall(r"relayout .*", log_text())[-1]
-        r["grid_live"] = " grid " in last and len(set(re.findall(r"\(\d+, \d+, (\d+, \d+)\)", last))) == 1
+        sizes = [(int(a), int(b)) for a, b in re.findall(r"\(\d+, \d+, (\d+), (\d+)\)", last)]
+        r["grid_live"] = " grid " in last and bool(sizes) and all(   # equal cells; an odd screen splits 1 px apart
+            max(s[i] for s in sizes) - min(s[i] for s in sizes) <= 1 for i in (0, 1))
         r["file_has_grid"] = 'layout_mode = "grid"' in read_cfg()
 
         cx, cy, cw, ch = w["SEEKBAR_SHOW_NAME"]

@@ -109,6 +109,28 @@ def test_set_user_values():
     reset()
 
 
+def test_set_user_values_finds_a_key_in_any_case():
+    reset()
+    path = write("# mine\nFOCUS_SCALE = 1.8\n")             # load() reads keys in any case
+    C.set_user_values(path, {"FOCUS_SCALE": 2.0})
+    assert open(path, encoding="utf-8").read() == "# mine\nfocus_scale = 2.0\n", "rewritten, not duplicated"
+    C.set_user_values(path, {"FOCUS_SCALE": None})
+    C.load(path)
+    assert C.FOCUS_SCALE == C.DEFAULTS["FOCUS_SCALE"], "a reset leaves no old value behind"
+    reset()
+
+
+def test_set_user_values_replaces_a_value_spread_over_lines():
+    reset()
+    path = write('extra_mpv_args = [\n  "--volume=70",\n  "--hwdec=no",  # mine\n]\nfocus_scale = 1.2\n')
+    C.set_user_values(path, {"EXTRA_MPV_ARGS": ["--volume=50", "--deband=yes"]})
+    text = open(path, encoding="utf-8").read()
+    assert text == 'extra_mpv_args = ["--volume=50", "--deband=yes"]\nfocus_scale = 1.2\n', text
+    changed, problems = C.load(path)
+    assert not problems and C.EXTRA_MPV_ARGS == ["--volume=50", "--deband=yes"], "a list keeps its order"
+    reset()
+
+
 def test_settings_file_with_a_bom():
     """Notepad's "UTF-8 with BOM" or PowerShell 5.1: the settings must still apply, and saving drops the BOM."""
     reset()
@@ -146,6 +168,10 @@ def test_on_path_ignores_the_current_folder():
         assert C.on_path("fakeplayer") is None, "found in the current folder"
         os.environ["PATH"] = os.pathsep.join([".", f'"{elsewhere}"', old_path])
         assert C.on_path("fakeplayer") == os.path.join(elsewhere, "fakeplayer.exe")
+        os.makedirs(os.path.join(here, "sub"))
+        open(os.path.join(here, "sub", "otherplayer.exe"), "wb").close()
+        os.environ["PATH"] = os.pathsep.join(["sub", os.path.join(".", "sub"), old_path])
+        assert C.on_path("otherplayer") is None, "a relative PATH entry is the current folder too"
     finally:
         os.chdir(old_cwd)
         os.environ["PATH"] = old_path
