@@ -4,7 +4,8 @@
 # NEEDS INTERNET (YouTube, yt-dlp's update check). Opens a Sandbox window for ~3 minutes; nothing on this
 # PC is installed or changed. Needs the Windows Sandbox feature.
 #   Run: powershell -ExecutionPolicy Bypass -File tests\sandbox\run.ps1 [-Installer path\to\setup.exe]
-param([string]$Installer, [string]$Script = 'sandbox_test.ps1')   # -Script: another script in tests\sandbox
+param([string]$Installer, [string]$Script = 'sandbox_test.ps1',   # -Script: another script in tests\sandbox
+      [string[]]$Extra = @())                                     # -Extra: more files to stage in in\extra (upgrade_test.ps1: the older installer)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $Installer) {
@@ -22,6 +23,7 @@ foreach ($d in $in, $out) { if (Test-Path $d) { Remove-Item $d -Recurse -Force }
 Copy-Item $Installer $in
 Copy-Item $clip (Join-Path $in 'clip one.mkv')
 Copy-Item (Join-Path $PSScriptRoot $Script) $in
+foreach ($x in $Extra) { New-Item -ItemType Directory -Force (Join-Path $in 'extra') | Out-Null; Copy-Item $x (Join-Path $in 'extra') }
 
 $box = 'C:\Users\WDAGUtilityAccount\Desktop\sandbox'
 $wsb = Join-Path $base 'tessera-sandbox.wsb'
