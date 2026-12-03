@@ -25,12 +25,14 @@ import time
 from multiprocessing.connection import PipeConnection
 
 
-def literal_osd(args: tuple) -> tuple:
-    """show-text's text, made literal. mpv expands ${property} in show-text, so a video or playlist titled
-    "${working-directory}" would put the user's own path on screen; "$>" switches that expansion off for
-    the rest of the string. Nothing in the app relies on the expansion. Other commands are unchanged."""
-    if len(args) > 1 and args[0] == "show-text" and isinstance(args[1], str) and not args[1].startswith("$>"):
-        return ("show-text", "$>" + args[1], *args[2:])
+def no_expansion(args: tuple) -> tuple:
+    """Commands sent over IPC as JSON arrays or named commands are taken as written: mpv expands ${property}
+    in them only with an `expand-properties` prefix (checked with mpv 0.42: print-text "${mpv-version}" prints
+    it unexpanded). So a video titled "${working-directory}" shows as written, and no escape is needed (a "$>"
+    escape would be shown on screen). This refuses that prefix, so text from a title can never be expanded."""
+    flags = args[0].get("_flags") if len(args) == 1 and isinstance(args[0], dict) else None
+    if "expand-properties" in (flags or ()) or any(a == "expand-properties" for a in args[:3] if isinstance(a, str)):
+        raise ValueError("expand-properties is not allowed: text from videos must stay literal")
     return args
 
 
@@ -172,7 +174,7 @@ class MpvIpc:
         """
         if not self.alive:
             return None
-        args = literal_osd(args)
+        args = no_expansion(args)
         rid = next(self._ids)
         ev, slot = threading.Event(), []
         self._pending[rid] = (ev, slot)
@@ -199,7 +201,7 @@ class MpvIpc:
         blocking: a frozen player must never freeze the wall."""
         if not self.alive:
             return
-        args = literal_osd(args)
+        args = no_expansion(args)
         payload = args[0] if len(args) == 1 and isinstance(args[0], dict) else list(args)
         try:
             self._outbox.put_nowait(json.dumps({"command": payload}).encode() + b"\n")
