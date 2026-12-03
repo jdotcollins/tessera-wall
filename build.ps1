@@ -96,7 +96,7 @@ if ($LASTEXITCODE -ne 0) { throw "truststore is not installed. Run: python -m pi
 $nums = @(([regex]::Matches($version, '\d+') | Select-Object -First 3 | ForEach-Object { [int]$_.Value }) + @(0, 0, 0, 0))[0..3]
 $vtuple = $nums -join ', '
 New-Item -ItemType Directory -Force build | Out-Null
-$versionFile = Join-Path $PSScriptRoot 'buildersion_info.txt'
+$versionFile = Join-Path $PSScriptRoot 'build\version_info.txt'
 @"
 VSVersionInfo(
   ffi=FixedFileInfo(filevers=($vtuple), prodvers=($vtuple), mask=0x3f, flags=0x0, OS=0x40004,
