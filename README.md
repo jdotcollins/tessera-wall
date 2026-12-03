@@ -160,6 +160,10 @@ monitor are untested so far: if you try it on one of those, a short
 installer; releases are built by GitHub Actions. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for how
 it works, the rules that keep it stable, the tests and the release checklist.
 
+## How it's made
+
+Written with an AI coding assistant (Claude, in Claude Code). I review and test every change, make the decisions and answer for the result.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The installer also includes mpv (GPL), yt-dlp (Unlicense) and Deno (MIT),
