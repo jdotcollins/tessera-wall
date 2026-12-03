@@ -205,10 +205,10 @@ def test_probe_cache_drops_damaged_entries():
         with open(c, "wb") as f:
             f.write(b"x")
     cache = os.path.join(d, "shapes.json")
-    stamp = P._stamp(clips[0])
-    P.save_cache(cache, {P._key(clips[0]): stamp + [0], P._key(clips[1]): stamp + [-1.5],
-                         P._key(clips[2]): stamp + ["wide"], P._key(clips[3]): 7,
-                         P._key(clips[4]): stamp + [None], P._key(clips[5]): stamp + [1.5]})
+    shapes = [0, -1.5, "wide", None, None, 1.5]
+    entries = {P._key(c): P._stamp(c) + [s] for c, s in zip(clips, shapes)}
+    entries[P._key(clips[3])] = 7                          # not even a list
+    P.save_cache(cache, entries)
     assert P.cached(clips, cache) == {clips[4]: None, clips[5]: 1.5}, "only sound entries are used"
 
 
