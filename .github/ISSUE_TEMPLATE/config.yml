@@ -3,3 +3,12 @@ contact_links:
   - name: Troubleshooting
     url: https://github.com/jdotcollins/tessera-wall/blob/main/docs/GUIDE.md#troubleshooting
     about: Common problems (graphics driver resets, HDR, stutter) and what to try first.
+  - name: How did Looks and Get more shaders work for you?
+    url: https://github.com/jdotcollins/tessera-wall/discussions/15
+    about: Your graphics card, the shaders you tried, whether the GPU cost matched. Feedback that isn't a bug goes here.
+  - name: Suggest a shader for Get more shaders
+    url: https://github.com/jdotcollins/mpv-hookdial/issues/new?template=shader-request.yml
+    about: The shader catalogue lives in hookdial.
+  - name: Licence or attribution problem with a shader or preview
+    url: https://github.com/jdotcollins/mpv-hookdial/issues/new?template=licence.yml
+    about: Reported in hookdial, where the catalogue is kept; handled before anything else.
