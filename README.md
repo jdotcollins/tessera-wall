@@ -129,6 +129,20 @@ number), and keeping its copy of yt-dlp current so web links keep working. `upda
 settings file stops both checks. *Get more shaders* contacts GitHub only when you click a preview or
 *Install*; its list ships with the app. **Copy diagnostics**, for bug reports, only puts text on your clipboard.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). Until that is set up, releases are unsigned and say so.
+
+- Committers and reviewers: [jdotcollins](https://github.com/jdotcollins)
+- Approvers: [jdotcollins](https://github.com/jdotcollins)
+
+Every signed file is built by GitHub Actions from this repository's tagged source
+([release.yml](.github/workflows/release.yml)), and each signing request is approved by hand. Privacy:
+see [Privacy](#privacy) above; this program will not transfer any information to other networked systems
+unless specifically requested by the user or the person installing or operating it, apart from the update
+checks described there, which `update_check = false` turns off.
+
 ## Questions
 
 **Mac or Linux?** Windows only. The wall is built on Windows features (embedding a player in each tile,

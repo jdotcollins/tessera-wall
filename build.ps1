@@ -92,9 +92,33 @@ python -c "import truststore" 2>$null
 if ($LASTEXITCODE -ne 0) { throw "truststore is not installed. Run: python -m pip install --require-hashes -r requirements-build.txt" }
 
 # 1. app bundle (one folder; --windowed = no console window)
+# The exe's version resource: SignPath checks each signed file's product name and version.
+$nums = @(([regex]::Matches($version, '\d+') | Select-Object -First 3 | ForEach-Object { [int]$_.Value }) + @(0, 0, 0, 0))[0..3]
+$vtuple = $nums -join ', '
+New-Item -ItemType Directory -Force build | Out-Null
+$versionFile = Join-Path $PSScriptRoot 'buildersion_info.txt'
+@"
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=($vtuple), prodvers=($vtuple), mask=0x3f, flags=0x0, OS=0x40004,
+                    fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('CompanyName', 'Tessera Wall contributors'),
+      StringStruct('FileDescription', 'Tessera Wall'),
+      StringStruct('FileVersion', '$version'),
+      StringStruct('InternalName', 'TesseraWall'),
+      StringStruct('LegalCopyright', 'Copyright (c) 2026 Tessera Wall contributors. MIT License.'),
+      StringStruct('OriginalFilename', 'TesseraWall.exe'),
+      StringStruct('ProductName', 'Tessera Wall'),
+      StringStruct('ProductVersion', '$version')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
+"@ | Set-Content $versionFile -Encoding ascii
 python -m PyInstaller --noconfirm --clean --windowed --name TesseraWall `
     --collect-all tkinterdnd2 `
     --icon (Join-Path $PSScriptRoot 'tesserawall.ico') `
+    --version-file $versionFile `
     --distpath build\dist --workpath build\work --specpath build `
     tesserawall.pyw
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
