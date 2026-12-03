@@ -63,6 +63,25 @@ def test_bundled_catalogue_is_complete_and_safe():
         assert D.host_ok(e["download"]["url"]), e["name"]
 
 
+def test_bundled_catalogue_and_costs_come_from_the_same_hookdial_build():
+    # Both files are hookdial's (vendor/README.md). Each catalogue entry's cost must be the cost file's entry for
+    # the same shader: found by checksum, or by name for files whose upstream copy has CRLF line endings (the
+    # cost file hashes text with LF, as looks.file_sha256 does; the catalogue hashes the download's bytes).
+    import json
+    import looks
+    costs = json.load(open(looks.costs_path(), encoding="utf-8"))["shaders"]
+    by_hash, by_name = {e["sha256"]: e for e in costs}, {e["name"]: e for e in costs}
+    for e in D.load_catalogue()["entries"]:
+        c = by_hash.get(e["download"]["sha256"]) or by_name.get(e["name"])
+        assert c, e["name"]
+
+        def us(case):
+            x = c.get(case) or {}
+            return x.get("total_us") if x.get("status") == "ok" else None
+        assert (c["class"], us("down"), us("up")) == (e["cost"]["class"], e["cost"]["down_us"], e["cost"]["up_us"]), \
+            e["name"]
+
+
 def test_damaged_or_missing_catalogue_is_empty():
     with tempfile.TemporaryDirectory() as d:
         assert D.load_catalogue(os.path.join(d, "none.json")) == {"version": None, "entries": []}

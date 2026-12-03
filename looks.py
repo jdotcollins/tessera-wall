@@ -255,7 +255,8 @@ def _number(x) -> bool:
 
 
 # ---- GPU cost --------------------------------------------------------------------------------------------
-# data/shader-costs.json (tools/shader_costs.py): GPU time per frame of common shaders, measured on one PC in
+# data/shader-costs.json (from hookdial's catalogue: catalogue/tools/shader_costs.py there; vendor/README.md):
+# GPU time per frame of common shaders, measured on one PC in
 # two cases: a 1080p video shrunk into a small tile ("down") and a 360p video enlarged ("up"). A shader is
 # found by its file's sha256, so an edited or different version is "not measured" rather than wrong.
 
@@ -303,7 +304,7 @@ def file_sha256(path: str) -> str | None:
         return known[1]
     try:
         with open(path, "rb") as f:
-            digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()   # as tools/shader_costs.py
+            digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()   # as hookdial's shader_costs.py
     except OSError:
         return None
     _hashes[path] = (key, digest)

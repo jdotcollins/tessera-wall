@@ -12,16 +12,25 @@ import shader_downloads as D
 
 
 def test_every_catalogue_download_still_matches():
+    """...and the Look panel finds each downloaded shader's GPU cost (looks.cost_entry: by content, as for any
+    shader file), so the cost line works for shaders installed from Get more shaders."""
+    import looks
     cat = D.load_catalogue()
     assert cat["entries"], "the bundled catalogue is empty"
+    costs = looks.load_costs(looks.costs_path())
     failed = []
     with tempfile.TemporaryDirectory() as d:
         for e in cat["entries"]:
             dl = e["download"]
+            path = os.path.join(d, D.file_name(e))
             try:
-                D.fetch(dl["url"], dl["size"], dl["sha256"], os.path.join(d, D.file_name(e)))
+                D.fetch(dl["url"], dl["size"], dl["sha256"], path)
             except D.DownloadError as err:
                 failed.append(f"{e['name']}: {err}")
+                continue
+            entry = looks.cost_entry(path, costs)
+            if not entry or entry.get("class") != e["cost"]["class"]:
+                failed.append(f"{e['name']}: GPU cost not found for the downloaded file")
     assert not failed, "\n".join(failed)
 
 
