@@ -276,8 +276,7 @@ def set_user_values(path: str, values: dict) -> None:
         elif value is not None:
             text = text.rstrip("\n") + ("\n" if text.strip() else "") + line + "\n"
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+    userfiles.write_text(path, text)    # all at once: a crash or a brief lock mid-save never leaves half a file
 
 
 def app_dir() -> str:
