@@ -11,6 +11,7 @@ with the monitor off. Uses generated clips; no network.
   4. click pins a video, K keeps the sound on it; 0 unpins, unfocuses and mutes every video
   5. X, Delete and a middle-click each close the video under the pointer
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

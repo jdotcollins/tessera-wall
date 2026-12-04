@@ -11,6 +11,7 @@ Run: python tests/streams_test.py
      The YouTube link fails with it, the update check finds the copy does not run and removes it, and the
      link is opened again with the shipped yt-dlp
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

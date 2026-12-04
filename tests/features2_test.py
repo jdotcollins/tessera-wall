@@ -3,6 +3,7 @@
 TAKES OVER THE MOUSE, KEYBOARD AND SCREEN for ~20 seconds. Run: python tests/features2_test.py
 Keys are only sent while the wall is the foreground window.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

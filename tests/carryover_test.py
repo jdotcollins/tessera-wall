@@ -6,6 +6,7 @@ mpv applies a launch-time --start to every file it loads and keeps ab-loop-a/b a
 Wall.load_into passed start= and ab-loop-a/b=no, Page Down from a session restored at 12 s opened the next
 video at 12 s with the old loop still set.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

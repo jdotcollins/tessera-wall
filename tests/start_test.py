@@ -7,6 +7,7 @@ Three launches, each with no files:
   2. no session              -> the resume button is absent; drop a file on the window -> wall opens it
   3. press Esc               -> exits without opening a wall
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

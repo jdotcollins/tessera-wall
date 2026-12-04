@@ -6,6 +6,7 @@ Run: python tests/phase3_test.py      Uses its own settings/walls folder and ses
      the wall under a typed name (typing in the dialog must not reach the wall)
   C. a launch with no files shows the saved wall in the start window; clicking it opens it
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

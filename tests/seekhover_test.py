@@ -10,6 +10,7 @@ by mpv and only checked by eye; see docs/DEVELOPMENT.md). Uses generated clips; 
   3. moving off the zone logs that the hover time is gone, and clean mode (I) does not show it
   4. pressing on the zone still seeks to where the label said
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

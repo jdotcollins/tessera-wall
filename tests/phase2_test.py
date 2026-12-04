@@ -3,6 +3,7 @@ TAKES OVER MOUSE, KEYBOARD AND SCREEN for ~40 seconds. Run: python tests/phase2_
 Keys are only sent while the wall is the foreground window. Uses its own settings file (--config),
 so snapshots go to a temp folder, never to your Pictures folder.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

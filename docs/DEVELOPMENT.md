@@ -41,6 +41,7 @@ folder on the development PC still has the old name; nothing depends on it.
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
 | `tests/unit/test_*.py` | Unit tests; no display, mpv or network needed (`tests/unit/_root.py` puts the app's folder on the path) |
 | `tests/*_test.py` | End-to-end tests that drive a real wall with the real mouse and keyboard |
+| `tests/keyguard.py` | Imported by every end-to-end test that sends keys: a key goes down only while a Tessera Wall window has the foreground (it brings the wall forward, or stops the test) |
 
 ## How it works
 

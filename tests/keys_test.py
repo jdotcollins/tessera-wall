@@ -6,6 +6,7 @@ keys back to the wall (L then changes the arrangement). F10, Right, Right, Enter
 cancels it. Ctrl+F opens Search YouTube directly. Ctrl+O and Ctrl+Shift+O open Windows' own file dialogs,
 which a test cannot drive, so they are not covered here. Uses generated videos; no network.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import subprocess

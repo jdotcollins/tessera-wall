@@ -5,6 +5,7 @@ Uses its own settings file (--config), so the real one in %APPDATA% is never tou
 while the wall is open, presses F5 and checks the new values took effect; then checks that one bad key
 is skipped while the rest apply, and that a file which is not valid TOML changes nothing.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

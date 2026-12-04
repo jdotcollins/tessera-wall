@@ -1,6 +1,7 @@
 """Layout cycling (l) and crop cycling (c). TAKES OVER MOUSE, KEYBOARD AND SCREEN for ~20 seconds.
 Run: python tests/modes_test.py     Keys are only sent while the wall is the foreground window.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

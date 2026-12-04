@@ -14,6 +14,7 @@ through the log, the files and state.json, with a screenshot after each in --out
      on" restores it. A clean quit (q) then clears the in-use note.
 Run: python tests/shaders_ui_test.py [--out DIR] [--mpv PATH]
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import argparse
 import ctypes
 import json
