@@ -88,8 +88,11 @@ local function view()
     end
     state.selected_id = rows[state.selected] and rows[state.selected].id or nil
     local footer = {}
+    if state.note then
+        footer[#footer + 1] = state.note
+    end
     if r:is_watching() then
-        footer[#footer + 1] = "watching for changes"
+        footer[#footer + 1] = "hot reload on"
     end
     if state.footer_error then
         footer[#footer + 1] = state.footer_error
@@ -109,6 +112,27 @@ local function refresh()
         ui:update(view())
     end
     publish_shaders()
+end
+
+-- A short message for the user. With the menu open it goes in the menu's footer for a few
+-- seconds: mpv's own OSD message would be drawn over the panel, both being at the top left.
+-- With the menu closed it is an OSD message, kept as the note too, so that a menu reopening
+-- after a console (reopen) takes it over and clears the OSD line.
+local NOTE_SECONDS = 4
+local function say(text)
+    local id = {}
+    state.note, state.note_id = text, id
+    if ui and ui:is_open() then
+        refresh()
+    else
+        mp.osd_message("hookdial: " .. text)
+    end
+    mp.add_timeout(NOTE_SECONDS, function()
+        if state.note_id == id then
+            state.note, state.note_id = nil, nil
+            refresh()
+        end
+    end)
 end
 
 -- Recomputes the user's own entries when glsl-shader-opts changed from outside: the current
@@ -523,6 +547,9 @@ end
 local function reopen()
     state.console = false
     if ui and state.m then
+        if state.note then
+            mp.osd_message("") -- the note is in the footer now; the OSD line would cover the panel
+        end
         ui:open(view())
     end
     publish_open()
@@ -530,6 +557,7 @@ end
 
 local function open_menu()
     state.footer_error = nil
+    state.note, state.note_id = nil, nil
     rebuild()
     ui:open(view())
     publish_open()
@@ -594,13 +622,25 @@ local function enter_value()
             end
             local value = now and parse_input(now, text)
             if value == nil then
-                mp.osd_message("hookdial: not a valid value for " .. row.label)
+                say("not a valid value for " .. row.label)
             else
                 handle(state.m:set(now.id, value), now.shader, now.id)
             end
         end,
         closed = reopen,
     })
+end
+
+-- Where the shader read from source is in the list now. A preset console remembers the shader's
+-- source, not its index: a rebuild while the console is open (watch on, or glsl-shaders changed
+-- elsewhere) can remove it or move it. Returns its index, or nil and a message for the user.
+local function shader_now(source, name)
+    for j, sh in ipairs(state.shaders or {}) do
+        if sh.source == source then
+            return j
+        end
+    end
+    return nil, name .. " is no longer loaded"
 end
 
 -- Preset actions on shader i, shared by the menu and the script messages. Each returns
@@ -649,15 +689,18 @@ local function preset_save()
     if not row or not row.shader then
         return
     end
-    local i = row.shader
-    local name = opts.shader_name(state.shaders[i].path)
+    local source = state.shaders[row.shader].source
+    local name = opts.shader_name(state.shaders[row.shader].path)
     close_menu()
     state.console = true
     input.get({
         prompt = "Save preset for " .. name .. ": ",
         submit = function(text)
-            local _, msg = save_preset(i, text)
-            mp.osd_message("hookdial: " .. msg)
+            local now, msg = shader_now(source, name)
+            if now then
+                msg = select(2, save_preset(now, text))
+            end
+            say(msg)
             input.terminate()
         end,
         closed = reopen,
@@ -669,11 +712,11 @@ local function preset_load()
     if not row or not row.shader then
         return
     end
-    local i = row.shader
-    local name = opts.shader_name(state.shaders[i].path)
+    local source = state.shaders[row.shader].source
+    local name = opts.shader_name(state.shaders[row.shader].path)
     local names = presets.names(load_store(), name)
     if #names == 0 then
-        mp.osd_message("hookdial: no presets for " .. name)
+        say("no presets for " .. name)
         return
     end
     close_menu()
@@ -682,9 +725,12 @@ local function preset_load()
         prompt = "Load preset for " .. name .. ":",
         items = names,
         submit = function(index)
-            local _, msg = load_preset(i, names[index])
+            local now, msg = shader_now(source, name)
+            if now then
+                msg = select(2, load_preset(now, names[index]))
+            end
             if msg then
-                mp.osd_message("hookdial: " .. msg)
+                say(msg)
             end
         end,
         closed = reopen,
@@ -696,11 +742,11 @@ local function preset_delete()
     if not row or not row.shader then
         return
     end
-    local i = row.shader
-    local name = opts.shader_name(state.shaders[i].path)
+    local source = state.shaders[row.shader].source
+    local name = opts.shader_name(state.shaders[row.shader].path)
     local names = presets.names(load_store(), name)
     if #names == 0 then
-        mp.osd_message("hookdial: no presets for " .. name)
+        say("no presets for " .. name)
         return
     end
     close_menu()
@@ -709,8 +755,11 @@ local function preset_delete()
         prompt = "Delete preset for " .. name .. ":",
         items = names,
         submit = function(index)
-            local _, msg = delete_preset(i, names[index])
-            mp.osd_message("hookdial: " .. msg)
+            local now, msg = shader_now(source, name)
+            if now then
+                msg = select(2, delete_preset(now, names[index]))
+            end
+            say(msg)
         end,
         closed = reopen,
     })
@@ -743,7 +792,9 @@ local function set_watch(on)
         r:unwatch()
     end
     mp.set_property_native("user-data/hookdial/watching", r:is_watching())
-    mp.osd_message("hookdial: hot reload " .. (on and "on" or "off"))
+    if not (on and ui and ui:is_open()) then -- the open menu's footer already says "hot reload on"
+        say("hot reload " .. (on and "on" or "off"))
+    end
     refresh()
 end
 
@@ -859,7 +910,7 @@ local function pick_shader(prompt, current, none_label, on_pick)
     end
     local names = r:list_shaders(o.shader_dir)
     if #names == 0 then
-        mp.osd_message("hookdial: no shaders in " .. o.shader_dir .. " (see shader_dir)")
+        say("no shaders in " .. o.shader_dir .. " (see shader_dir)")
         return false
     end
     local loaded = {}
@@ -929,7 +980,7 @@ local function change_shader()
             return tostring(at)
         end)
         if not changed then
-            mp.osd_message("hookdial: the shader list changed; pick again")
+            say("the shader list changed; pick again")
         end
     end)
 end
@@ -950,7 +1001,7 @@ local function remove_shader()
         return list[at] and tostring(at) or (#list > 0 and tostring(#list) or nil)
     end)
     if removed then
-        mp.osd_message("hookdial: removed " .. opts.shader_name(sh.source))
+        say("removed " .. opts.shader_name(sh.source))
     end
 end
 
@@ -972,7 +1023,7 @@ local function pick_alone()
             list[1] = entry or nil
             return entry and "1" or nil
         end)
-        mp.osd_message("hookdial: " .. (entry and opts.shader_name(entry) or "no shader"))
+        say(entry and opts.shader_name(entry) or "no shader")
     end)
 end
 

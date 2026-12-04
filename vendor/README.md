@@ -2,7 +2,7 @@
 
 ## hookdial/
 
-[hookdial](https://github.com/jdotcollins/mpv-hookdial) v0.1.3, MIT (`hookdial/LICENSE`), unmodified. It is
+[hookdial](https://github.com/jdotcollins/mpv-hookdial) v0.1.5, MIT (`hookdial/LICENSE`), unmodified. It is
 the mpv script every player loads for the Look panel (`looks.py`, `look_panel.py`); Tessera Wall talks to it
 through its API (api_version 1, `docs/api.md` in that repository).
 

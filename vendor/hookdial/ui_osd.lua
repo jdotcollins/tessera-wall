@@ -15,20 +15,22 @@ local function bgr(r, g, b)
     return string.format("%02X%02X%02X", b, g, r)
 end
 
+-- The same palette as Tessera Wall's windows and on-video messages (warm near-black, amber
+-- accent), so the two read as one family wherever they meet.
 local COLOR = {
-    bg = bgr(16, 20, 26), -- panel background
-    bg_a = "40",
-    sel = bgr(44, 56, 72), -- selected row highlight
-    sel_a = "40",
-    rule = bgr(128, 134, 144), -- thin line under shader rows
-    rule_a = "30",
-    track = bgr(255, 255, 255), -- slider track
-    track_a = "D5", -- ASS alpha: 00 is opaque, FF clear; a faint track, so the fill shows the value
-    text = bgr(208, 212, 220),
+    bg = bgr(20, 17, 21), -- panel background (#141115)
+    bg_a = "27", -- ASS alpha: 00 is opaque, FF clear; 85 % opaque, as Tessera's message boxes
+    sel = bgr(49, 41, 51), -- selected row highlight
+    sel_a = "00",
+    rule = bgr(104, 94, 106), -- thin line under shader rows
+    rule_a = "40",
+    track = bgr(124, 111, 125), -- slider track
+    track_a = "40",
+    text = bgr(232, 229, 232),
     bright = bgr(255, 255, 255),
-    dim = bgr(128, 134, 144),
-    accent = bgr(255, 184, 66), -- changed values
-    warning = bgr(255, 106, 96), -- status and message rows
+    dim = bgr(177, 169, 178),
+    accent = bgr(255, 181, 71), -- slider fill and changed values
+    warning = bgr(255, 138, 128), -- status and message rows
 }
 
 -- \, {, } and newlines must not reach libass as control characters. ASS has no escape for a
@@ -234,11 +236,14 @@ function M.render(view, layout)
 
             local value_col = warned and COLOR.warning
                 or (row.pending and COLOR.dim or (row.changed and COLOR.accent or COLOR.bright))
+            -- The fill is the accent whatever the value, as Tessera's sliders; the number says
+            -- whether it was changed.
+            local fill_col = warned and COLOR.warning or (row.pending and COLOR.dim or COLOR.accent)
             if row.fraction ~= nil then
                 local frac = math.max(0, math.min(1, row.fraction))
                 local bar_y = rows_y + k * row_h + math.floor((row_h - bar_h) / 2)
                 rect(bar_x0, bar_y, bar_w, bar_h, COLOR.track, COLOR.track_a)
-                rect(bar_x0, bar_y, math.floor(bar_w * frac + 0.5), bar_h, value_col, "00")
+                rect(bar_x0, bar_y, math.floor(bar_w * frac + 0.5), bar_h, fill_col, "00")
             end
             if row.value_text ~= nil then
                 out[#out + 1] = tag(
@@ -260,8 +265,8 @@ function M.render(view, layout)
     end
     -- Short lines, so the hints fit the narrowest panel.
     text(pad, fy, small_fs, COLOR.dim, false, "Up/Down move  Left/Right adjust (Shift, Ctrl)", true)
-    text(pad, fy + line_h, small_fs, COLOR.dim, false, "Enter value  r reset  s/l/d presets  w watch  Esc close", true)
-    text(pad, fy + 2 * line_h, small_fs, COLOR.dim, false, "c change shader  a add  x remove", true)
+    text(pad, fy + line_h, small_fs, COLOR.dim, false, "Enter value  r reset  s/l/d presets  Esc close", true)
+    text(pad, fy + 2 * line_h, small_fs, COLOR.dim, false, "c change shader  a add  x remove  w hot reload", true)
     if (view.footer or "") ~= "" then
         text(pad, fy + 3 * line_h, small_fs, COLOR.text, false, view.footer)
     end
