@@ -29,7 +29,7 @@ def shaders_window(parent, wall, topmost: bool = False, on_installed=None) -> tk
     cat = D.load_catalogue()
     win = tk.Toplevel(parent)
     win.withdraw()
-    win.title("Get more shaders")
+    win.title("Tessera Wall – Get more shaders")
     win.configure(bg=ui.BG, padx=f(28), pady=f(22))
     win.resizable(False, False)
     mx, my, mw, mh = monitor_under_cursor()

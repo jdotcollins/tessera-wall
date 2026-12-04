@@ -206,7 +206,7 @@ SETTINGS_UI = [
     ("choice", "SOURCE_WHEN_FINISHED", "When one ends",
      [("random", "Another"), ("next", "The next"), ("loop", "Play it again"), ("stop", "Stop")]),
     ("section", "On screen"),
-    ("check", "CLEAN_MODE", "Clean mode", {"hint": "Only the videos: overrides the greyed-out ones. I in the wall"}),
+    ("check", "CLEAN_MODE", "Clean mode", {"hint": "Just the videos: turns off the greyed-out settings. Press I in the wall"}),
     ("check", "FOCUS_OUTLINE", "Outline", {"hint": "Around the video you point at", "clean": True}),
     ("check", "SEEKBAR_HEIGHT", "Progress line and time", 6, 0, {"hint": "On the video you point at", "clean": True}),
     ("check", "SEEKBAR_SHOW_NAME", "File name next to the time", {"clean": True}),
@@ -905,7 +905,7 @@ def settings_window(parent, config_path: str, apply, on_close, topmost: bool = F
     body, caption, strong, title_font = m.body, m.caption, m.strong, m.title
     win = tk.Toplevel(parent)
     win.withdraw()
-    win.title("Tessera Wall settings")
+    win.title("Tessera Wall – Settings")
     win.configure(bg=bg, padx=f(32), pady=f(24))
     win.resizable(False, False)
     measure = lambda text: m.measure(win, text)
@@ -1763,7 +1763,7 @@ def template_window(folders: list, config_path: str | None, parent=None) -> "tem
         # Before it is shown: on Windows, making an already visible window transient leaves it unmapped,
         # so a modal window opened that way never appeared and its grab froze the start window.
         win.transient(parent)
-    win.title("Tessera Wall – templates")
+    win.title("Tessera Wall – Templates")
     u = text_unit(win)
     bg, panel, fg, dim, accent = BG, PANEL, FG, SOFT, ACCENT
     win.configure(bg=bg, padx=u * 2, pady=u * 2)
@@ -1849,8 +1849,8 @@ def template_window(folders: list, config_path: str | None, parent=None) -> "tem
         for i, t in enumerate(all_templates):
             own = state["per_template"].get(t.name, {})
             got, need = T.availability(t, shapes, own)
-            detail = (f"{need} videos" if got == need else f"only {got} of {need} here" if got else
-                      "no matching videos here")
+            detail = (f"{need} videos" if got == need else f"Only {got} of {need} here" if got else
+                      "No matching videos here")
             entry(f"t{i}", t.name, detail, lambda t=t, own=own: choose(lambda: T.plan(t, shapes, folder_shapes=own)),
                   enabled=got > 0)
         win.update_idletasks()

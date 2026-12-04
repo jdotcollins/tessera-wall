@@ -65,7 +65,7 @@ HELP_SECTIONS = [
         (["L"], "Arrangement: grow, best fit, even grid"),
         (["C"], "Black bars: crop a little, fill, never crop"),
         (["Tab", "Shift+Tab"], "Focus the next / previous video"),
-        (["1", "…", "9"], "Focus video 1-9 (again to release)"),
+        (["1", "…", "9"], "Focus video 1–9 (again to release)"),
         (["+", "-"], "One more video from the same folder / one fewer"),
         (["Z"], "Focused video back to normal size (after Ctrl+wheel)"),
         (["I"], "Clean mode: hide outline, progress line, menus and messages"),
@@ -97,7 +97,7 @@ HELP_SECTIONS = [
         (["S"], "Settings"),
         (["V"], "Look: one shader on every video, with sliders"),
         (["Ctrl+S"], "Save this wall, to open it again from the start window"),
-        (["Ctrl+V"], "Open the links (YouTube, Twitch...) or files on the clipboard"),
+        (["Ctrl+V"], "Open the links (YouTube, Twitch…) or files on the clipboard"),
         (["Ctrl+B"], "Black out: hide, pause and mute everything (again or Esc to return)"),
         (["F5"], "Reload the settings file"),
         (["U"], "Open the download page, when a new version is out"),
@@ -853,7 +853,7 @@ class Wall:
                                                         new, ux, uy)
         t.mag = new
         self.send_magnify(t)
-        t.ipc.post("show-text", f"Magnify {2 ** new:.1f}x" if new else "Normal size", 1000)
+        t.ipc.post("show-text", f"Magnify {2 ** new:.1f}×" if new else "Normal size", 1000)
         log.info("magnify %.2f (x%.2f) pan=(%.4f, %.4f): %s", new, 2 ** new, t.pan[0], t.pan[1], t.path)
 
     def drag_pan(self, e):
@@ -1158,47 +1158,56 @@ class Wall:
             log.info("help hidden")
             return
         size = max(13, self.H // 64)                     # pixels; scales with the monitor
-        bg, pad = BG, size * 2
-        body, strong = ("Segoe UI", -size), ("Segoe UI Semibold", -size)
-        win = tk.Toplevel(self.root)
-        win.withdraw()                                   # build it hidden, then map it once, on top
-        win.overrideredirect(True)
-        win.configure(bg=bg, padx=pad, pady=int(pad * 0.8))
-        tk.Label(win, text="Controls", bg=bg, fg=TITLE, font=("Segoe UI Semibold", -int(size * 1.45))
-                 ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, size // 2))
-        sections = dict(HELP_SECTIONS)
+        # The list has a fixed number of rows: on a short screen (a 768-pixel laptop) the size from the screen
+        # height would make it taller than the screen, so it is built again smaller until it fits.
+        while True:
+            bg, pad = BG, size * 2
+            gap = max(1, size // 6)                      # between rows; Tk's own label padding is turned off
+            flat = {"bd": 0, "pady": 0}
+            body, strong = ("Segoe UI", -size), ("Segoe UI Semibold", -size)
+            win = tk.Toplevel(self.root)
+            win.withdraw()                                   # build it hidden, then map it once, on top
+            win.overrideredirect(True)
+            win.configure(bg=bg, padx=pad, pady=int(pad * 0.8))
+            tk.Label(win, text="Controls", **flat, bg=bg, fg=TITLE, font=("Segoe UI Semibold", -int(size * 1.45))
+                     ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, size // 2))
+            sections = dict(HELP_SECTIONS)
 
-        def keys_cell(parent, keys):
-            cell = tk.Frame(parent, bg=bg)
-            if isinstance(keys, str):                    # a mouse action, in words
-                tk.Label(cell, text=keys, bg=bg, fg=TITLE, font=strong).pack(side="left")
+            def keys_cell(parent, keys):
+                cell = tk.Frame(parent, bg=bg)
+                if isinstance(keys, str):                    # a mouse action, in words
+                    tk.Label(cell, text=keys, **flat, bg=bg, fg=TITLE, font=strong).pack(side="left")
+                    return cell
+                for i, alt in enumerate(keys):
+                    if i:
+                        tk.Label(cell, text="/", **flat, bg=bg, fg=DIM, font=body).pack(side="left", padx=3)
+                    for j, k in enumerate([alt] if alt == "+" else alt.split("+")):   # "+" is a key itself
+                        if j:
+                            tk.Label(cell, text="+", **flat, bg=bg, fg=DIM, font=body).pack(side="left", padx=3)
+                        key_chip(cell, k, ("Segoe UI Semibold", -int(size * 0.8)), bg).pack(side="left")
                 return cell
-            for i, alt in enumerate(keys):
-                if i:
-                    tk.Label(cell, text="/", bg=bg, fg=DIM, font=body).pack(side="left", padx=3)
-                for j, k in enumerate([alt] if alt == "+" else alt.split("+")):   # "+" is a key itself
-                    if j:
-                        tk.Label(cell, text="+", bg=bg, fg=DIM, font=body).pack(side="left", padx=3)
-                    key_chip(cell, k, ("Segoe UI Semibold", -int(size * 0.8)), bg).pack(side="left")
-            return cell
 
-        for col, titles in enumerate(HELP_COLUMNS):
-            column = tk.Frame(win, bg=bg)
-            column.grid(row=1, column=col * 2, sticky="n")
-            if col:
-                tk.Frame(win, bg=bg, width=pad * 2).grid(row=1, column=1)      # space between the columns
-            r = 0
-            for title in titles:
-                tk.Label(column, text=title, bg=bg, fg=FG, font=strong
-                         ).grid(row=r, column=0, columnspan=2, sticky="w", pady=(size if r else 0, size // 3))
-                r += 1
-                for keys, action in sections[title]:
-                    keys_cell(column, keys).grid(row=r, column=0, sticky="w", padx=(0, size), pady=3)
-                    tk.Label(column, text=action, bg=bg, fg=DIM, font=body
-                             ).grid(row=r, column=1, sticky="w", pady=3)
+            for col, titles in enumerate(HELP_COLUMNS):
+                column = tk.Frame(win, bg=bg)
+                column.grid(row=1, column=col * 2, sticky="n")
+                if col:
+                    tk.Frame(win, bg=bg, width=pad * 2).grid(row=1, column=1)      # space between the columns
+                r = 0
+                for title in titles:
+                    tk.Label(column, text=title, **flat, bg=bg, fg=FG, font=strong
+                             ).grid(row=r, column=0, columnspan=2, sticky="w", pady=(size if r else 0, size // 3))
                     r += 1
-        win.update_idletasks()
-        w, h = win.winfo_reqwidth(), win.winfo_reqheight()
+                    for keys, action in sections[title]:
+                        keys_cell(column, keys).grid(row=r, column=0, sticky="w", padx=(0, size), pady=gap)
+                        tk.Label(column, text=action, **flat, bg=bg, fg=DIM, font=body
+                                 ).grid(row=r, column=1, sticky="w", pady=gap)
+                        r += 1
+            win.update_idletasks()
+            w, h = win.winfo_reqwidth(), win.winfo_reqheight()
+            if h <= self.H * 0.95 or size <= 11:
+                break
+            win.destroy()
+            size = max(11, int(size * self.H * 0.95 / h))
         win.geometry(f"+{self.root.winfo_rootx() + (self.W - w) // 2}+{self.root.winfo_rooty() + (self.H - h) // 2}")
         tag = f"help{id(win)}"
         win.bind_class(tag, "<ButtonPress-1>", lambda e: (self.toggle_help(), "break")[1])
@@ -1217,7 +1226,7 @@ class Wall:
         fade(win, min(1.0, opacity), 120)
         self.help = win
         self.root.focus_set()                            # keys keep going to the wall (never focus_force:
-        log.info("help shown %dx%d rounded=%s", w, h, rounded)   # that would raise the wall over the list)
+        log.info("help shown %dx%d rounded=%s text=%dpx", w, h, rounded, size)   # that would raise the wall over the list)
 
     # ---- menu bar at the top edge --------------------------------------------
     def update_topbar(self, pos, now):
@@ -2240,7 +2249,7 @@ class Wall:
             return
         self.update_shown = True
         tile = tiles[-1]
-        tile.ipc.post("show-text", f"Tessera Wall {found['version']} is available.  Press U for the download page.", 8000)
+        tile.ipc.post("show-text", f"Tessera Wall {found['version']} is available. Press U for the download page", 8000)
         log.info("update notice shown on tile %d: %s", self.tiles.index(tile), found["version"])
 
     def open_update(self):
@@ -2492,7 +2501,7 @@ class Wall:
             log.error("config reload failed: %s", msg)
             for t in self.tiles:
                 if t.ipc:
-                    t.ipc.post("show-text", "Settings NOT reloaded - " + msg[:120], 6000)
+                    t.ipc.post("show-text", "Settings not reloaded: " + msg[:120], 6000)
             return
         self.mpv = C.find_mpv() or self.mpv
         log.info("config reloaded, changed: %s", ", ".join(sorted(changed)) or "nothing")
