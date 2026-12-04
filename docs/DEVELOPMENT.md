@@ -229,7 +229,10 @@ folder on the development PC still has the old name; nothing depends on it.
   The sign jobs run only when the repository variable `SIGNPATH_ORGANIZATION_ID` is set (with
   `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` and the secret `SIGNPATH_API_TOKEN`); SignPath needs
   two artifact configurations, `app` (sign `TesseraWall.exe` in the folder) and `installer` (sign the
-  setup exe). Each request is approved by hand in SignPath. Not yet set up: the application to SignPath
+  setup exe). Each request is approved by hand in SignPath. SignPath checks each signed file's product name
+  and version: `build.ps1` gives `TesseraWall.exe` a version resource (product "Tessera Wall", the VERSION
+  number), and Inno Setup sets the same on the installer. The README's "Code signing policy" section and
+  its link in each release's notes are SignPath's conditions. Not yet set up: the application to SignPath
   is pending, so builds are unsigned. Inno's uninstaller (`unins000.exe`) stays unsigned, since signing
   it needs a signing tool at compile time. `winget.yml` needs the secret `WINGET_TOKEN` (classic token,
   `public_repo`) and only works once the first manifest (winget-pkgs PR #490665) has been merged.

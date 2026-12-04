@@ -189,6 +189,7 @@ jobs:
             echo "_Write the release notes here (see the previous release for the layout), then publish._"
             echo
             if [ "$SIGNED" = "true" ]; then echo "Signed through SignPath Foundation."; else echo "**Unsigned build.**"; fi
+            echo "[Code signing policy](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}#code-signing-policy)"
             echo
             echo "## Files"
             echo
