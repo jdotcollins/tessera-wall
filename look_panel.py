@@ -41,7 +41,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     log.info("look panel text unit %d", u)   # a slider's inner margin is u // 2 (tests click along it)
     win = tk.Toplevel(parent)
     win.withdraw()
-    win.title("Tessera Wall look")
+    win.title("Tessera Wall – Look")
     win.configure(bg=ui.BG, padx=f(28), pady=f(22))
     win.resizable(False, False)
     mx, my, mw, mh = monitor_under_cursor()
@@ -188,7 +188,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         else:
             start = stored if isinstance(stored, (int, float)) else c["value"]
             now = [min(high, max(low, start))]
-        digits = 0 if c["whole"] else decimals_for(step)
+        fine, coarse = c.get("fine", step), c.get("coarse", step)
+        digits = 0 if c["whole"] else decimals_for(fine)     # as hookdial's menu: enough to show a Ctrl step
         sw_, sh_, pad = control_w, control_h, u // 2
         cv = tk.Canvas(parent_, width=sw_, height=sh_, bg=ui.CARD, highlightthickness=0, cursor="hand2",
                        takefocus=1)
@@ -226,7 +227,8 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
 
         def put(v):
             v = min(high, max(low, v))
-            v = round((v - low) / step) * step + low
+            v = round((v - low) / fine) * fine + low
+            v = min(high, max(low, v))
             v = int(round(v)) if c["whole"] else round(v, digits + 2)
             if v != now[0]:
                 draw(v)
@@ -238,9 +240,14 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         cv.bind("<Button-1>", lambda e: (cv.focus_set(), pick(e)))
         cv.bind("<B1-Motion>", pick)
         cv.bind("<ButtonRelease-1>", lambda e: flush())
-        for key, steps in (("<Left>", -1), ("<Down>", -1), ("<Right>", 1), ("<Up>", 1),
-                           ("<Prior>", 10), ("<Next>", -10)):
-            cv.bind(key, lambda e, n=steps: (put(now[0] + n * step), "break")[1])
+        # As hookdial's menu: Shift moves ten steps, Ctrl a tenth of one. Page Up/Down stay ten steps.
+        for key, by in (("<Left>", -step), ("<Down>", -step), ("<Right>", step), ("<Up>", step),
+                        ("<Shift-Left>", -coarse), ("<Shift-Down>", -coarse),
+                        ("<Shift-Right>", coarse), ("<Shift-Up>", coarse),
+                        ("<Control-Left>", -fine), ("<Control-Down>", -fine),
+                        ("<Control-Right>", fine), ("<Control-Up>", fine),
+                        ("<Prior>", 10 * step), ("<Next>", -10 * step)):
+            cv.bind(key, lambda e, by=by: (put(now[0] + by), "break")[1])
         cv.bind("<Home>", lambda e: (put(low), "break")[1])
         cv.bind("<End>", lambda e: (put(high), "break")[1])
         cv.bind("<FocusIn>", lambda e: draw())
@@ -266,7 +273,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
             right.grid(row=0, column=1, sticky="e", padx=(f(12), 0))
             located["slider:" + c["name"]] = slider(right, c)
             cv.wire()
-        status.config(text=message or "", fg=ui.ERROR if message and ":" in message else ui.DIM)
+        status.config(text=message or "", fg=ui.ERROR if isinstance(message, looks.Problem) else ui.DIM)
         reset_b.set_enabled(bool(ctrls))
         detach(body)
         win.update_idletasks()
@@ -330,9 +337,11 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
         elif message and status.cget("text") != message:
             # The sliders stay, the line changes: a compile error after a value change, or "no values to tune"
             # once a shader with none has loaded (its empty list looks the same as while loading).
-            status.config(text=message, fg=ui.ERROR if ":" in message else ui.DIM)
-        elif not message and status.cget("text") != "Saved for next time.":
-            status.config(text="Saved for next time.", fg=ui.DIM)
+            status.config(text=message, fg=ui.ERROR if isinstance(message, looks.Problem) else ui.DIM)
+        elif not message:
+            saved = "Saved for next time." if shader else ""     # with no shader there is nothing to save
+            if status.cget("text") != saved:
+                status.config(text=saved, fg=ui.DIM)
         state["poll"] = win.after(POLL_MS, poll)
 
     def reset():

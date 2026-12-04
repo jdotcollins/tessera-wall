@@ -158,9 +158,28 @@ def test_controls_messages():
     assert looks.controls(PUBLISHED, "C:/s/new.glsl") == ([], "Loading the shader…")
     assert looks.controls([{"name": "empty", "values": []}], "C:/s/empty.glsl") == ([], "empty has no values to tune")
     failed = [{"name": "bad", "status": "failed", "message": "line 3: oops", "values": []}]
-    assert looks.controls(failed, "C:/s/bad.glsl") == ([], "bad: line 3: oops")
+    assert looks.controls(failed, "C:/s/bad.glsl") == ([], "bad didn't load: line 3: oops")
     named = [{"name": "bad", "status": "failed", "message": "bad: line 3: oops", "values": []}]
-    assert looks.controls(named, "C:/s/bad.glsl") == ([], "bad: line 3: oops")      # not "bad: bad: ..."
+    assert looks.controls(named, "C:/s/bad.glsl") == ([], "bad didn't load: line 3: oops")   # named once
+    unsupported = [{"name": "bad", "status": "unsupported", "message": "needs vo=gpu-next", "values": []}]
+    assert looks.controls(unsupported, "C:/s/bad.glsl") == ([], "bad can't run here: needs vo=gpu-next")
+
+
+def test_controls_problems_are_marked_and_other_lines_are_not():
+    # The panel colours a line by this, not by its wording: "Loading…" or a name with a colon is no problem.
+    failed = [{"name": "bad", "status": "failed", "message": "line 3: oops", "values": []}]
+    assert isinstance(looks.controls(failed, "C:/s/bad.glsl")[1], looks.Problem)
+    assert not isinstance(looks.controls(None, "C:/s/crt.glsl")[1], looks.Problem)
+    assert not isinstance(looks.controls([{"name": "a:b", "values": []}], "C:/s/a:b.glsl")[1], looks.Problem)
+
+
+def test_controls_fine_and_coarse_steps_match_hookdial():
+    # hookdial's menu: Ctrl moves a tenth of a step, Shift ten steps; whole numbers by 1 and a tenth of the range.
+    ctrls, _ = looks.controls(PUBLISHED, "C:/s/crt.glsl")
+    scan, mask, taps = ctrls[0], ctrls[1], ctrls[2]
+    assert abs(scan["fine"] - 0.002) < 1e-12 and abs(scan["coarse"] - 0.2) < 1e-12
+    assert (mask["fine"], mask["coarse"]) == (1, 1)
+    assert taps["fine"] == 1 and taps["coarse"] == max(1, round((taps["high"] - taps["low"]) / 10))
 
 
 def test_controls_skip_fixed_values():

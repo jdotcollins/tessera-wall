@@ -201,10 +201,15 @@ def replay_commands(look: dict) -> list[tuple]:
 
 # ---- the panel's controls --------------------------------------------------------------------------------
 
+class Problem(str):
+    """A line for the user that reports a problem: the panel shows it in the error colour."""
+
+
 def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
     """Sliders for the look's shader from hookdial's published list, and a line for the user (or None).
 
-    Each control: name, desc, low, high, step, whole, enum (names, or None), value, default. As in hookdial's
+    Each control: name, desc, low, high, step, fine, coarse (the steps with Ctrl and Shift, as hookdial's
+    menu has them), whole, enum (names, or None), value, default. As in hookdial's
     own menu, a shader's //!PARAMs are shown, or its #defines when it has none. A value without a range gets
     one around its default. A whole-number value (an int or uint //!PARAM, or a #define written as a whole
     number, which hookdial 0.1.2 publishes as type "int") moves in whole steps."""
@@ -226,7 +231,8 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
             if len(enum) < 2:
                 continue                  # one name: nothing to choose (and no second index to move to)
             out.append({"name": v["name"], "desc": v.get("desc"), "low": 0, "high": max(1, len(enum) - 1),
-                        "step": 1, "whole": True, "enum": [str(e) for e in enum], "value": v.get("value"),
+                        "step": 1, "fine": 1, "coarse": 1, "whole": True, "enum": [str(e) for e in enum],
+                        "value": v.get("value"),
                         "default": v.get("default")})
             continue
         value, default = v.get("value"), v.get("default")
@@ -241,12 +247,17 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
         if high <= low:
             high = low + 1
         whole = v.get("type") in ("int", "uint", "define")    # a //!TYPE DEFINE param is a whole-number #define
-        out.append({"name": v["name"], "desc": v.get("desc"), "low": low, "high": high,
-                    "step": 1 if whole else (high - low) / 100, "whole": whole, "enum": None, "value": value,
-                    "default": default})
+        step = 1 if whole else (high - low) / 100
+        out.append({"name": v["name"], "desc": v.get("desc"), "low": low, "high": high, "step": step,
+                    "fine": 1 if whole else step / 10,
+                    "coarse": max(1, round((high - low) / 10)) if whole else step * 10,
+                    "whole": whole, "enum": None, "value": value, "default": default})
     if entry.get("status") in ("failed", "unsupported"):
         name, why = shader_name(shader), str(entry.get("message") or entry.get("status"))
-        return out, why if why.startswith(name + ":") else f"{name}: {why}"   # hookdial's message may name it
+        if why.startswith(name + ":"):                                     # hookdial's message may name it
+            why = why[len(name) + 1:].lstrip()
+        verb = "can't run here" if entry.get("status") == "unsupported" else "didn't load"
+        return out, Problem(f"{name} {verb}: {why}")
     if not out:
         return out, f"{shader_name(shader)} has no values to tune"
     return out, None

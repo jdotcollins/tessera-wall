@@ -97,6 +97,49 @@ def test_a_link_retried_after_a_failed_restart_loads_normally():
     assert not t.reopened, "a retry is a new start, not a restart that must play at once"
 
 
+
+
+def help_height(screen_w, screen_h):
+    """The Controls list as toggle_help builds it for a wall of this size: (requested height, log line).
+    Built for real (Tk) but never shown."""
+    import logging
+    import os
+    import tempfile
+    import tkinter as tk
+    lines = []
+    handler = logging.Handler()
+    handler.emit = lambda record: lines.append(record.getMessage())
+    logging.getLogger("tesserawall").addHandler(handler)
+    level = logging.getLogger("tesserawall").level
+    logging.getLogger("tesserawall").setLevel(logging.INFO)
+    root = tk.Tk()
+    root.withdraw()
+    saved = tk.Toplevel.deiconify
+    tk.Toplevel.deiconify = lambda self, *a: None
+    try:
+        cfg = os.path.join(tempfile.mkdtemp(prefix="tesserawall-help-"), "config.toml")
+        w = types.SimpleNamespace(root=root, W=screen_w, H=screen_h, help=None, config_path=cfg)
+        wall.Wall.toggle_help(w)
+        return w.help.winfo_reqheight(), next(x for x in lines if x.startswith("help shown"))
+    finally:
+        tk.Toplevel.deiconify = saved
+        logging.getLogger("tesserawall").removeHandler(handler)
+        logging.getLogger("tesserawall").setLevel(level)
+        root.destroy()
+
+
+def test_the_controls_list_fits_a_short_screen():
+    # A 1366 x 768 laptop: the text size from the screen height alone made the list taller than the screen.
+    h, line = help_height(1366, 768)
+    assert h <= 768 * 0.95, (h, line)
+
+
+def test_the_controls_list_keeps_its_size_where_it_fits():
+    h, line = help_height(2560, 1440)
+    assert line.endswith("text=22px"), line            # 1440 // 64: not shrunk
+    assert h <= 1440 * 0.95, (h, line)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
