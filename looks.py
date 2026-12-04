@@ -146,7 +146,7 @@ def problem_text(entry: dict) -> str:
     import datetime
     try:
         when = datetime.date.fromisoformat(entry.get("date") or "").strftime("%d %b %Y").lstrip("0")
-    except ValueError:
+    except (ValueError, TypeError):                      # a hand-edited state.json can hold anything
         when = "an earlier day"
     because = {"crashed": "the videos crashed", "froze": "the videos froze",
                "went black": "the graphics driver reset"}.get(entry.get("what"), "the videos stopped")

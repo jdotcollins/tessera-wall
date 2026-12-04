@@ -460,6 +460,7 @@ def test_a_shader_switched_off_is_remembered_by_its_contents():
         assert looks.problem_for(cfg, b)["name"] == "a"        # same file under another name: still known
         text = looks.problem_text(looks.problem_for(cfg, a))
         assert "2 Dec 2026" in text and "graphics driver reset" in text
+        assert "an earlier day" in looks.problem_text({"date": 20261202, "what": "crashed"})   # hand-edited
         looks.record_problem(cfg, os.path.join(root, "gone.glsl"), "crashed", "2026-12-02")   # no file: nothing
         assert len(looks.read_state(cfg)["look_problems"]) == 1
 

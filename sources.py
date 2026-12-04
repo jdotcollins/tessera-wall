@@ -244,11 +244,19 @@ def recent_path(config_path: str) -> str:
 
 
 def _read_recent(config_path: str) -> list[dict]:
+    """A damaged or hand-edited file gives what can be read of it, never an error: the start window lists these."""
     try:
-        data = U.read_json(recent_path(config_path))
-        return [d for d in data.get("sources", []) if isinstance(d, dict) and source_of(str(d.get("source", "")))]
+        items = U.read_json(recent_path(config_path)).get("sources", [])
     except (OSError, ValueError, AttributeError):
         return []
+    out = []
+    for d in items if isinstance(items, list) else []:
+        if isinstance(d, dict) and source_of(str(d.get("source", ""))):
+            used = d.get("used")
+            if not isinstance(used, (int, float)) or isinstance(used, bool):
+                d = dict(d, used=0)                      # sorted by it: a number, whatever was written
+            out.append(d)
+    return out
 
 
 def _write_recent(config_path: str, items: list[dict]):
