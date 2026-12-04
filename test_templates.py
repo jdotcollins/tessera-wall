@@ -198,6 +198,21 @@ def test_probe_cache_round_trip():
     assert P.cached([clip], cache) == {}, "a changed file is read again"
 
 
+def test_every_video_matches_its_slot_not_just_its_group():
+    """A ratio group spans up to TOLERANCE from its smallest member, so its median can match a slot while its ends
+    do not (or the other way round). Every video handed to a slot must itself match the slot's shape."""
+    shapes = {"a": 1.78, "b": 1.80, "c": 1.833}                    # one group, median 1.80; 1.833 is 3.1 % off 16:9
+    assert len(T.groups(shapes)) == 1
+    p = T.plan(T.Template("Exact", [["16:9"]] * 3), shapes, random.Random(0))
+    assert sorted(p.items) == ["a", "b"], p.items
+    shapes = {"sq": 1.18, "edge": 1.20, "wide": 1.215}             # median landscape, 1.18 is square
+    p = T.plan(T.Template("Wide", [["landscape"]] * 3), shapes, random.Random(0))
+    assert sorted(p.items) == ["edge", "wide"], p.items
+    shapes = {"p": 0.82, "s1": 0.84, "s2": 0.844}                  # median square, 0.82 is portrait
+    p = T.plan(T.Template("Tall", [["portrait"]]), shapes, random.Random(0))
+    assert p.items == ["p"], (p.items, p.message)
+
+
 def test_probe_cache_drops_damaged_entries():
     d = tempfile.mkdtemp(prefix="tesserawall-shapes-")
     clips = [os.path.join(d, f"{n}.mp4") for n in "abcdef"]

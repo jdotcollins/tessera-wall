@@ -105,6 +105,31 @@ def test_save_retries_while_the_file_is_briefly_held():
             userfiles.os.replace = real
         assert len(calls) == 3 and userfiles.read_json(path) == {"a": 1}
 
+        def held(src, dst):                                    # held for good: the save fails
+            raise PermissionError("held by another process")
+        userfiles.os.replace = held
+        try:
+            userfiles.write_json(path, {"a": 2})
+            raise AssertionError("expected PermissionError")
+        except PermissionError:
+            pass
+        finally:
+            userfiles.os.replace = real
+        assert userfiles.read_json(path) == {"a": 1} and not os.path.exists(path + ".new"), "no .new left behind"
+
+
+def test_saved_walls_whose_names_make_the_same_file_name_are_both_kept():
+    import userfiles as U
+    d = tempfile.mkdtemp(prefix="tesserawall-walls-")
+    cfg = os.path.join(d, "config.toml")
+    a = files.save_wall(cfg, "Mix: 1", [{"path": "a", "pos": 0}])
+    b = files.save_wall(cfg, "Mix? 1", [{"path": "b", "pos": 0}])      # also "Mix_ 1" as a file name
+    assert a != b and os.path.exists(a) and os.path.exists(b)
+    assert U.read_json(a)["videos"][0]["path"] == "a"
+    again = files.save_wall(cfg, "mix: 1", [{"path": "c", "pos": 0}])   # the same name: that wall is updated
+    assert os.path.normcase(again) == os.path.normcase(a)
+    assert U.read_json(a)["videos"][0]["path"] == "c"
+
 
 def test_session_with_a_bom():
     with tempfile.TemporaryDirectory() as root:

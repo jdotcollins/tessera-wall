@@ -43,6 +43,16 @@ def test_log_tail_of_a_big_log_drops_the_cut_line():
         assert tail[-1].startswith("row 0019999")
 
 
+def test_log_tail_keeps_a_whole_first_line():
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "aligned.log")
+        n = D.LOG_READ_BYTES // 1024
+        with open(path, "wb") as f:                       # the read window starts exactly at a line
+            f.write(b"older\n" + b"".join(b"%06d" % i + b"z" * 1017 + b"\n" for i in range(n)))
+        tail = D.log_tail(path, 10_000_000)
+        assert len(tail) == n and tail[0].startswith("000000"), (len(tail), tail[0][:8])
+
+
 def test_previous_log_sits_beside_the_log():
     assert D.previous_log(r"C:\t\tesserawall.log") == r"C:\t\tesserawall.previous.log"
     assert D.previous_log(r"C:\t\mylog") == r"C:\t\mylog.previous.log"

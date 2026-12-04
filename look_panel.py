@@ -25,7 +25,14 @@ SEND_MS = 40                   # a dragged slider sends at most this often
 
 
 def decimals_for(step: float) -> int:
-    return 0 if step >= 1 else min(4, max(0, -math.floor(math.log10(step) + 1e-9)))
+    """Decimals that show a slider's step exactly (0.25: 2, 0.0025: 4), at most 4; a step with no short decimal
+    form (a range of 1/3) gets as many as its first significant digit needs."""
+    if step >= 1:
+        return 0
+    for d in range(5):
+        if abs(round(step, d) - step) <= step * 1e-6:
+            return d
+    return min(4, max(0, -math.floor(math.log10(step) + 1e-9)))
 
 
 def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
@@ -41,7 +48,7 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
     panel_w = f(560)
     control_w, control_h = f(220), f(32)
     value_w = m.measure(win, "-0000.0000") + f(8)
-    state = {"sig": None, "closed": False, "poll": None, "defaults_due": None}
+    state = {"sig": None, "closed": False, "poll": None, "defaults_due": None, "defaults_late": None}
     pending: dict = {}             # control name -> value waiting to be sent
     send_timer = [None]
 
@@ -305,13 +312,25 @@ def look_window(parent, wall, topmost: bool = False) -> tk.Toplevel:
             if not at_defaults and time.monotonic() < state["defaults_due"]:
                 state["poll"] = win.after(POLL_MS, poll)
                 return
+            # Built now either way; if the defaults were not there yet, rebuild once when they arrive (a heavy
+            # shader's players can take longer), since the slider signature below does not include values.
+            state["defaults_late"] = None if at_defaults else time.monotonic() + 10.0
             state["defaults_due"] = None
+        elif state["defaults_late"] is not None:
+            if time.monotonic() > state["defaults_late"]:
+                state["defaults_late"] = None
+            elif ctrls and all(c["value"] == c["default"] for c in ctrls):
+                state["defaults_late"], state["sig"] = None, None
         sig = (shader, tuple((c["name"], c["low"], c["high"], tuple(c["enum"] or ())) for c in ctrls))
         if sig != state["sig"]:
             state["sig"] = sig
             build(ctrls, message)
             log.info("look panel: %s, %d slider(s)%s", looks.shader_name(shader) if shader else "none",
                      len(ctrls), f" ({message})" if message else "")
+        elif message and status.cget("text") != message:
+            # The sliders stay, the line changes: a compile error after a value change, or "no values to tune"
+            # once a shader with none has loaded (its empty list looks the same as while loading).
+            status.config(text=message, fg=ui.ERROR if ":" in message else ui.DIM)
         elif not message and status.cget("text") != "Saved for next time.":
             status.config(text="Saved for next time.", fg=ui.DIM)
         state["poll"] = win.after(POLL_MS, poll)

@@ -217,13 +217,15 @@ def log_tail(path: str, lines: int = LOG_LINES) -> list[str]:
         with open(path, "rb") as f:
             f.seek(0, os.SEEK_END)
             size = f.tell()
-            f.seek(max(0, size - LOG_READ_BYTES))
+            start = max(0, size - LOG_READ_BYTES)
+            f.seek(max(0, start - 1))
+            cut = start > 0 and f.read(1) != b"\n"         # the read starts inside a line
             data = f.read().decode("utf-8", "replace")
     except OSError as e:
         return [f"(no log: {e})"]
     rows = data.splitlines()
-    if size > LOG_READ_BYTES:
-        rows = rows[1:]                                    # the first line read is probably cut
+    if cut:
+        rows = rows[1:]                                    # that first, partial line is left out
     return rows[-lines:]
 
 

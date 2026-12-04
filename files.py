@@ -88,9 +88,24 @@ def save_wall(config_path: str, name: str, items: list) -> str:
         safe = "_" + safe
     folder = walls_dir(config_path)
     os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, safe + ".json")
-    U.write_json(path, {"name": name.strip()[:60], "videos": items}, indent=1)
+    name = name.strip()[:60]
+    # The same name (in any case: Windows file names ignore it) replaces that wall: that is how a wall is
+    # updated. A different name that comes out as the same file name ("Mix: 1" and "Mix? 1" are both
+    # "Mix_ 1") gets a file of its own instead of replacing someone else's wall.
+    path, n = os.path.join(folder, safe + ".json"), 1
+    while os.path.exists(path) and _wall_name(path).casefold() != name.casefold():
+        n += 1
+        path = os.path.join(folder, f"{safe} ({n}).json")
+    U.write_json(path, {"name": name, "videos": items}, indent=1)
     return path
+
+
+def _wall_name(path: str) -> str:
+    try:
+        name = U.read_json(path).get("name")
+    except (OSError, ValueError, AttributeError):
+        return ""                                       # unreadable: not this name, so it is kept
+    return name if isinstance(name, str) else ""
 
 
 def list_walls(config_path: str, limit: int = 4) -> list[tuple[str, list]]:

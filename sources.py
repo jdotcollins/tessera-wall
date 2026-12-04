@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import os
 import random
 import re
@@ -244,11 +245,28 @@ def recent_path(config_path: str) -> str:
 
 
 def _read_recent(config_path: str) -> list[dict]:
+    """A damaged or hand-edited file gives what can be read of it, never an error: the start window lists these."""
     try:
-        data = U.read_json(recent_path(config_path))
-        return [d for d in data.get("sources", []) if isinstance(d, dict) and source_of(str(d.get("source", "")))]
+        items = U.read_json(recent_path(config_path)).get("sources", [])
     except (OSError, ValueError, AttributeError):
         return []
+    out = []
+    for d in items if isinstance(items, list) else []:
+        if isinstance(d, dict) and source_of(str(d.get("source", ""))):
+            out.append(dict(d, used=_seconds(d.get("used")), pinned=d.get("pinned") is True,
+                            title=d.get("title") if isinstance(d.get("title"), str) else ""))
+    return out
+
+
+def _seconds(x) -> float:
+    """A "used" time from the file as a finite number (it is sorted by), whatever was written there."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return 0.0
+    try:
+        x = float(x)
+    except OverflowError:
+        return 0.0
+    return x if math.isfinite(x) else 0.0
 
 
 def _write_recent(config_path: str, items: list[dict]):
