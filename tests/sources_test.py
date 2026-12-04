@@ -15,6 +15,7 @@ Uses NASA's Shorts tab (about 40 Shorts; listed in ~2 s).
      opens its first 3 entries, in the listed order, at 720p (6 videos); N brings one of the next ones in,
      never one already shown
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

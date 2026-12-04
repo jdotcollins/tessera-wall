@@ -3,6 +3,7 @@
 TAKES OVER THE MOUSE, KEYBOARD AND SCREEN for ~40 seconds. Run: python tests/batch2_test.py
 Part B serves a clip from a local web server (127.0.0.1) as a link; nothing leaves the PC.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import http.server
 import os

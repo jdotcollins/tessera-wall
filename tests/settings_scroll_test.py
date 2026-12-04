@@ -8,6 +8,7 @@ Starts with nothing to play (the start window), clicks its Settings button, and 
 scrolls them, Done closes the window, and Esc then closes the start window. This is also the only test
 that opens Settings from the start window.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

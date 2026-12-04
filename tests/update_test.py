@@ -8,6 +8,7 @@ TAKES OVER MOUSE, KEYBOARD AND SCREEN for ~25 seconds. Run: python tests/update_
 Browser opening is replaced by a log line (TESSERAWALL_NO_BROWSER=1). Settings and the update state live
 in a temp folder (--config), so the user's real ones are never touched.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import http.server
 import json

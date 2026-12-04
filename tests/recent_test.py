@@ -7,6 +7,7 @@ it again, then clicks the row itself, which picks it (the list and the bar close
 and picks with Down and Enter, then once more and closes it with Esc. Checks sources.json and the log
 after each step. No network is needed: a pick only has to reach the wall's queue (it is logged first).
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

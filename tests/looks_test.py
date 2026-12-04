@@ -7,6 +7,7 @@ the panel with V, picks the shader from the list, clicks its slider at a quarter
 the restarted one gets the value, resets, picks None and the shader again, and closes with Esc. After each step
 it reads every player's glsl-shaders and glsl-shader-opts over IPC, and state.json at the end.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os

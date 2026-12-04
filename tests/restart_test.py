@@ -5,6 +5,7 @@ Repeats: Shift+Right twice (seek all +10 s), then r (restart all), and checks ev
 For each failure it prints the positions and whether the wall logged the key, which separates
 "the key press never arrived" from "the wall got it but a video did not restart".
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import subprocess

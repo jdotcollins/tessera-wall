@@ -11,6 +11,7 @@ picture went can be read straight off screen pixels:
      quarter; the drag is not taken as a click (no pin change)
   D. Z: normal size again, red and green back in their quarters
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

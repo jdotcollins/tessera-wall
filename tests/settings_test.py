@@ -5,6 +5,7 @@ Uses its own settings file (--config). Opens the window from the top-edge menu b
 clicks, moves a slider, picks a layout, clears a checkbox, resets, and closes it; after each step it
 checks both the settings file and the running wall. Then opens it with S and closes it with Esc.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

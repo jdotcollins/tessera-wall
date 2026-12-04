@@ -11,6 +11,7 @@ wall process (private bytes, handles, GDI and USER objects, threads) and its mpv
 bytes, handles), writing a CSV to %TEMP%. At the end it compares the first and last quarter-hour (after a
 10-minute warm-up), quits with Q, and checks that no player is left running.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import argparse
 import csv
 import ctypes

@@ -26,6 +26,7 @@ Results go to %TEMP%\\tesserawall-looks-soak-<time>\\: samples.csv, events.txt, 
 and a screenshot every two hours. At the end it compares the first and last half-hour after a 20-minute
 warm-up, fits a per-hour slope, and fails on growth beyond the limits below or on errors.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import argparse
 import csv
 import ctypes

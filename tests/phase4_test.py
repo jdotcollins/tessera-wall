@@ -21,6 +21,7 @@ Makes a folder of small H.264 clips once (%TEMP%\\tesserawall-p4-clips): 6 x 16:
   L. the start window's "Use a template...": the chooser appears over it (it used to stay invisible and
      freeze the start window), and Best fit opens the wall
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

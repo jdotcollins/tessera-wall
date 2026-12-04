@@ -4,6 +4,7 @@ TAKES OVER THE MOUSE, KEYBOARD AND SCREEN for ~35 seconds. Run: python tests/fea
 Keys are only sent while the wall is the foreground window, so nothing is typed into other apps.
 Generates a 30 s raw .y4m clip in %TEMP% (about 26 MB) because seeking needs a real, seekable file.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import json
 import os
@@ -155,6 +156,7 @@ def main():
         results["unzoomed"] = log_text().rstrip().splitlines()[-1].count(" zoom ") == 0
         results["unpinned"] = re.findall(r"pin -> (\w+)", log_text())[-1] == "None"
 
+        keyguard.bring_to_front()                                # Windows may have refused the wall the focus
         if wall_is_foreground(pid):
             before = props(pid, "time-pos")
             key(VK_RIGHT, shift=True, ext=True)                  # Shift+Right twice: everyone +10 s

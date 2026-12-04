@@ -10,6 +10,7 @@ own pipes: extra connections made the commands time out and threw the test's tim
      message itself shows (it is sent at osd level 0); the top-edge menu bar does not open
   C. I again: outline, progress line, dimming and messages back
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

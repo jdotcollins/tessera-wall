@@ -1,6 +1,7 @@
 """Controls overlay (H / ? / F1). TAKES OVER MOUSE, KEYBOARD AND SCREEN for ~15 seconds.
 Run: python tests/help_test.py     Saves screenshots to %TEMP%\\tesserawall-help.png and tesserawall-hint.png.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import subprocess

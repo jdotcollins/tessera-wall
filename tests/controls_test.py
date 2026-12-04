@@ -8,6 +8,7 @@ Needs the clips made by tests/phase4_test.py and tests/features_test.py.
   B. three copies of the 30 s clip, 8 s and 4 s apart: Ctrl+G keeps those differences, Right seeks all
      and keeps them, and a video pushed out of step is pulled back to its own offset
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re

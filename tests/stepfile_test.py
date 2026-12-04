@@ -4,6 +4,7 @@ for ~20 seconds. Run: python tests/stepfile_test.py     Keys are only sent while
 Folder: clip a..e (landscape) plus "clip f" (portrait). The wall opens a and c, so stepping from a must
 skip c (already open), wrap around at both ends, and re-tile when the shape changes at f.
 """
+import keyguard  # noqa: F401  (keys go only to Tessera Wall; see tests/keyguard.py)
 import ctypes
 import os
 import re
