@@ -1,5 +1,6 @@
 """Unit tests for looks.py: finding shaders, the saved look, player options, hookdial commands and the
 panel's sliders built from what hookdial publishes. No mpv needed."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 

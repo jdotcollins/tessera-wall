@@ -1,4 +1,5 @@
 """Run with: python test_layout.py   (no pytest needed; exits non-zero on failure)"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import random
 
 from layout import (Rect, arrange, choose, choose_rows, clamp_pan, drawn_size, grid, grid_rows, layout,

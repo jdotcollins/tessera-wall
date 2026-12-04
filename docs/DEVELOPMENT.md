@@ -39,8 +39,8 @@ folder on the development PC still has the old name; nothing depends on it.
 | `data/shader-catalogue.json`, `data/shader-costs.json` | hookdial's shader catalogue (Get more shaders, `shader_downloads.py`) and GPU cost per frame of 228 common mpv shaders measured on one GPU (RX 9070 XT), classed light / medium / heavy against a 60 Hz frame budget (the Look panel's cost line, `looks.py`). Both are hookdial's, unmodified; how to update them is in `vendor/README.md` |
 | `config.py` | Setting defaults (`SETTINGS` table), the user's TOML file, locating mpv |
 | `install.ps1` | Creates Send To + Desktop shortcuts (`-Uninstall` removes them) |
-| `test_layout.py`, `test_config.py` | Unit tests; no display needed |
-| `tests/*.py` | End-to-end tests that drive a real wall with the real mouse and keyboard |
+| `tests/unit/test_*.py` | Unit tests; no display, mpv or network needed (`tests/unit/_root.py` puts the app's folder on the path) |
+| `tests/*_test.py` | End-to-end tests that drive a real wall with the real mouse and keyboard |
 
 ## How it works
 
@@ -653,16 +653,11 @@ bundled pin), Python 3.13, one 2560x1440 monitor at 100% scaling, AMD GPU with H
 ## Tests
 
 ```
-python test_layout.py
-python test_config.py
-python test_updates.py
-python test_templates.py
-python test_ytdlp.py
-python test_sources.py
-python test_jobs.py           # Windows: players end with a killed app
-python test_files.py          # folders, subfolders, saved walls, state.json
-python test_looks.py          # looks: shader list, saved look, hookdial commands, sliders
-python test_resources.py      # memory guard
+python tests/unit/test_layout.py   # each unit test file runs on its own, from any folder; CI runs every
+                                   # tests/unit/test_*.py (no display, mpv or network needed). Among them:
+                                   # test_jobs (players end with a killed app), test_files (folders, saved
+                                   # walls, state.json), test_looks and test_look_panel (looks, sliders),
+                                   # test_resources (memory guard), test_wall (crash restarts)
 python tests/smoke.py           # every test below takes over the screen, mouse and often keyboard
 python tests/controls2_test.py  # wheel, Up / Down, seek-bar drag, 0, X / Delete / middle-click (no pixels)
 python tests/soak_test.py       # HOURS (default 240 min): memory, handles, GDI and players over a long run

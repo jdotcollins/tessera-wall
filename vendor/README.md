@@ -8,7 +8,7 @@ through its API (api_version 1, `docs/api.md` in that repository).
 
 To update: unzip `hookdial-<version>.zip` from hookdial's releases over `vendor/hookdial/`, set
 `$HookdialVersion` in `build.ps1`, check that `looks.API_VERSION` still matches the release's `api_version`,
-and run `python test_looks.py`.
+and run `python tests/unit/test_looks.py`.
 
 ## hookdial's shader data (`data/`)
 
@@ -23,5 +23,5 @@ Wall only reads them, so nothing here regenerates them.
 To update, take both from the same hookdial catalogue tag `catalogue-<version>`: `shader-catalogue.json` from
 that release, and `catalogue/shader-costs.json` from the tagged commit
 (`https://raw.githubusercontent.com/jdotcollins/mpv-hookdial/catalogue-<version>/catalogue/shader-costs.json`).
-Then run `python test_shader_downloads.py` (it checks that the two agree) and, with `TESSERAWALL_LIVE=1`,
-`python test_catalogue_live.py`.
+Then run `python tests/unit/test_shader_downloads.py` (it checks that the two agree) and, with `TESSERAWALL_LIVE=1`,
+`python tests/unit/test_catalogue_live.py`.

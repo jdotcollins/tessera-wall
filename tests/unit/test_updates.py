@@ -1,4 +1,5 @@
 """Run with: python test_updates.py   (no pytest needed; no network; exits non-zero on failure)"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import json
 import os
 import tempfile
@@ -30,7 +31,7 @@ def test_versions():
     assert U.is_newer("v0.1.10", "0.1.9"), "numeric, not alphabetical"
     assert U.is_newer("v1.0", "0.9.9") and not U.is_newer("v0.1.0", "0.1.0") and not U.is_newer("0.1", "0.1.0")
     assert not U.is_newer("v0.0.9", "0.1.0") and not U.is_newer("v2.0-rc1", "0.1.0")
-    assert U.current_version() == open("VERSION").read().strip()
+    assert U.current_version() == open(os.path.join(_root.ROOT, "VERSION")).read().strip()
 
 
 def test_newer_release_found_and_cached():

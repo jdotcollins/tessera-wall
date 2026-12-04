@@ -5,6 +5,7 @@ each must still serve bytes matching its sha256 and size, and every redirect (re
 GitHub host) must land on an allowed host. A failure here means an upstream file moved or GitHub changed where
 it redirects: update the catalogue or ALLOWED_HOSTS before release. Skipped without TESSERAWALL_LIVE=1.
 Run: set TESSERAWALL_LIVE=1 && python test_catalogue_live.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 

@@ -2,6 +2,7 @@
 Covers winapi.end_with_app: a player put in the job ends when the app is killed, and so does anything the
 player started (as yt-dlp is started by mpv). A control run without the job shows they would otherwise
 survive. Uses stand-in Python processes; every process it starts it also ends, by PID."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import ctypes
 import os
 import subprocess
@@ -9,7 +10,7 @@ import sys
 import time
 from ctypes import wintypes
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = _root.ROOT                               # the app's folder (subprocesses import from it)
 
 # The stand-in app: starts a "player" that itself starts a child, optionally puts the player in the job,
 # prints both PIDs, then waits to be killed.

@@ -1,4 +1,5 @@
 """Run with: python test_config.py   (no pytest needed; exits non-zero on failure)"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 import tomllib

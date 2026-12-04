@@ -1,6 +1,7 @@
 """Run with: python test_ytdlp.py   (no pytest, no network, no mpv; exits non-zero on failure)
 Covers ytdlp.py: links in pasted/dropped text, mpv's options for links, and when the bundled yt-dlp may
 update itself."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import json
 import os
 import tempfile

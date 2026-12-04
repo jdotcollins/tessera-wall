@@ -1,5 +1,6 @@
 """Unit tests for diagnostics.py: the report behind Copy diagnostics. Run: python test_diagnostics.py
 The clipboard itself is not touched (it would replace whatever the person running the tests had copied)."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 
