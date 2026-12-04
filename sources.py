@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import os
 import random
 import re
@@ -252,11 +253,20 @@ def _read_recent(config_path: str) -> list[dict]:
     out = []
     for d in items if isinstance(items, list) else []:
         if isinstance(d, dict) and source_of(str(d.get("source", ""))):
-            used = d.get("used")
-            if not isinstance(used, (int, float)) or isinstance(used, bool):
-                d = dict(d, used=0)                      # sorted by it: a number, whatever was written
-            out.append(d)
+            out.append(dict(d, used=_seconds(d.get("used")), pinned=d.get("pinned") is True,
+                            title=d.get("title") if isinstance(d.get("title"), str) else ""))
     return out
+
+
+def _seconds(x) -> float:
+    """A "used" time from the file as a finite number (it is sorted by), whatever was written there."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return 0.0
+    try:
+        x = float(x)
+    except OverflowError:
+        return 0.0
+    return x if math.isfinite(x) else 0.0
 
 
 def _write_recent(config_path: str, items: list[dict]):

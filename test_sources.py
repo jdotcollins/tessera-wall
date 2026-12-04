@@ -163,7 +163,8 @@ def test_recent():
     with open(S.recent_path(cfg), "w", encoding="utf-8") as f:
         f.write("not json")
     assert S.recent(cfg) == []
-    for text in ('{"sources": 5}', '{"sources": [{"source": "' + a + '", "used": "yesterday"}]}'):
+    for text in ('{"sources": 5}', '{"sources": [{"source": "' + a + '", "used": "yesterday"}]}',
+                 '{"sources": [{"source": "' + a + '", "used": 1' + "0" * 400 + ', "title": 7, "pinned": "no"}]}'):
         with open(S.recent_path(cfg), "w", encoding="utf-8") as f:
             f.write(text)                               # hand-edited: never an error (the start window lists these)
         S.recent(cfg, limit=5)

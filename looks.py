@@ -149,7 +149,7 @@ def problem_text(entry: dict) -> str:
     except (ValueError, TypeError):                      # a hand-edited state.json can hold anything
         when = "an earlier day"
     because = {"crashed": "the videos crashed", "froze": "the videos froze",
-               "went black": "the graphics driver reset"}.get(entry.get("what"), "the videos stopped")
+               "went black": "the graphics driver reset"}.get(str(entry.get("what")), "the videos stopped")
     return (f"{entry.get('name') or 'This shader'} was switched off on {when} because {because} while it was on. "
             "A shader too heavy for the graphics card can do that, and another driver reset can leave the "
             "graphics driver unstable until Windows restarts.")
