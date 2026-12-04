@@ -1,4 +1,5 @@
 """Unit tests for files.py: folders with and without subfolders, and the small state file."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 

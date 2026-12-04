@@ -1,4 +1,5 @@
 """Unit tests for ipc.py helpers that need no running mpv. Run: python test_ipc.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 from ipc import gpu_lost_text
 from ipc import no_expansion
 

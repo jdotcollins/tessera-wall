@@ -1,10 +1,11 @@
 """Unit tests for the high-contrast palette in ui.py. Each case imports ui in a fresh Python, because the
 palette is chosen once, at import. Run: python test_contrast.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import subprocess
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = _root.ROOT                               # the app's folder (subprocesses import from it)
 NIGHT_SKY = "#000000,#FFFFFF,#8EE3F0,#263B50,#A6A6A6,#75E9FC"   # window, text, highlight, on it, disabled, link
 NAMES = ("HIGH_CONTRAST", "BG", "CARD", "WELL", "CARD_HOT", "FG", "DIM", "TITLE", "EDGE", "CTL_EDGE", "TRACK",
          "ACCENT", "HOT", "DANGER", "ON_ACCENT", "ON_HOT", "KNOB_DARK", "FAINT")

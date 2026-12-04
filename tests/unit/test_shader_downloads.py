@@ -1,5 +1,6 @@
 """Unit tests for shader_downloads.py (Get more shaders): the bundled catalogue, safe names, checked downloads,
 installing and removing. No network: downloads go through a fake opener. Run: python test_shader_downloads.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import hashlib
 import io
 import os

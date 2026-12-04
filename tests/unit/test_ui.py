@@ -1,4 +1,5 @@
 """ui drawing helpers that outlive one Tk root. Run: python test_ui.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import tkinter as tk
 
 import ui

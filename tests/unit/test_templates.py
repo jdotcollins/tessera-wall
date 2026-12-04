@@ -1,5 +1,6 @@
 """Run with: python test_templates.py   (no pytest, no mpv, no display; exits non-zero on failure)
 Covers templates.py (format, shape matching, choosing files, Best fit) and probe.py's pure parts."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import random
 import tempfile

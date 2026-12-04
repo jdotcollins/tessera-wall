@@ -1,5 +1,6 @@
 """Unit tests for look_panel.py: the Look panel built for real (Tk, hidden root) against a fake wall that
 publishes what hookdial would. Nothing is clicked on screen; the panel's own poll runs through root.update()."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import tempfile
 import time

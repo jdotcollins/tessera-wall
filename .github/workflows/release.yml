@@ -51,8 +51,8 @@ jobs:
       - name: Unit tests
         shell: pwsh
         run: |
-          foreach ($t in Get-ChildItem test_*.py) {
-            python $t.Name
+          foreach ($t in Get-ChildItem tests/unit/test_*.py) {
+            python $t.FullName
             if ($LASTEXITCODE -ne 0) { throw "$($t.Name) failed" }
           }
       - name: Build tools (pinned by hash)

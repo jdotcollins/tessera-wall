@@ -2,6 +2,7 @@
 Covers sources.py: which links are channels / playlists / searches, reading yt-dlp's listing, picking (at
 random or newest first, passing over videos already shown), the cache, and the stream quality per video
 count."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import json
 import os
 import tempfile

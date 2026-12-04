@@ -1,5 +1,6 @@
 """Unit tests for instance.py: the control pipe that hands later launches' files to the running wall.
 Uses its own pipe name, so it does not touch a wall that is open. Run: python test_instance.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import queue
 import secrets

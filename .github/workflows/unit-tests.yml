@@ -1,5 +1,5 @@
 # Runs the unit tests (no display, no mpv, no network) on every push and pull request.
-# The end-to-end tests in tests/ need a real desktop, a GPU and mpv, so they stay a manual check:
+# The end-to-end tests in tests/ (outside tests/unit/) need a real desktop, a GPU and mpv, so they stay a manual check:
 # see docs/DEVELOPMENT.md, "Tests".
 name: Unit tests
 
@@ -22,38 +22,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Layout
-        run: python test_layout.py
-      - name: Settings
-        run: python test_config.py
-      - name: Update check
-        run: python test_updates.py
-      - name: Templates
-        run: python test_templates.py
-      - name: Web links
-        run: python test_ytdlp.py
-      - name: Channels and playlists
-        run: python test_sources.py
-      - name: Players end with the app
-        run: python test_jobs.py
-      - name: Files, folders and state
-        run: python test_files.py
-      - name: Looks
-        run: python test_looks.py
-      - name: Get more shaders
-        run: python test_shader_downloads.py
-      - name: Memory guard
-        run: python test_resources.py
-      - name: Diagnostics report
-        run: python test_diagnostics.py
-      - name: Player messages
-        run: python test_ipc.py
-      - name: Contrast themes
-        run: python test_contrast.py
-      - name: One wall per user
-        run: python test_instance.py
-      - name: Drawing helpers across Tk roots
-        run: python test_ui.py
+      - name: Unit tests (every tests/unit/test_*.py; the live catalogue check is its own job below)
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($t in Get-ChildItem tests/unit/test_*.py | Where-Object Name -ne 'test_catalogue_live.py') {
+            "::group::$($t.Name)"
+            python $t.FullName
+            if ($LASTEXITCODE -ne 0) { $failed += $t.Name }
+            "::endgroup::"
+          }
+          if ($failed) { throw "failed: $($failed -join ', ')" }
 
   # Every shader in the bundled catalogue still downloads and matches its sha256, and release-asset redirects
   # land on an allowed host (shader_downloads.ALLOWED_HOSTS). Uses the network, so it is its own job.
@@ -67,4 +46,4 @@ jobs:
       - name: Catalogue downloads (live)
         env:
           TESSERAWALL_LIVE: "1"
-        run: python test_catalogue_live.py
+        run: python tests/unit/test_catalogue_live.py

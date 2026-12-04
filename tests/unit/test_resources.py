@@ -1,4 +1,5 @@
 """Unit tests for resources.py: the memory guard. Run: python test_resources.py"""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import os
 import winreg
 

@@ -1,5 +1,6 @@
 """Unit tests for wall.py's player lifecycle: a crashed player restarted in place, a failed link retried in
 place. No Tk, no mpv: the Wall methods run on a stand-in with just the attributes they use."""
+import _root  # noqa: F401  (first: puts the app's folder on sys.path)
 import types
 
 import wall
