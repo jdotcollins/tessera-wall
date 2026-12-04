@@ -301,7 +301,9 @@ function M:poll()
             elseif w.changed then
                 w.changed = false
                 local text = self:read(w.source)
-                if text and text ~= w.text then
+                -- Empty is an editor mid-save (truncate, then write), never a shader to load: the
+                -- write that follows changes mtime:size again and is read then.
+                if text and text ~= "" and text ~= w.text then
                     w.text = text
                     self.on_change(i, text)
                 end

@@ -56,7 +56,7 @@ $VulkanSha256  = 'a25a927aa8b9f0371048f1861cf88ac3b9bc9b1fb332c42d897c8ab3269576
 
 # hookdial, the mpv script behind the Look panel (MIT). Kept in vendor\hookdial (see vendor\README.md); this
 # names the release that copy is, for THIRD-PARTY-NOTICES.txt.
-$HookdialVersion = 'v0.1.3'
+$HookdialVersion = 'v0.1.5'
 
 $version = (Get-Content VERSION -Raw).Trim()
 "Building Tessera Wall $version"
