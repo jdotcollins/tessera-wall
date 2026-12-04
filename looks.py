@@ -223,6 +223,8 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
             continue                      # a fixed value, such as a RetroArch-style section heading: nothing to move
         enum = v.get("enum")
         if isinstance(enum, list) and enum:
+            if len(enum) < 2:
+                continue                  # one name: nothing to choose (and no second index to move to)
             out.append({"name": v["name"], "desc": v.get("desc"), "low": 0, "high": max(1, len(enum) - 1),
                         "step": 1, "whole": True, "enum": [str(e) for e in enum], "value": v.get("value"),
                         "default": v.get("default")})
@@ -238,7 +240,7 @@ def controls(published, shader: str | None) -> tuple[list[dict], str | None]:
             high = max(1.0, base * 2) if base else 1.0
         if high <= low:
             high = low + 1
-        whole = v.get("type") in ("int", "uint")
+        whole = v.get("type") in ("int", "uint", "define")    # a //!TYPE DEFINE param is a whole-number #define
         out.append({"name": v["name"], "desc": v.get("desc"), "low": low, "high": high,
                     "step": 1 if whole else (high - low) / 100, "whole": whole, "enum": None, "value": value,
                     "default": default})

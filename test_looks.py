@@ -179,6 +179,16 @@ def test_controls_whole_define_from_hookdial_type():
     assert [(c["name"], c["whole"], c["step"]) for c in ctrls] == [("TAPS", True, 1), ("AMOUNT", False, 0.01)]
 
 
+def test_controls_define_type_param_and_one_name_enum():
+    # A //!PARAM declared //!TYPE DEFINE is published with type "define" (hookdial docs/api.md): whole steps,
+    # as hookdial's own menu moves it (CAS's BetterDiagonals). An ENUM with one name has nothing to choose.
+    pub = [{"name": "CAS", "values": [
+        {"kind": "param", "name": "BetterDiagonals", "type": "define", "value": 1, "default": 1, "min": 0, "max": 1},
+        {"kind": "param", "name": "MODE", "type": "int", "enum": ["ONLY"], "value": "ONLY", "default": "ONLY"}]}]
+    ctrls, msg = looks.controls(pub, "C:/s/CAS.glsl")
+    assert [(c["name"], c["whole"], c["step"]) for c in ctrls] == [("BetterDiagonals", True, 1)] and msg is None
+
+
 def costs_fixture(d, shaders):
     """A shader-costs.json with the given (file text, class, down, up) and the shader files; returns
     (costs, {text: path})."""
