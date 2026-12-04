@@ -351,9 +351,12 @@ def _allocate(template: Template, shapes, rng, folder_shapes=None) -> dict[tuple
             picked[(token, folder)] = (chosen, {p: source[p] for p in chosen})
         else:
             best: tuple[float, list[str]] = (0.0, [])
-            for ratio, paths in groups({p: a for p, a in source.items() if p not in used}):
-                if matches(token, ratio) and len(paths) > len(best[1]):
-                    best = (ratio, paths)
+            for _, paths in groups({p: a for p, a in source.items() if p not in used}):
+                # Each video must match, not just the group's median: a group spans up to TOLERANCE, so its
+                # ends can fall outside an exact ratio or across a class boundary.
+                fits = sorted((p for p in paths if matches(token, source[p])), key=lambda p: source[p])
+                if len(fits) > len(best[1]):
+                    best = (source[fits[len(fits) // 2]], fits)
             chosen = rng.sample(best[1], min(need, len(best[1])))
             picked[(token, folder)] = (chosen, {p: best[0] for p in chosen})
         used.update(picked[(token, folder)][0])
