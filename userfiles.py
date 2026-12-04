@@ -43,8 +43,13 @@ def write_text(path: str, text: str) -> None:
         try:
             os.replace(tmp, path)
             return
-        except PermissionError:          # antivirus or the search indexer holding the file for a moment
-            if wait is None:
+        except OSError as e:
+            # PermissionError: antivirus or the search indexer holding the file for a moment, so try again.
+            if wait is None or not isinstance(e, PermissionError):
+                try:
+                    os.remove(tmp)       # the old file is untouched; leave no .new copy beside it
+                except OSError:
+                    pass
                 raise
             time.sleep(wait)
 

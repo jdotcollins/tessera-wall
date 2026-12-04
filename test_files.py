@@ -105,6 +105,18 @@ def test_save_retries_while_the_file_is_briefly_held():
             userfiles.os.replace = real
         assert len(calls) == 3 and userfiles.read_json(path) == {"a": 1}
 
+        def held(src, dst):                                    # held for good: the save fails
+            raise PermissionError("held by another process")
+        userfiles.os.replace = held
+        try:
+            userfiles.write_json(path, {"a": 2})
+            raise AssertionError("expected PermissionError")
+        except PermissionError:
+            pass
+        finally:
+            userfiles.os.replace = real
+        assert userfiles.read_json(path) == {"a": 1} and not os.path.exists(path + ".new"), "no .new left behind"
+
 
 def test_saved_walls_whose_names_make_the_same_file_name_are_both_kept():
     import userfiles as U
